@@ -39,18 +39,21 @@ Ký hiệu: **(B)** bắt buộc, **(T)** tùy nội dung có sẵn.
 
 ### 4.1 Trang chủ NEXA Solution (`/[locale]`)
 
-Vai trò: giới thiệu công ty, dẫn khách sang từng sản phẩm.
+**Vai trò: trang của CÔNG TY, không phải của một sản phẩm (D-48).** Nội dung phải đúng kể cả khi có ba sản phẩm trở lên. Chi tiết tính năng của từng sản phẩm nằm ở trang sản phẩm, không đưa lên đây.
 
-1. **Header (B):** logo, menu (Sản phẩm, Giải pháp, Blog, Về chúng tôi, Liên hệ), nút chuyển ngôn ngữ, CTA "Đăng ký demo". Dính khi cuộn.
-2. **Hero (B):** H1 nêu công ty làm gì cho ai, một đoạn phụ 1 đến 2 câu, CTA chính ("Đăng ký demo") và CTA phụ ("Xem sản phẩm"), ảnh thật của phần mềm.
-3. **Sản phẩm (B):** thẻ cho NEXA Med (sau này NEXA Edu, NEXA ERM), mỗi thẻ có tên, một câu mô tả, liên kết tới trang riêng.
-4. **Vấn đề và cách giải quyết (B):** 3 đến 4 mục, mỗi mục nêu khó khăn thực tế và cách NEXA xử lý.
-5. **Vì sao chọn NEXA (B):** cam kết về bảo mật, hỗ trợ, tuân thủ quy định. Nêu cụ thể, không nói chung chung.
-6. **Số liệu (T):** chỉ khi có số thật, mỗi số một ý nghĩa.
-7. **Khách hàng hoặc nhận xét (T):** cần sự đồng ý của khách hàng mới đăng tên và logo.
-8. **Bài viết mới nhất (B, sau khi có blog):** 3 bài gần nhất.
-9. **Dải CTA (B):** một câu mời và một nút tới `/contact`.
-10. **Footer (B):** thông tin công ty, cột liên kết, liên hệ, mạng xã hội, trang pháp lý.
+1. **Header (B):** logo, mega menu (Sản phẩm, Giải pháp, Tài nguyên, Về chúng tôi), nút chuyển ngôn ngữ, CTA. Dính khi cuộn.
+2. **Hero (B):** H1 nói công ty làm gì cho ai ở mức nền tảng (nhiều ngành), không nói riêng một sản phẩm. CTA chính "Xem sản phẩm", CTA phụ "Liên hệ tư vấn". Ảnh minh họa gồm nhiều sản phẩm xếp lớp.
+3. **Dải tin cậy (B):** cam kết chung cho mọi sản phẩm.
+4. **Danh mục sản phẩm (B, phần trung tâm):** ba khối cho NEXA Med, NEXA Edu, NEXA ERM; ghi rõ trạng thái (đang cung cấp / đang phát triển), một đoạn mô tả, liên kết sang trang riêng.
+5. **Sản phẩm chủ lực (B):** **đúng một** khối giới thiệu gọn về NEXA Med kèm ảnh và liên kết sang trang sản phẩm. Không liệt kê chi tiết tính năng ở đây.
+6. **Năng lực chung (B):** những điều giống nhau ở mọi sản phẩm — bảo mật, tuân thủ quy định, đào tạo tận nơi, hỗ trợ tiếng Việt.
+7. **Cách chúng tôi làm việc (B):** quy trình triển khai 4 bước, viết ở mức chung cho mọi ngành.
+8. **Số liệu (T):** số ở mức công ty (tổ chức đang dùng, người dùng hằng ngày), không phải số riêng của một sản phẩm.
+9. **Nhận xét khách hàng (T):** cần sự đồng ý mới đăng tên và logo. Ghi rõ khách đang dùng sản phẩm nào.
+10. **Về công ty (B):** câu chuyện, chặng đường, định hướng mở rộng.
+11. **FAQ (B):** câu hỏi ở mức công ty (có sản phẩm nào, dữ liệu lưu ở đâu, chi phí, quy trình riêng), không phải câu hỏi về nghiệp vụ phòng khám.
+12. **Bài viết mới nhất (B, sau khi có blog):** 3 đến 4 bài, trải trên nhiều chủ đề ngành.
+13. **Dải CTA (B)** và **Footer (B):** thông tin công ty, cột liên kết, liên hệ, trang pháp lý.
 
 ### 4.2 Trang sản phẩm, ví dụ NEXA Med (`/[locale]/nexa-med`)
 

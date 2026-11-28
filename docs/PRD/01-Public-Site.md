@@ -15,6 +15,7 @@ Khách truy cập (khách hàng tiềm năng, đối tác) tiếng Việt hoặc
 - Hiệu ứng đơn giản và nhẹ (hover, hiện dần khi cuộn); chỉ dùng hiệu ứng thuộc danh sách được duyệt trong [PERFORMANCE.md](../PERFORMANCE.md), tôn trọng `prefers-reduced-motion`.
 - Tối ưu từ khóa theo [SEO.md](../SEO.md): title, description, H1, H2, đoạn mở đầu, alt ảnh, URL, JSON-LD.
 - Không gộp mọi sản phẩm vào một trang dài: mỗi sản phẩm có URL riêng.
+- **Trang chủ viết ở mức công ty (D-48)**, nội dung phải còn đúng khi có thêm NEXA Edu và NEXA ERM. NEXA Med chỉ chiếm một khối giới thiệu gọn; chi tiết tính năng nằm ở trang sản phẩm.
 - Render bằng ISR; tuân thủ quy tắc i18n: không hardcode chữ hiển thị.
 - Thêm sản phẩm mới chỉ thêm route + nội dung, không sửa trang sản phẩm khác.
 
