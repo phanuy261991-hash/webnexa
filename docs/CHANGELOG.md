@@ -26,6 +26,20 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-11-28: Phiên 1 (tiếp), sơ đồ trang và mockup
+
+### Added
+- `docs/SITEMAP.md`: sơ đồ trang đã được duyệt (D-42), bảng đường dẫn hai ngôn ngữ (D-43).
+- Mockup trang chủ và trang liên hệ (bản v3): https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF — mega menu bốn nhóm, hero nền tối có quầng sáng và panel nghiêng 3D, dải khách hàng chạy ngang, bento, quy trình triển khai, FAQ, form có kiểm tra khi rời ô.
+- Bộ nhớ dự án: quy tắc dựng mockup trước khi code.
+
+### Changed
+- Chốt: sơ đồ trang (D-42), đường dẫn dịch theo ngôn ngữ (D-43), đối tượng NEXA Med là phòng khám đa khoa / phòng mạch tư / phòng khám chuyên khoa (D-44).
+- Token lấy từ design system "NEXA Med" của người dùng (D-45): Clinical Teal `#0E7C66`, Charcoal Ink `#1C1F1E`, font Geist; cập nhật `src/styles/tokens.css`.
+- Bắt buộc dựng mockup cho người dùng duyệt trước khi code giao diện (D-41); đổi thứ tự giai đoạn, NEXA Med lùi sang giai đoạn 1b (D-40).
+- Responsive thành ràng buộc bắt buộc với breakpoint 1080/900/720/560/380 (D-46).
+- **D-47 thay thế D-31**: gỡ lệnh cấm xám, bóng, blur, gradient. Ràng buộc còn lại là không trông như mẫu AI sinh ra. Viết lại `docs/DESIGN_PRINCIPLES.md`, gỡ các rule ESLint tương ứng, thêm token gradient và bóng nhiều tầng.
+
 ## 2026-11-28: Phiên 1 (tiếp), chốt đợt P1 và khởi tạo git
 
 ### Changed

@@ -44,6 +44,7 @@ Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md
 **Quy trình làm việc (ưu tiên cao nhất)**
 - Tuân thủ tuyệt đối các quyết định đã chốt trong file này; không tự đổi công nghệ, thư viện, kiến trúc.
 - Không tự sửa code ngoài phạm vi được yêu cầu; muốn thay đổi thêm phải hỏi ý người dùng trước.
+- **Mọi giao diện phải dựng mockup cho người dùng duyệt TRƯỚC khi code.** Áp dụng cho trang mới, section mới, màn hình admin, thay đổi bố cục đáng kể. Chưa duyệt thì không viết code giao diện. Sửa nhỏ (đổi chữ, sửa lỗi, tinh chỉnh khoảng cách đã duyệt) thì không cần.
 - Mục ghi "chưa chốt": không tự chọn giá trị, phải hỏi người dùng (danh sách: [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)).
 - Toàn bộ tài liệu nằm trong `docs/` (ngoài `README.md`, `CLAUDE.md` ở gốc).
 
@@ -83,10 +84,13 @@ Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md
 - Form công khai phải có chống spam (honeypot hoặc Turnstile) và giới hạn tần suất.
 
 **Giao diện** (chi tiết [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md))
-- Sắc nét, rõ ràng, không "AI look": cấm màu xám, bóng đổ mờ/loang, blur/glassmorphism, gradient mờ, giảm opacity để làm mờ.
-- CSS gọn và phân cấp trong `src/styles/` (tokens → base → components). Cấm `style={{}}`, giá trị tùy ý (`bg-[#...]`, `w-[37px]`), CSS rời ngoài `src/styles/`; ESLint chặn các lỗi này.
-- Màu, cỡ, bán kính chỉ lấy từ token; chuỗi class lặp từ 2 nơi trở lên gom thành component (cva) hoặc lớp trong `components.css`.
-- Thêm component shadcn phải viết lại theo token và nguyên tắc trên (mặc định của shadcn dùng xám, opacity, bóng).
+- Mục tiêu: đẹp, ấn tượng, **có chiều sâu**. Được dùng gradient (trong tông thương hiệu), bóng nhiều tầng, quầng sáng, lớp nhiễu, nghiêng 3D.
+- Ràng buộc duy nhất: **không được trông như mẫu AI sinh ra** — không gradient tím–xanh mặc định, không glassmorphism dùng bừa, không lưới ba thẻ bo tròn giống hệt nhau, không emoji làm icon, không căn giữa tất cả.
+- Xen kẽ nền sáng và nền tối giữa các section; không bọc mọi khối trong khung bo tròn rời rạc.
+- CSS gọn và phân cấp trong `src/styles/` (tokens → base → components). Cấm `style={{}}` và giá trị tùy ý (`bg-[#...]`); ESLint chặn.
+- Màu, cỡ, bán kính, bóng, gradient chỉ lấy từ token; chuỗi class lặp từ 2 nơi trở lên gom thành component (cva).
+- Thêm component shadcn phải viết lại theo token và bảng màu thương hiệu.
+- **Responsive là bắt buộc**: chạy tốt từ 360px đến màn hình rộng, đặc biệt điện thoại và iPad (dọc 768px, ngang 1024px). Không cuộn ngang ở mọi kích thước; vùng bấm tối thiểu 44px; menu ngang ẩn thì phải có nút menu thay thế. Breakpoint chuẩn trong [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md).
 
 **SEO** (chi tiết [SEO.md](docs/SEO.md))
 - Mọi trang công khai gọi `buildMetadata()` (title, description, canonical, hreflang vi/en/x-default, Open Graph); không tự viết metadata rời rạc.

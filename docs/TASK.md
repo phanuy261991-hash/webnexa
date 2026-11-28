@@ -21,15 +21,18 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [ ] T-017 Người dùng bật bảo vệ nhánh `main` trên GitHub (Q-21b) và gộp PR `chore/init-nextjs` vào `main`
 - [ ] T-013 Thêm script `db:generate`, `db:migrate`, `db:studio` khi cấu hình Drizzle (D-26), cùng T-008
 
-## Giai đoạn 1: Site công khai (PRD 01, LANDING_PAGE_BLUEPRINT)
-- [ ] T-101 Chốt Q-15 (thương hiệu), Q-16 (nội dung), Q-22 (từ khóa), Q-25 (section), Q-27 đến Q-29
-- [ ] T-102 Token thật trong `tokens.css` (màu, font, bán kính) thay giá trị TẠM
-- [ ] T-103 Layout chung: header dính, menu, footer, chuyển ngôn ngữ
-- [ ] T-104 Bộ section dùng chung: Hero, FeatureGrid, AlternatingFeature, StatsBand, LogoStrip, Faq, CtaBand
-- [ ] T-105 Trang chủ NEXA Solution
-- [ ] T-106 Trang NEXA Med
-- [ ] T-107 Metadata SEO, JSON-LD, cập nhật `sitemap.ts` cho từng trang mới
-- [ ] T-108 Lighthouse CI và kiểm tra ngân sách hiệu suất
+## Giai đoạn 1: Trang chung (PRD 01, 03; SITEMAP; LANDING_PAGE_BLUEPRINT)
+Phạm vi đợt này: layout + trang chủ + trang liên hệ. NEXA Med chuyển sang giai đoạn 1b (D-40).
+- [~] T-101 Người dùng duyệt [SITEMAP.md](SITEMAP.md); chốt Q-30 (đường dẫn tiếng Anh), Q-31 (đối tượng NEXA Med)
+- [!] T-102 Nhận logo, mã màu, thông tin liên hệ thật từ người dùng — **đang chờ người dùng gửi**
+- [~] T-103 **Mockup cho người dùng duyệt (D-41)** — bản v3 tại https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF ; đang chờ duyệt. v1 bị chê nhạt và lỗi thời, v3 đã đổi hướng theo D-47
+- [ ] T-104 Token thật trong `tokens.css` (màu, font, bán kính) thay giá trị TẠM
+- [ ] T-105 Code layout: header dính có menu xổ xuống, footer 4 cột, chuyển ngôn ngữ
+- [ ] T-106 Code bộ section dùng chung: Hero, FeatureGrid, AlternatingFeature, StatsBand, LogoStrip, Faq, CtaBand
+- [ ] T-107 Code trang chủ
+- [ ] T-108 Code trang liên hệ (giao diện form; xử lý gửi ở giai đoạn 2) và trang cảm ơn `noindex`
+- [ ] T-109 Metadata SEO, JSON-LD, cập nhật `sitemap.ts` cho từng trang mới
+- [ ] T-110 Lighthouse CI và kiểm tra ngân sách hiệu suất
 
 ## Giai đoạn 2: Form liên hệ (PRD 03)
 - [ ] T-201 Chốt Q-11 (chống spam), Q-12 (dịch vụ email)

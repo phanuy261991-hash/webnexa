@@ -2,7 +2,13 @@
  * TẦNG 1: TOKEN (một nguồn sự thật cho màu, bán kính, bóng).
  * Thứ tự: primitive (giá trị thô) -> semantic (vai trò) -> dùng trong component.
  * Quy tắc thiết kế: docs/DESIGN_PRINCIPLES.md (không xám, không bóng mờ, không blur).
- * Giá trị màu hiện là TẠM, chờ chốt bảng màu thương hiệu (Q-15).
+ *
+ * Nguồn màu, font, bán kính: design system "NEXA Med" của người dùng (D-45).
+ * Thang chữ được mở rộng cho web marketing: design system gốc dựng cho app nội bộ
+ * mật độ cao, cỡ chữ tối đa 30px, quá nhỏ cho tiêu đề trang landing.
+ *
+ * D-47: được dùng gradient, bóng nhiều tầng và quầng sáng để tạo chiều sâu.
+ * Ràng buộc còn lại là không trông như mẫu AI sinh ra (xem docs/DESIGN_PRINCIPLES.md).
  */
 
 /* Primitive: xóa toàn bộ thang mặc định của Tailwind để các lớp bị cấm không tồn tại */
@@ -13,30 +19,83 @@
   --drop-shadow-*: initial;
   --blur-*: initial;
   --radius-*: initial;
+  --font-*: initial;
 
-  /* Màu thô (TẠM). Không có thang xám. */
+  /* Màu thô: lấy đúng từ design system NEXA Med */
   --color-white: #ffffff;
-  --color-black: #000000;
-  --color-ink: #0b1b33;
-  --color-brand: #0a4dff;
-  --color-accent: #ffb800;
+  --color-canvas-mist: #f6f7f6;
+  --color-charcoal-ink: #1c1f1e;
+  --color-muted-slate: #6b7270; /* mực nhạt ngả lục, không phải xám trung tính; đạt AA trên nền trắng */
+  --color-clinical-teal: #0e7c66;
+  --color-clinical-teal-hover: #0b6552;
+  --color-clinical-teal-active: #094f40;
+  --color-whisper-border: rgba(28, 31, 30, 0.08);
 
-  /* Bán kính góc: nhỏ và nhất quán (TẠM) */
+  /* Màu tín hiệu: chỉ dùng cho trạng thái thật, không dùng để trang trí */
+  --color-amber-caution: #b45309;
+  --color-rose-alert: #b91c1c;
+  --color-sage-confirmed: #15803d;
+
+  /* Font: Geist cho chữ, Geist Mono bắt buộc cho mọi con số cần đối chiếu */
+  --font-sans: "Geist", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", monospace;
+
+  /* Bán kính: nhỏ và nhất quán */
   --radius-none: 0;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
 
-  /* Bóng chỉ có dạng cứng: lệch cố định, độ nhòe bằng 0 */
-  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+  /* Bóng nhiều tầng (gần, giữa, xa) để tạo chiều sâu thật — D-47 */
+  --shadow-card: 0 1px 2px rgba(28, 31, 30, 0.06);
+  --shadow-panel:
+    0 2px 4px rgba(4, 22, 18, 0.25), 0 18px 36px -18px rgba(4, 22, 18, 0.55),
+    0 40px 80px -40px rgba(4, 22, 18, 0.6);
+
+  /* Gradient trong tông thương hiệu. Không dùng gradient tím–xanh mặc định. */
+  --gradient-deep: linear-gradient(
+    168deg,
+    #0d3b31 0%,
+    #09261f 48%,
+    #061411 100%
+  );
+  --gradient-ink: linear-gradient(
+    168deg,
+    #1f2724 0%,
+    #161a19 55%,
+    #0e1110 100%
+  );
+  --gradient-teal: linear-gradient(135deg, #16a184 0%, #0a4e40 100%);
+  --gradient-edge: linear-gradient(
+    90deg,
+    transparent,
+    rgba(45, 173, 140, 0.6),
+    transparent
+  );
+
+  /* Quầng sáng đặt lệch góc, làm nguồn sáng cho khối nền tối */
+  --glow-teal: radial-gradient(
+    circle,
+    rgba(22, 161, 132, 0.26) 0%,
+    rgba(22, 161, 132, 0.08) 42%,
+    transparent 68%
+  );
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Semantic: đặt tên theo vai trò, component chỉ dùng tầng này (bg-primary, text-foreground...) */
+/* Semantic: đặt tên theo vai trò, component chỉ dùng tầng này (bg-surface, text-primary...) */
 @theme inline {
-  --color-background: var(--color-white);
-  --color-foreground: var(--color-ink);
-  --color-primary: var(--color-brand);
-  --color-primary-foreground: var(--color-white);
-  --color-accent-foreground: var(--color-ink);
-  --color-border: var(--color-ink);
-  --color-ring: var(--color-brand);
+  --color-canvas: var(--color-canvas-mist);
+  --color-surface: var(--color-white);
+  --color-primary: var(--color-charcoal-ink);
+  --color-secondary: var(--color-muted-slate);
+  --color-accent: var(--color-clinical-teal);
+  --color-accent-hover: var(--color-clinical-teal-hover);
+  --color-accent-active: var(--color-clinical-teal-active);
+  --color-accent-contrast: var(--color-white);
+  --color-border: var(--color-whisper-border);
+  --color-border-strong: var(--color-charcoal-ink);
+  --color-ring: var(--color-clinical-teal);
 }

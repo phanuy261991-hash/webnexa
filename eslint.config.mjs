@@ -39,23 +39,9 @@ export default defineConfig([
           ],
         },
       ],
+      // D-47 đã gỡ lệnh cấm xám/bóng/blur/gradient. Chỉ còn giữ quy tắc CSS đi qua token.
       "no-restricted-syntax": [
         "error",
-        {
-          selector:
-            "Literal[value=/\\b[a-z-]+-(?:gray|slate|zinc|neutral|stone)(?:-\\d+)?\\b/]",
-          message: "Cấm màu xám. Dùng token màu trong src/styles/tokens.css.",
-        },
-        {
-          selector:
-            "Literal[value=/\\b(?:backdrop-)?blur(?:-|\\b)|\\bdrop-shadow\\b/]",
-          message: "Cấm blur và bóng đổ mờ.",
-        },
-        {
-          selector:
-            "Literal[value=/\\bshadow-(?:xs|sm|md|lg|xl|2xl|inner)\\b/]",
-          message: "Cấm bóng đổ mờ. Chỉ dùng shadow-hard hoặc viền rõ nét.",
-        },
         {
           selector: "Literal[value=/-\\[(?:#|\\d)/]",
           message:

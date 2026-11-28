@@ -26,6 +26,11 @@ Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết đ�
 - SEO từ đầu (D-33), ưu tiên hiệu suất và hiệu ứng đơn giản (D-34), secret không nằm trong source (D-35).
 - Bố cục landing page học từ vttechsolution.com, không sao chép nhận diện (D-38).
 
+## Đang chờ người dùng
+
+- **Duyệt mockup v3**: https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF (trang chủ + trang liên hệ). Bản v1 bị chê nhạt và lỗi thời; v3 đã đổi hướng theo D-47.
+- **Chờ nhận**: file logo gốc (Q-33), thông tin liên hệ thật (Q-28), ảnh chụp màn hình NEXA Med, số liệu và nhận xét khách hàng thật (Q-29).
+
 ## Việc tiếp theo (chi tiết ở [TASK.md](TASK.md))
 
 1. Chốt nhóm câu hỏi cho giai đoạn 1: Q-15 (logo, màu, font, domain), Q-16 (nội dung), Q-22 (từ khóa), Q-25 (section và hiệu ứng), Q-27 (bảng giá), Q-28 (kênh liên hệ), Q-29 (số liệu, khách hàng thật). Không có các mục này thì không dựng được trang thật.
