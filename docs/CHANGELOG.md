@@ -8,6 +8,7 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 - Chốt chính sách version (D-21), Vitest + Playwright (D-22), quy ước đặt tên và comment tiếng Việt (D-23), dùng git (D-24); cập nhật `DECISIONS.md`, `OPEN_QUESTIONS.md` (bỏ Q-02, Q-04; Q-01 và Q-21 còn phần dang dở), `CODING_STANDARDS.md`, `CLAUDE.md`, `TASK.md`.
 - `git init` nhánh `main`, chưa có remote; commit đầu chứa khung dự án và tài liệu.
 - Thêm vào `CLAUDE.md` quy ước chuyển phiên: danh sách file phải cập nhật trước khi kết thúc phiên và quy tắc ghi (D-25).
+- Chốt Q-03 (script DB, D-26) và Q-21 phần quy trình (GitHub + nhánh `main`/tính năng, D-27); cập nhật `DECISIONS.md`, `OPEN_QUESTIONS.md` (bỏ Q-03; Q-21 chỉ còn chờ URL repo), `DATABASE.md`, `CLAUDE.md` (Dev Commands, quy trình git), `TASK.md` (thêm T-012, T-013).
 
 ## 2026-11-28: Phiên 1, khởi tạo tài liệu dự án
 

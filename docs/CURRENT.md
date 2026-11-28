@@ -30,7 +30,7 @@ Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết đ�
 
 ## Việc tiếp theo (theo thứ tự; chi tiết ở [TASK.md](TASK.md))
 
-1. Chốt Q-03 (tên script migration DB) trong [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Mục P1 khác đã chốt: version (D-21), test (D-22), đặt tên (D-23), git (D-24).
+1. Toàn bộ mục P1 đã chốt (D-21 đến D-27). Chỉ còn chờ người dùng tạo repo GitHub và cung cấp URL (Q-21, T-012); không chặn việc khởi tạo dự án.
 2. Khởi tạo Next.js bằng pnpm, tra version stable mới nhất từ npm registry (không đoán), cấu hình TypeScript strict, ESLint, Prettier, Tailwind, shadcn/ui, next-intl, Vitest, Playwright, Husky + commitlint (T-005 đến T-011).
 3. Cập nhật CLAUDE.md: thay "(chưa chốt version)" bằng version thật, xác nhận Dev Commands chạy được.
 4. Làm theo [PLAN.md](PLAN.md): site công khai → form liên hệ → đăng nhập → blog → lead/người dùng → nội dung sản phẩm → triển khai.

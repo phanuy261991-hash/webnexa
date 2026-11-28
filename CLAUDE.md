@@ -33,7 +33,7 @@ pnpm lint             # ESLint
 pnpm typecheck        # tsc --noEmit
 ```
 
-Cần `.env` (copy từ `.env.example`) và Postgres chạy qua Docker trước khi `pnpm dev`. Lệnh migration xem [DATABASE.md](docs/DATABASE.md).
+Cần `.env` (copy từ `.env.example`) và Postgres chạy qua Docker trước khi `pnpm dev`. Script DB: `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:studio` (xem [DATABASE.md](docs/DATABASE.md)).
 
 ## 4. Core Logic Summary
 
@@ -89,6 +89,8 @@ Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md
 **Quy trình git**
 - Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`...).
 - Chạy `pnpm lint` và `pnpm typecheck` đạt trước khi commit.
+- Remote: GitHub (chưa cấu hình, chờ URL). `main` luôn chạy được và là nhánh deploy; làm trên nhánh `feat/...`, `fix/...`, `docs/...`, `chore/...` rồi gộp qua pull request.
+- Không push trực tiếp lên `main`, không force-push; chỉ push hoặc tạo PR khi người dùng yêu cầu.
 
 ## 6. Additional Documentation
 

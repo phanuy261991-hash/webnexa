@@ -9,7 +9,6 @@ Mức ưu tiên: P1 = cần chốt trước khi viết code; P2 = trước khi l
 | # | Mục | Ghi chú |
 |---|---|---|
 | Q-01 | Version thật của Next.js, Tailwind, Drizzle, Auth.js, next-intl, Tiptap, Node.js | Chính sách đã chốt (D-21): bản stable mới nhất lúc khởi tạo. Còn lại: tra npm registry khi khởi tạo, kiểm tra tương thích, ghi version thật vào CLAUDE.md |
-| Q-03 | Tên script migration DB (đề xuất `db:generate`, `db:migrate`) | Cần để cập nhật Dev Commands |
 
 ## P2: trước khi làm feature liên quan
 
@@ -36,8 +35,8 @@ Mức ưu tiên: P1 = cần chốt trước khi viết code; P2 = trước khi l
 | Q-18 | CI/CD (GitHub Actions hay thủ công) |
 | Q-19 | Chiến lược backup Postgres và lịch backup |
 | Q-20 | Analytics (Google Analytics, Plausible hay không dùng) và banner cookie |
-| Q-21 | Remote repo (GitHub/GitLab/khác) và quy tắc nhánh; hiện đã `git init` nhánh `main`, chưa có remote |
+| Q-21 | URL repo GitHub (private) để cấu hình remote; đã chốt dùng GitHub và quy trình nhánh (D-27), chờ người dùng tạo repo |
 
 ## Đã chốt trong phiên 1 (xem DECISIONS.md)
 
-Cách render (ISR), quyền editor, mức sửa nội dung sản phẩm, ESLint + Prettier, trạng thái bài viết `draft`/`published`, chính sách version (D-21), Vitest + Playwright (D-22), quy ước đặt tên + comment tiếng Việt (D-23), `git init` (D-24).
+Cách render (ISR), quyền editor, mức sửa nội dung sản phẩm, ESLint + Prettier, trạng thái bài viết `draft`/`published`, chính sách version (D-21), Vitest + Playwright (D-22), quy ước đặt tên + comment tiếng Việt (D-23), `git init` (D-24), script DB (D-26), GitHub + quy trình nhánh (D-27).

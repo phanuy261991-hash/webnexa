@@ -5,7 +5,7 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 ## Giai đoạn 0: Chuẩn bị
 - [x] T-001 Chốt hướng kiến trúc, công nghệ, quy tắc code (xem DECISIONS)
 - [x] T-002 Tạo CLAUDE.md và tài liệu dự án
-- [~] T-003 Chốt mục P1: đã chốt chính sách version (D-21), test (D-22), đặt tên (D-23); còn Q-03 (script migration)
+- [x] T-003 Chốt mục P1: chính sách version (D-21), test (D-22), đặt tên (D-23), script DB (D-26); version thật điền khi khởi tạo (T-009)
 - [x] T-004 `git init` nhánh `main`, có `.gitignore` (D-24); remote chưa có (Q-21)
 - [ ] T-005 Khởi tạo Next.js bằng pnpm, TypeScript strict
 - [ ] T-006 Cấu hình ESLint, Prettier, Tailwind, shadcn/ui
@@ -14,6 +14,8 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [ ] T-009 Điền version thật vào CLAUDE.md, kiểm tra 5 lệnh Dev Commands chạy được
 - [x] T-010 Dựng khung thư mục (`src/...`, `messages/`, `public/`) và file cấu hình gốc (`.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`); chưa cài thư viện
 - [ ] T-011 Cấu hình Vitest + Playwright, thêm script `pnpm test`, `pnpm test:e2e`; cấu hình Husky + lint-staged + commitlint (Conventional Commits)
+- [ ] T-012 Cấu hình remote GitHub khi người dùng cung cấp URL (Q-21); đề xuất bật bảo vệ nhánh `main` (D-27)
+- [ ] T-013 Thêm script `db:generate`, `db:migrate`, `db:studio` khi cấu hình Drizzle (D-26), cùng T-008
 
 ## Giai đoạn 1: Site công khai (PRD 01)
 - [ ] T-101 Chốt Q-15 (thương hiệu), Q-16 (nội dung)

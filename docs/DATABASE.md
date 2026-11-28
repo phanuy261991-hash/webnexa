@@ -18,7 +18,15 @@ PostgreSQL + Drizzle ORM. Schema TypeScript nằm trong `src/db/`. Chạy Postgr
 
 ## Lệnh migration
 
-Chưa chốt tên script. Đề xuất `pnpm db:generate`, `pnpm db:migrate`; hỏi người dùng rồi mới thêm vào `package.json` và cập nhật CLAUDE.md.
+Đã chốt (D-26), tạo trong `package.json` khi cấu hình Drizzle:
+
+```bash
+pnpm db:generate   # sinh file migration từ schema
+pnpm db:migrate    # áp dụng migration vào database
+pnpm db:studio     # mở giao diện xem dữ liệu khi dev
+```
+
+Quy trình đổi schema: sửa schema trong `src/db/schema/` → `pnpm db:generate` → xem lại file migration → `pnpm db:migrate`. Chưa có `db:seed`; cách tạo admin đầu tiên chưa chốt (Q-06).
 
 ## Dữ liệu cá nhân
 
