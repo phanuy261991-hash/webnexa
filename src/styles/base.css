@@ -6,6 +6,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    /* Số thẳng hàng theo cột, thay cho việc dùng phông mono */
+    font-variant-numeric: tabular-nums;
   }
 
   /* Focus rõ nét: viền đặc, tương phản cao, không vòng sáng mờ */

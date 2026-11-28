@@ -36,9 +36,14 @@
   --color-rose-alert: #b91c1c;
   --color-sage-confirmed: #15803d;
 
-  /* Font: Geist cho chữ, Geist Mono bắt buộc cho mọi con số cần đối chiếu */
-  --font-sans: "Geist", -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", "SF Mono", monospace;
+  /*
+   * Font: Be Vietnam Pro cho toàn bộ website (D-49).
+   * Không dùng phông mono trên web: số 0 của phông mono có gạch chéo, trông máy móc.
+   * Số thẳng hàng theo cột nhờ font-variant-numeric: tabular-nums (đặt ở base.css).
+   * Nhãn kỹ thuật tạo dáng riêng bằng chữ hoa và giãn chữ, không đổi phông.
+   * Riêng app NEXA Med vẫn giữ Geist Mono theo design system của sản phẩm đó.
+   */
+  --font-sans: "Be Vietnam Pro", -apple-system, "Segoe UI", sans-serif;
 
   /* Bán kính: nhỏ và nhất quán */
   --radius-none: 0;
