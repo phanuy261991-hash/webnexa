@@ -1,49 +1,49 @@
 # CURRENT: Trạng thái hiện tại
 
-Cập nhật lần cuối: 2026-11-28 (kết thúc phiên 1)
+Cập nhật lần cuối: 2026-11-28 (phiên 1)
 
 Đọc file này đầu mỗi phiên, sau đó đọc [CLAUDE.md](../CLAUDE.md). Cuối phiên: cập nhật "Trạng thái", "Việc tiếp theo", [TASK.md](TASK.md), và thêm mục vào [CHANGELOG.md](CHANGELOG.md).
 
 ## Bối cảnh dự án
 
-Website cho công ty NEXA Solution, sản phẩm đầu tiên NEXA Med; sau này thêm NEXA Edu, NEXA ERM. Chủ dự án không chỉ định sẵn công nghệ, đã chốt qua trắc nghiệm trong phiên 1. Giao tiếp bằng tiếng Việt.
+Website cho công ty NEXA Solution, sản phẩm đầu tiên NEXA Med; sau này thêm NEXA Edu, NEXA ERM. Chủ dự án không chỉ định sẵn công nghệ, đã chốt qua trắc nghiệm. Giao tiếp bằng tiếng Việt.
 
 Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết định đã chốt, ưu tiên dùng chung code, code gọn và bảo mật. Với mục chưa chốt, hỏi dạng trắc nghiệm có giải thích ưu/nhược và đánh dấu phương án đề xuất.
 
-## Trạng thái (kết thúc phiên 1)
+## Trạng thái
 
-- Giai đoạn: lập kế hoạch và tài liệu. **Chưa có mã nguồn**, chưa có `package.json`. Đã `git init` nhánh `main` (chưa có remote, Q-21).
-- Thư mục: `c:\Projects\webNexamed`, Windows 11.
-- Toàn bộ tài liệu nằm trong `docs/` (quyết định của chủ dự án), ngoài `README.md` và `CLAUDE.md` ở thư mục gốc.
-- Cấu trúc tài liệu theo mẫu người dùng cung cấp: README, CLAUDE, docs/{PLAN, TASK, CURRENT, CHANGELOG, DECISIONS, PRD/}. File kỹ thuật (ARCHITECTURE, ADMIN_CMS, DATABASE, I18N, CODING_STANDARDS) và OPEN_QUESTIONS đặt thêm trong `docs/`.
-- Đã dựng khung thư mục `src/`, `messages/`, `public/` (chỉ `.gitkeep`) và file cấu hình gốc (`.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`). Chi tiết ở [ARCHITECTURE.md](ARCHITECTURE.md).
-- PRD đã có 6 file (01 đến 06); phần "Chưa chốt" của mỗi PRD trỏ tới mã Q-xx trong [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
+- Giai đoạn 0 (chuẩn bị) **đã xong**. Nền dự án chạy được; chưa có nội dung trang thật.
+- Đã kiểm chứng: `pnpm build` (các trang dựng tĩnh), `pnpm lint`, `pnpm typecheck`, `pnpm test` (6 test unit), `pnpm test:e2e` (8 test Playwright) — tất cả đều qua. CSS build ra khoảng 7 KB, không chứa màu xám.
+- Git: nhánh `main` và `chore/init-nextjs`; remote GitHub `origin`.
+- Chưa có: nội dung trang thật, Auth.js, Tiptap, schema DB, Dockerfile production.
 
 ## Quyết định chính (chi tiết ở [DECISIONS.md](DECISIONS.md))
 
-- 1 site nhiều trang: `/[locale]`, `/nexa-med`, sau này `/nexa-edu`, `/nexa-erm`, `/blog`, `/contact`, `/admin`.
-- Next.js App Router + TypeScript strict + Tailwind + shadcn/ui, pnpm, ESLint + Prettier.
-- Song ngữ vi/en bằng next-intl; render ISR.
-- Admin tự viết: Auth.js + Postgres + Drizzle + Tiptap; vai trò admin và editor.
-- Form liên hệ lưu Postgres và gửi email; hosting VPS VN + Docker + Nginx.
-- Cấu trúc thư mục feature-based.
+- Phương án A đầy đủ (D-36): site công khai dạng landing page + admin tự viết có quản lý bài theo danh mục và trình soạn thảo.
+- Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, next-intl 4.16.2, Drizzle 0.45.4, pnpm (D-28).
+- **Next 16 khác kiến thức cũ**: dùng `src/proxy.ts` thay `middleware.ts`, `params` là Promise. Đọc `node_modules/next/dist/docs/` trước khi viết code Next.
+- Thiết kế sắc nét, cấm xám/bóng mờ/blur (D-31); CSS 3 tầng trong `src/styles/` (D-32); ESLint chặn vi phạm.
+- SEO từ đầu (D-33), ưu tiên hiệu suất và hiệu ứng đơn giản (D-34), secret không nằm trong source (D-35).
+- Bố cục landing page học từ vttechsolution.com, không sao chép nhận diện (D-38).
 
-## Việc tiếp theo (theo thứ tự; chi tiết ở [TASK.md](TASK.md))
+## Việc tiếp theo (chi tiết ở [TASK.md](TASK.md))
 
-1. Toàn bộ mục P1 đã chốt (D-21 đến D-27). Chỉ còn chờ người dùng tạo repo GitHub và cung cấp URL (Q-21, T-012); không chặn việc khởi tạo dự án.
-2. Khởi tạo Next.js bằng pnpm, tra version stable mới nhất từ npm registry (không đoán), cấu hình TypeScript strict, ESLint, Prettier, Tailwind, shadcn/ui, next-intl, Vitest, Playwright, Husky + commitlint (T-005 đến T-011).
-3. Cập nhật CLAUDE.md: thay "(chưa chốt version)" bằng version thật, xác nhận Dev Commands chạy được.
-4. Làm theo [PLAN.md](PLAN.md): site công khai → form liên hệ → đăng nhập → blog → lead/người dùng → nội dung sản phẩm → triển khai.
-5. Trước mỗi module: đọc PRD tương ứng, hỏi người dùng các mục "Chưa chốt" liên quan.
+1. Chốt nhóm câu hỏi cho giai đoạn 1: Q-15 (logo, màu, font, domain), Q-16 (nội dung), Q-22 (từ khóa), Q-25 (section và hiệu ứng), Q-27 (bảng giá), Q-28 (kênh liên hệ), Q-29 (số liệu, khách hàng thật). Không có các mục này thì không dựng được trang thật.
+2. Q-26: đường dẫn `/` giữ chuyển theo ngôn ngữ trình duyệt hay luôn về `/vi`.
+3. T-102: thay token TẠM trong `src/styles/tokens.css` bằng màu và font thương hiệu.
+4. T-103, T-104: layout chung và bộ section dùng chung, theo [LANDING_PAGE_BLUEPRINT.md](LANDING_PAGE_BLUEPRINT.md).
+5. T-105 đến T-108: trang chủ, trang NEXA Med, SEO từng trang, đo hiệu suất.
 
 ## Rủi ro và lưu ý
 
-- Phạm vi admin lớn (auth, phân quyền, upload, editor, i18n, sửa nội dung sản phẩm đều tự viết). Làm tuần tự, không song song, dùng thư viện chuẩn thay vì tự viết lại.
-- Tự vận hành VPS: phải tự lo SSL, backup Postgres, cập nhật bảo mật (Q-17 đến Q-19). Chưa có kế hoạch cụ thể.
+- **Nội dung là nút thắt lớn nhất.** Code đã sẵn sàng nhưng chưa có logo, màu, ảnh chụp màn hình NEXA Med, số liệu và nội dung thật. Thiếu các thứ này thì trang chỉ là khung rỗng.
+- Phạm vi admin lớn (auth, phân quyền, upload, Tiptap, bộ kiểm tra SEO, danh mục, sửa nội dung sản phẩm). Làm tuần tự theo PLAN, không song song.
+- Tự vận hành VPS: tự lo SSL, backup, cập nhật bảo mật (Q-17 đến Q-19, Q-23). Người dùng từng phân vân giữa VPS và hosting thường; D-08 giữ nguyên VPS vì cần Postgres và Node.
+- `tokens.css` đang dùng màu TẠM; không coi là màu thương hiệu.
+- Ngưỡng trong SEO.md và PERFORMANCE.md là đề xuất, người dùng chưa duyệt (Q-22).
 - Bảng `leads` chứa dữ liệu cá nhân: chỉ admin đọc, không log nội dung.
-- Mỗi Server Action ghi dữ liệu phải: kiểm quyền → validate Zod → ghi → revalidate ISR. Thiếu bước nào cũng là lỗi.
-- "(chưa chốt version)" trong CLAUDE.md là chủ ý, không tự điền từ trí nhớ; kiểm tra version thật khi khởi tạo.
-- Các PRD ghi lại những gì đã chốt; trường form, section sản phẩm, nội dung trang chưa có số liệu thật nên để "Chưa chốt", không tự bịa.
+- Mỗi Server Action ghi dữ liệu phải: kiểm quyền → validate Zod → ghi → revalidate ISR.
+- Thêm component shadcn phải viết lại theo token; bản mặc định dùng xám, opacity và bóng (D-37).
 
 ## Cách tiếp tục phiên mới
 

@@ -40,7 +40,9 @@ Mỗi `features/<tên>/` gồm 4 thư mục con: `components/`, `actions/` (Serv
 
 Khung thư mục đã được tạo sẵn (chứa `.gitkeep`) trước khi có mã nguồn. Cấu trúc route trong `src/app/` mới có các thư mục `[locale]/{nexa-med,blog,contact}`, `admin`, `api/auth`; thư mục mới chỉ thêm khi làm tính năng tương ứng.
 
-File cấu hình gốc đã có: `.gitignore`, `.gitattributes` (LF), `.editorconfig`, `.env.example`. Chưa có `package.json`, `tsconfig`, cấu hình ESLint/Prettier/Tailwind (tạo ở giai đoạn 0, xem [TASK.md](TASK.md)).
+Đã có thêm (ngoài khung ban đầu): `src/styles/` (CSS ba tầng: `tokens.css`, `base.css`, `components.css`), `src/components/seo/` (JSON-LD), `src/lib/{env,env.server,seo,utils}.ts`, `src/proxy.ts` (next-intl; Next 16 dùng `proxy.ts` thay `middleware.ts`), `src/app/{robots,sitemap}.ts`, `tests/unit`, `tests/e2e`.
+
+File cấu hình gốc: `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `.prettierrc.json`, `vitest.config.mts`, `playwright.config.ts`, `drizzle.config.ts`, `commitlint.config.mjs`, `.lintstagedrc.mjs`, `components.json`, `docker-compose.yml` (Postgres dev), `.dockerignore`, `.nvmrc`, cùng `.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`. `AGENTS.md` ở gốc do `next dev` tự sinh (nhắc đọc tài liệu Next 16), giữ nguyên, không sửa tay.
 
 Quy tắc: feature không import trực tiếp từ feature khác; phần dùng chung đặt trong `components/ui` hoặc `lib`.
 

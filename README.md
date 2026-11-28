@@ -2,7 +2,7 @@
 
 Website giới thiệu công ty NEXA Solution và các sản phẩm phần mềm: NEXA Med (sản phẩm đầu tiên), sau này NEXA Edu, NEXA ERM.
 
-**Trạng thái:** đang lập kế hoạch, chưa có mã nguồn. Xem [docs/CURRENT.md](docs/CURRENT.md).
+**Trạng thái:** đã khởi tạo nền Next.js (i18n, SEO cơ bản, công cụ lint/test); chưa có nội dung trang. Xem [docs/CURRENT.md](docs/CURRENT.md).
 
 ## Tính năng dự kiến
 
@@ -16,7 +16,7 @@ Website giới thiệu công ty NEXA Solution và các sản phẩm phần mềm
 
 Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, next-intl, Auth.js, PostgreSQL, Drizzle ORM, Tiptap. Quản lý gói bằng pnpm. Triển khai trên VPS (Docker + Nginx).
 
-Version cụ thể chưa chốt, sẽ ghi vào [CLAUDE.md](CLAUDE.md) khi khởi tạo dự án.
+Version cụ thể ghi trong [CLAUDE.md](CLAUDE.md).
 
 ## Chạy dự án (sau khi khởi tạo)
 

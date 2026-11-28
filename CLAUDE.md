@@ -8,22 +8,20 @@ Nhân sự nội bộ đăng nhập trang quản trị để đăng bài blog, s
 
 ## 2. Tech Stack
 
-- Next.js (App Router) + TypeScript strict (chưa chốt version)
-- Tailwind CSS + shadcn/ui (chưa chốt version)
-- next-intl: i18n `vi` / `en`, mặc định `vi` (chưa chốt version)
-- Auth.js (đăng nhập admin, chưa chốt version)
-- PostgreSQL + Drizzle ORM (chưa chốt version)
-- Tiptap (editor bài viết), Zod (validate), Resend/SMTP (gửi email form)
+- Node.js 26 (LTS), package manager **pnpm 9.15.9** (cấm npm/yarn, chỉ commit `pnpm-lock.yaml`)
+- Next.js 16.4.6 (App Router, Turbopack) + React 19.3.1 + TypeScript ~6.0.3 strict (không nâng TS lên 7 vì typescript-eslint chỉ hỗ trợ `<6.1`)
+- Next 16 khác kiến thức cũ (`src/proxy.ts` thay middleware, `params` bất đồng bộ): đọc `node_modules/next/dist/docs/` trước khi viết code Next.js
+- Tailwind CSS 4.3.5 + shadcn/ui (chỉ có `components.json` và `cn`; component thêm vào phải viết lại theo token)
+- next-intl 4.16.2: `vi` / `en`, mặc định `vi`
+- PostgreSQL 18 (Docker, dev) + Drizzle ORM 0.45.4 + drizzle-kit 0.31.11 + pg 8.23.1; Zod 4.6.7
 - Render trang công khai: ISR, gọi revalidate khi admin ghi dữ liệu
-- Lint/format: ESLint + Prettier
-- Test: Vitest (unit) + Playwright (e2e)
-- Version: dùng bản stable mới nhất lúc khởi tạo (tra npm registry, không đoán); ghi version thật vào đây sau khi khởi tạo
-- Package manager: **pnpm** (cấm dùng npm/yarn, chỉ commit `pnpm-lock.yaml`)
-- Triển khai: VPS tại Việt Nam, Docker + Nginx (chưa chốt nhà cung cấp VPS)
+- ESLint 10.16.0 + Prettier 3.10.1; Vitest 5.1.2 (unit) + Playwright 1.65.1 (e2e); Husky + lint-staged + commitlint
+- Chưa cài (cài khi làm feature): Auth.js (Q-05: v4 stable hay v5 beta), Tiptap, Resend/SMTP (Q-12)
+- Triển khai: VPS Docker + Nginx (chưa chốt nhà cung cấp, Q-17)
 
 ## 3. Dev Commands
 
-Các script dưới đây là quy ước, cần tạo trong `package.json` khi khởi tạo dự án:
+Script có sẵn trong `package.json`:
 
 ```bash
 pnpm install          # cài dependencies
@@ -33,7 +31,7 @@ pnpm lint             # ESLint
 pnpm typecheck        # tsc --noEmit
 ```
 
-Cần `.env` (copy từ `.env.example`) và Postgres chạy qua Docker trước khi `pnpm dev`. Script DB: `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:studio` (xem [DATABASE.md](docs/DATABASE.md)).
+Cần `.env` (copy từ `.env.example`) và Postgres chạy qua Docker trước khi dùng DB; `pnpm build` production cần `NEXT_PUBLIC_SITE_URL`. Test: `pnpm test` (Vitest), `pnpm test:e2e` (Playwright, lần đầu chạy `pnpm exec playwright install chromium`). Script DB: `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:studio` (xem [DATABASE.md](docs/DATABASE.md)).
 
 ## 4. Core Logic Summary
 
@@ -78,13 +76,27 @@ Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md
 
 **Bảo mật**
 - Mọi route và Server Action của admin phải kiểm tra phiên đăng nhập và vai trò ở server, không chỉ ẩn nút ở giao diện.
-- Secret chỉ nằm trong `.env`, không commit, không dùng tiền tố `NEXT_PUBLIC_` cho secret; luôn có `.env.example` không chứa giá trị thật.
+- Secret không bao giờ nằm trong source/git (giấu file trong source không phải bảo mật). Chỉ đọc secret qua `src/lib/env.server.ts` (server-only + Zod); `src/lib/env.ts` chỉ chứa biến `NEXT_PUBLIC_*` công khai; không log, không trả secret ra response; `.env.example` chỉ chứa tên biến.
+- Production: file env đặt ngoài thư mục source, chỉ tài khoản chạy app đọc được, truyền vào container lúc chạy, không đưa secret vào image (chi tiết [SECURITY.md](docs/SECURITY.md)).
 - Truy vấn DB chỉ qua Drizzle (tham số hóa); cấm nối chuỗi SQL.
 - Nội dung do Tiptap tạo ra phải được sanitize trước khi render ra HTML.
 - Form công khai phải có chống spam (honeypot hoặc Turnstile) và giới hạn tần suất.
 
-**Giao diện**
-- Chỉ dùng Tailwind + shadcn/ui; cấm CSS inline và file CSS riêng lẻ; màu, font, khoảng cách lấy từ design token, không hardcode mã màu.
+**Giao diện** (chi tiết [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md))
+- Sắc nét, rõ ràng, không "AI look": cấm màu xám, bóng đổ mờ/loang, blur/glassmorphism, gradient mờ, giảm opacity để làm mờ.
+- CSS gọn và phân cấp trong `src/styles/` (tokens → base → components). Cấm `style={{}}`, giá trị tùy ý (`bg-[#...]`, `w-[37px]`), CSS rời ngoài `src/styles/`; ESLint chặn các lỗi này.
+- Màu, cỡ, bán kính chỉ lấy từ token; chuỗi class lặp từ 2 nơi trở lên gom thành component (cva) hoặc lớp trong `components.css`.
+- Thêm component shadcn phải viết lại theo token và nguyên tắc trên (mặc định của shadcn dùng xám, opacity, bóng).
+
+**SEO** (chi tiết [SEO.md](docs/SEO.md))
+- Mọi trang công khai gọi `buildMetadata()` (title, description, canonical, hreflang vi/en/x-default, Open Graph); không tự viết metadata rời rạc.
+- Mỗi trang đúng 1 `<h1>`, heading không nhảy cấp, mọi ảnh có `alt`, URL ngắn không dấu; nội dung chính phải có trong HTML render từ server.
+- Trang mới phải thêm vào `src/app/sitemap.ts`. Bài blog chỉ xuất bản khi qua bộ kiểm tra SEO bắt buộc.
+
+**Hiệu suất** (chi tiết [PERFORMANCE.md](docs/PERFORMANCE.md))
+- Core Web Vitals: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1. Ảnh qua `next/image`, font qua `next/font`.
+- Hiệu ứng chỉ CSS đơn giản (transform/màu, ≤ 300ms, tôn trọng `prefers-reduced-motion`); cấm thư viện animation, parallax, video nền khi chưa được duyệt.
+- Code admin và Tiptap không được lọt vào bundle trang công khai.
 
 **Quy trình git**
 - Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`...).
@@ -99,6 +111,11 @@ Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md
 - [docs/DATABASE.md](docs/DATABASE.md): dùng khi đổi schema, tạo migration hoặc truy vấn dữ liệu.
 - [docs/I18N.md](docs/I18N.md): dùng khi thêm ngôn ngữ, thêm chuỗi giao diện hoặc nội dung song ngữ.
 - [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md): dùng khi viết hoặc review code; có quy ước đặt tên, mẫu Server Action.
+- [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md): dùng khi thiết kế giao diện, viết CSS hoặc thêm component; có điều cấm, kiến trúc CSS.
+- [docs/LANDING_PAGE_BLUEPRINT.md](docs/LANDING_PAGE_BLUEPRINT.md): dùng khi dựng trang chủ, trang sản phẩm, trang liên hệ; có thứ tự section và ràng buộc.
+- [docs/SEO.md](docs/SEO.md): dùng khi tạo trang, viết nội dung hoặc làm bộ kiểm tra SEO cho blog; có checklist.
+- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): dùng khi thêm trang, ảnh, hiệu ứng hoặc thư viện; có ngân sách và danh sách hiệu ứng.
+- [docs/SECURITY.md](docs/SECURITY.md): dùng khi thêm biến môi trường, tích hợp dịch vụ hoặc triển khai; có quy tắc bảo vệ secret.
 - [docs/PRD/](docs/PRD/): dùng trước khi làm một module để biết yêu cầu, phạm vi, tiêu chí hoàn thành (01 Public-Site đến 06 Admin-Leads-Users).
 - [docs/PLAN.md](docs/PLAN.md) và [docs/TASK.md](docs/TASK.md): dùng để biết lộ trình và việc đang làm.
 - [docs/CURRENT.md](docs/CURRENT.md): dùng đầu mỗi phiên để biết trạng thái hiện tại và việc tiếp theo.

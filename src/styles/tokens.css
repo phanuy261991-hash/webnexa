@@ -1,0 +1,42 @@
+/*
+ * TẦNG 1: TOKEN (một nguồn sự thật cho màu, bán kính, bóng).
+ * Thứ tự: primitive (giá trị thô) -> semantic (vai trò) -> dùng trong component.
+ * Quy tắc thiết kế: docs/DESIGN_PRINCIPLES.md (không xám, không bóng mờ, không blur).
+ * Giá trị màu hiện là TẠM, chờ chốt bảng màu thương hiệu (Q-15).
+ */
+
+/* Primitive: xóa toàn bộ thang mặc định của Tailwind để các lớp bị cấm không tồn tại */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --blur-*: initial;
+  --radius-*: initial;
+
+  /* Màu thô (TẠM). Không có thang xám. */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: #0b1b33;
+  --color-brand: #0a4dff;
+  --color-accent: #ffb800;
+
+  /* Bán kính góc: nhỏ và nhất quán (TẠM) */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Bóng chỉ có dạng cứng: lệch cố định, độ nhòe bằng 0 */
+  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Semantic: đặt tên theo vai trò, component chỉ dùng tầng này (bg-primary, text-foreground...) */
+@theme inline {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-ink);
+  --color-primary: var(--color-brand);
+  --color-primary-foreground: var(--color-white);
+  --color-accent-foreground: var(--color-ink);
+  --color-border: var(--color-ink);
+  --color-ring: var(--color-brand);
+}

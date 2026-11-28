@@ -11,6 +11,17 @@ next-env.d.ts
 .env
 .env.*
 !.env.example
+docker-compose.override.yml
+
+# Khóa, chứng chỉ, bản sao lưu (không bao giờ commit; xem docs/SECURITY.md)
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.dump
+/backups/
 
 # Logs và cache
 *.log
@@ -19,6 +30,10 @@ pnpm-debug.log*
 .eslintcache
 *.tsbuildinfo
 coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # Upload cục bộ (nếu lưu ảnh trên đĩa; xem Q-07)
 /uploads/

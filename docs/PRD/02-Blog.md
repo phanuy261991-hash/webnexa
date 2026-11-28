@@ -8,6 +8,9 @@ Hiển thị bài viết/tin tức song ngữ đã xuất bản. Việc soạn b
 - Chỉ hiển thị bài có trạng thái `published`.
 - Nội dung do Tiptap tạo ra phải sanitize trước khi render.
 - Mỗi bài có SEO riêng (title, description, ảnh đại diện) và hreflang.
+- Bài viết phân theo danh mục; có trang danh mục riêng (danh sách bài, title/description/canonical riêng, phân trang). Mô hình danh mục và URL chưa chốt (Q-24).
+- Dữ liệu có cấu trúc: `BlogPosting` cho bài, `BreadcrumbList` cho điều hướng; bài xuất hiện trong sitemap kèm hreflang.
+- Bài xuất bản đều đã qua bộ kiểm tra SEO bắt buộc ([SEO.md](../SEO.md), [PRD 05](05-Admin-Content.md)).
 - ISR: khi admin lưu/xuất bản, gọi revalidate trang bài, danh sách blog (cả `vi` và `en`).
 
 ## Chưa chốt

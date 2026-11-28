@@ -14,7 +14,7 @@ Mức ưu tiên: P1 = cần chốt trước khi viết code; P2 = trước khi l
 
 | # | Mục | Feature |
 |---|---|---|
-| Q-05 | Đăng nhập: email + mật khẩu hay thêm OAuth; thuật toán băm (argon2/bcrypt) | auth |
+| Q-05 | Đăng nhập: email + mật khẩu hay thêm OAuth; thuật toán băm (argon2/bcrypt); Auth.js bản `next-auth` 4.24.15 (stable) hay v5 (beta 5.0.0-beta.32) | auth |
 | Q-06 | Cách tạo tài khoản admin đầu tiên (seed script hay trang cài đặt) | auth |
 | Q-07 | Nơi lưu ảnh upload: ổ đĩa VPS hay object storage; giới hạn dung lượng/loại file | blog, products |
 | Q-08 | Hành vi khi bài blog chỉ có một ngôn ngữ (ẩn, hiện bản còn lại, hay bắt buộc đủ hai) | blog, i18n |
@@ -24,14 +24,22 @@ Mức ưu tiên: P1 = cần chốt trước khi viết code; P2 = trước khi l
 | Q-12 | Gửi email bằng Resend hay SMTP riêng; địa chỉ nhận thông báo lead | leads |
 | Q-13 | Route `/admin` có tiền tố locale không; giao diện admin có song ngữ không | admin |
 | Q-14 | Thời gian revalidate dự phòng của ISR (giây) | render |
-| Q-15 | Thông tin thương hiệu: logo, bảng màu, font, domain chính thức | giao diện |
+| Q-15 | Thông tin thương hiệu: logo, bảng màu (không dùng xám, D-31), font, bán kính góc, domain chính thức. `tokens.css` đang dùng giá trị TẠM | giao diện |
 | Q-16 | Nội dung chính: thông điệp, tính năng NEXA Med, thông tin liên hệ công ty | nội dung |
+| Q-22 | SEO: từ khóa mục tiêu từng trang (chính, phụ, tiếng Việt và tiếng Anh); duyệt ngưỡng bộ kiểm tra SEO (SEO.md); dùng Google Search Console/Bing Webmaster hay không | seo |
+| Q-23 | Thêm công cụ quét secret trước commit (secretlint hoặc gitleaks) hay không; nơi lưu env production | bảo mật |
+| Q-24 | Danh mục bài viết: 1 cấp hay nhiều cấp; 1 bài thuộc 1 hay nhiều danh mục; tên và slug danh mục song ngữ; URL bài (`/blog/<danh-mục>/<bài>` hay `/blog/<bài>` kèm trang danh mục riêng) | blog |
+| Q-25 | Landing page: cấu trúc section từng trang (trang chủ, NEXA Med, liên hệ); danh sách hiệu ứng được duyệt (PERFORMANCE.md); đã có ảnh chụp màn hình sản phẩm chưa | giao diện, nội dung |
+| Q-26 | Đường dẫn `/`: tự chuyển theo ngôn ngữ trình duyệt (đang bật mặc định của next-intl) hay luôn về `/vi` | i18n |
+| Q-27 | Trang sản phẩm có công khai bảng giá không; có làm trang riêng cho Tính năng và Chi phí (như trang tham khảo) hay gộp trong một trang | sản phẩm |
+| Q-28 | Kênh liên hệ thật: hotline, Zalo OA, email, địa chỉ, giờ làm việc; có dùng thanh liên hệ nổi không | liên hệ |
+| Q-29 | Có số liệu thật (số phòng khám, người dùng), logo và nhận xét khách hàng được phép đăng không; nếu chưa có thì bỏ các section đó | nội dung |
 
 ## P3: có thể để sau
 
 | # | Mục |
 |---|---|
-| Q-17 | Nhà cung cấp VPS, cấu hình Docker/Nginx, SSL |
+| Q-17 | Nhà cung cấp VPS, cấu hình Docker/Nginx, SSL. Người dùng còn phân vân VPS hay hosting thường (khuyến nghị VPS, D-08 giữ nguyên). Chạy chung NEXA Med trên 1 VPS: được ở giai đoạn đầu, nên tách khi có dữ liệu bệnh nhân thật; cần biết công nghệ NEXA Med |
 | Q-18 | CI/CD (GitHub Actions hay thủ công) |
 | Q-19 | Chiến lược backup Postgres và lịch backup |
 | Q-20 | Analytics (Google Analytics, Plausible hay không dùng) và banner cookie |

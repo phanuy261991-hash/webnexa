@@ -7,22 +7,28 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-002 Tạo CLAUDE.md và tài liệu dự án
 - [x] T-003 Chốt mục P1: chính sách version (D-21), test (D-22), đặt tên (D-23), script DB (D-26); version thật điền khi khởi tạo (T-009)
 - [x] T-004 `git init` nhánh `main`, có `.gitignore` (D-24); remote chưa có (Q-21)
-- [ ] T-005 Khởi tạo Next.js bằng pnpm, TypeScript strict
-- [ ] T-006 Cấu hình ESLint, Prettier, Tailwind, shadcn/ui
-- [ ] T-007 Cấu hình next-intl (vi/en), file `messages/vi.json`, `en.json`
-- [ ] T-008 Tạo `.env.example`, docker-compose Postgres, Drizzle config
-- [ ] T-009 Điền version thật vào CLAUDE.md, kiểm tra 5 lệnh Dev Commands chạy được
+- [x] T-005 Khởi tạo Next.js 16.4.6 bằng pnpm, TypeScript strict (version thật: D-28)
+- [x] T-006 Cấu hình ESLint, Prettier, Tailwind 4 + CSS 3 tầng trong `src/styles/`; shadcn chỉ giữ `components.json` + `cn` (D-37)
+- [x] T-007 Cấu hình next-intl (vi/en), `src/proxy.ts`, `messages/vi.json`, `en.json`
+- [x] T-008 `.env.example`, `docker-compose.yml` (Postgres 18), `drizzle.config.ts`
+- [x] T-009 Điền version thật vào CLAUDE.md; đã chạy được: install, dev (qua e2e), build, lint, typecheck, test, test:e2e
 - [x] T-010 Dựng khung thư mục (`src/...`, `messages/`, `public/`) và file cấu hình gốc (`.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`); chưa cài thư viện
-- [ ] T-011 Cấu hình Vitest + Playwright, thêm script `pnpm test`, `pnpm test:e2e`; cấu hình Husky + lint-staged + commitlint (Conventional Commits)
+- [x] T-011 Cấu hình Vitest + Playwright (`tests/unit`, `tests/e2e`), Husky + lint-staged + commitlint
+- [x] T-014 Nền SEO: `lib/seo.ts`, `sitemap.ts`, `robots.ts`, JSON-LD, test unit + e2e
+- [x] T-015 Bảo mật env: `lib/env.ts` (công khai) và `lib/env.server.ts` (server-only + Zod), `.dockerignore`, mở rộng `.gitignore`
+- [x] T-016 Viết tài liệu DESIGN_PRINCIPLES, SEO, PERFORMANCE, SECURITY, LANDING_PAGE_BLUEPRINT
 - [ ] T-012 Cấu hình remote GitHub khi người dùng cung cấp URL (Q-21); đề xuất bật bảo vệ nhánh `main` (D-27)
 - [ ] T-013 Thêm script `db:generate`, `db:migrate`, `db:studio` khi cấu hình Drizzle (D-26), cùng T-008
 
-## Giai đoạn 1: Site công khai (PRD 01)
-- [ ] T-101 Chốt Q-15 (thương hiệu), Q-16 (nội dung)
-- [ ] T-102 Layout chung: header, footer, chuyển ngôn ngữ
-- [ ] T-103 Trang chủ NEXA Solution
-- [ ] T-104 Trang NEXA Med
-- [ ] T-105 Metadata SEO và hreflang cho từng trang
+## Giai đoạn 1: Site công khai (PRD 01, LANDING_PAGE_BLUEPRINT)
+- [ ] T-101 Chốt Q-15 (thương hiệu), Q-16 (nội dung), Q-22 (từ khóa), Q-25 (section), Q-27 đến Q-29
+- [ ] T-102 Token thật trong `tokens.css` (màu, font, bán kính) thay giá trị TẠM
+- [ ] T-103 Layout chung: header dính, menu, footer, chuyển ngôn ngữ
+- [ ] T-104 Bộ section dùng chung: Hero, FeatureGrid, AlternatingFeature, StatsBand, LogoStrip, Faq, CtaBand
+- [ ] T-105 Trang chủ NEXA Solution
+- [ ] T-106 Trang NEXA Med
+- [ ] T-107 Metadata SEO, JSON-LD, cập nhật `sitemap.ts` cho từng trang mới
+- [ ] T-108 Lighthouse CI và kiểm tra ngân sách hiệu suất
 
 ## Giai đoạn 2: Form liên hệ (PRD 03)
 - [ ] T-201 Chốt Q-11 (chống spam), Q-12 (dịch vụ email)

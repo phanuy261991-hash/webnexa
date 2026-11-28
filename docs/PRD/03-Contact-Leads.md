@@ -8,6 +8,7 @@ Khách truy cập công khai.
 
 ## Yêu cầu chức năng (đã chốt)
 - Route: `/[locale]/contact`; có thể nhúng nút đăng ký demo trên trang sản phẩm.
+- Trang liên hệ thiết kế dạng landing page (lợi ích khi liên hệ, form, thông tin liên hệ, FAQ ngắn), tối ưu SEO theo [SEO.md](../SEO.md). Trang cảm ơn sau khi gửi form đặt `noindex`.
 - Gửi qua Server Action: validate Zod → chống spam → lưu bảng `leads` → gửi email thông báo.
 - Lỗi gửi email không làm mất bản ghi lead; trả thông báo thân thiện cho khách.
 - Thông báo và nhãn form dùng next-intl (vi/en).

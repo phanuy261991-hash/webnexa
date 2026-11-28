@@ -41,4 +41,5 @@ Thiếu bước 1 hoặc 2 là lỗi, không được merge.
 - Lint/format đã chốt: ESLint + Prettier (cấm thêm Biome).
 - Test đã chốt (D-22): Vitest cho unit (schema Zod, kiểm quyền, hàm tiện ích), Playwright cho luồng quan trọng (gửi form, đăng nhập, editor bị chặn quyền, đăng bài).
 - Mọi logic kiểm quyền và schema Zod mới phải có test Vitest đi kèm.
-- Lệnh `pnpm test` / `pnpm test:e2e` chưa tạo; tạo khi cấu hình công cụ (xem T-011 trong [TASK.md](TASK.md)).
+- Lệnh: `pnpm test` (Vitest, `tests/unit/*.test.ts`) và `pnpm test:e2e` (Playwright, `tests/e2e/*.spec.ts`). Hook Git (Husky) chạy lint-staged và `pnpm typecheck` trước commit, commitlint kiểm tra thông điệp commit.
+- ESLint chặn thêm: `style={{}}`, class xám/blur/bóng mờ, giá trị tùy ý kiểu `bg-[#...]` trong `src/` (xem [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md)).

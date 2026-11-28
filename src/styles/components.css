@@ -1,0 +1,10 @@
+/*
+ * TẦNG 3: COMPONENT DÙNG CHUNG (mẫu lặp lại nhiều nơi).
+ * Đặt tên theo vai trò, không theo hình thức. Chỉ dùng class theo token.
+ * Biến thể của từng component React làm bằng cva trong chính component đó.
+ */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 md:px-8;
+  }
+}

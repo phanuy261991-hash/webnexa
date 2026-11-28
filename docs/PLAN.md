@@ -5,7 +5,7 @@ Thứ tự theo phụ thuộc kỹ thuật, làm tuần tự. Chi tiết việc 
 | Giai đoạn | Mục tiêu | PRD | Điều kiện để bắt đầu |
 |---|---|---|---|
 | 0. Chuẩn bị | Chốt mục P1, `git init`, khởi tạo Next.js + công cụ | — | Q-01 đến Q-04, Q-21 |
-| 1. Site công khai | Layout, i18n, trang chủ NEXA Solution, trang NEXA Med | 01 | Q-15, Q-16 |
+| 1. Site công khai | Landing page: layout, trang chủ NEXA Solution, trang NEXA Med; hiệu ứng đơn giản; tối ưu từ khóa SEO; đo hiệu suất | 01 | Q-15, Q-16, Q-22, Q-25 |
 | 2. Form liên hệ | Form, lưu Postgres, gửi email, chống spam | 03 | Q-11, Q-12; Postgres + Drizzle chạy |
 | 3. Đăng nhập | Auth.js, vai trò admin/editor, bảo vệ route admin | 04 | Q-05, Q-06, Q-13 |
 | 4. Blog | Admin viết/xuất bản bài VI/EN, trang blog công khai, ISR | 02, 05 | Giai đoạn 3 xong; Q-07, Q-08, Q-09 |

@@ -2,6 +2,28 @@
 
 Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục gồm ngày, thay đổi, file bị ảnh hưởng. Thay đổi lớn về hướng đi cũng ghi trong [DECISIONS.md](DECISIONS.md).
 
+## 2026-11-28: Phiên 1 (tiếp), khởi tạo mã nguồn Next.js
+
+### Added
+- Dự án Next.js 16.4.6 + React 19.3.1 + TypeScript 6.0.3 strict, Tailwind 4.3.5, pnpm (D-28). Cấu hình: `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `.prettierrc.json`, `.prettierignore`, `.nvmrc`.
+- i18n next-intl: `src/i18n/{routing,navigation,request}.ts`, `src/proxy.ts` (Next 16 dùng `proxy.ts` thay `middleware.ts`), `messages/{vi,en}.json`, route `src/app/[locale]/{layout,page}.tsx`.
+- CSS 3 tầng `src/styles/{tokens,base,components}.css` (D-32); xóa thang màu/bóng/blur mặc định của Tailwind nên class xám và bóng mờ không còn tồn tại. Màu hiện là giá trị TẠM (Q-15).
+- ESLint chặn: `any`, `@ts-ignore`, `console.log`, `style={{}}`, class xám/blur/bóng mờ, giá trị tùy ý `bg-[#...]` (D-31, D-32). Đã kiểm chứng bằng file vi phạm thử.
+- Nền SEO: `src/lib/seo.ts` (`buildMetadata`, hreflang), `src/app/{sitemap,robots}.ts`, `src/components/seo/json-ld.tsx`.
+- Bảo mật env: `src/lib/env.ts` (chỉ `NEXT_PUBLIC_*`) và `src/lib/env.server.ts` (`server-only` + Zod); `.dockerignore`; `.gitignore` bổ sung khóa, chứng chỉ, bản sao lưu (D-35).
+- Test: Vitest (`tests/unit`, 6 test) và Playwright (`tests/e2e`, 8 test) — tất cả đều qua. Husky + lint-staged + commitlint.
+- `docker-compose.yml` (Postgres 18, bind `127.0.0.1`), `drizzle.config.ts`, script `db:generate`/`db:migrate`/`db:studio`.
+- Tài liệu mới: `DESIGN_PRINCIPLES.md` (D-31, D-32), `SEO.md` (D-33), `PERFORMANCE.md` (D-34), `SECURITY.md` (D-35), `LANDING_PAGE_BLUEPRINT.md` (D-38).
+- `AGENTS.md` ở gốc do `next dev` tự sinh; giữ nguyên, không sửa tay.
+
+### Changed
+- `CLAUDE.md`: thay "(chưa chốt version)" bằng version thật; thêm ràng buộc Giao diện, SEO, Hiệu suất; viết lại mục Bảo mật.
+- Chốt phương án A đầy đủ (D-36); PRD 01, 02, 03, 05 bổ sung yêu cầu landing page, danh mục bài viết, trình soạn thảo và bộ kiểm tra SEO.
+- Không dùng component sinh bởi `shadcn init` vì vi phạm nguyên tắc thiết kế (D-37).
+
+### Fixed
+- Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
+
 ## 2026-11-28: Phiên 1 (tiếp), chốt đợt P1 và khởi tạo git
 
 ### Changed

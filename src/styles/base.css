@@ -1,0 +1,16 @@
+/* TẦNG 2: BASE (kiểu phần tử toàn cục, không chứa class riêng của component) */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Focus rõ nét: viền đặc, tương phản cao, không vòng sáng mờ */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
