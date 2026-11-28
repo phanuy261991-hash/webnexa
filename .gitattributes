@@ -1,0 +1,8 @@
+# Thống nhất LF để khớp môi trường Linux (VPS, Docker) dù phát triển trên Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
