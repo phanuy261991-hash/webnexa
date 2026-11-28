@@ -21,6 +21,8 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 - Chốt phương án A đầy đủ (D-36); PRD 01, 02, 03, 05 bổ sung yêu cầu landing page, danh mục bài viết, trình soạn thảo và bộ kiểm tra SEO.
 - Không dùng component sinh bởi `shadcn init` vì vi phạm nguyên tắc thiết kế (D-37).
 
+- Remote `origin` trỏ tới GitHub (repo private); đã push `main` và `chore/init-nextjs` (D-39).
+
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 

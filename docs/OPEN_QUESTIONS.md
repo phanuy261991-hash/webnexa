@@ -43,8 +43,8 @@ Mức ưu tiên: P1 = cần chốt trước khi viết code; P2 = trước khi l
 | Q-18 | CI/CD (GitHub Actions hay thủ công) |
 | Q-19 | Chiến lược backup Postgres và lịch backup |
 | Q-20 | Analytics (Google Analytics, Plausible hay không dùng) và banner cookie |
-| Q-21 | URL repo GitHub (private) để cấu hình remote; đã chốt dùng GitHub và quy trình nhánh (D-27), chờ người dùng tạo repo |
+| Q-21b | Bật bảo vệ nhánh `main` trên GitHub (yêu cầu pull request, chặn force-push) — cần người dùng làm trong phần Settings của repo |
 
 ## Đã chốt trong phiên 1 (xem DECISIONS.md)
 
-Cách render (ISR), quyền editor, mức sửa nội dung sản phẩm, ESLint + Prettier, trạng thái bài viết `draft`/`published`, chính sách version (D-21), Vitest + Playwright (D-22), quy ước đặt tên + comment tiếng Việt (D-23), `git init` (D-24), script DB (D-26), GitHub + quy trình nhánh (D-27).
+Cách render (ISR), quyền editor, mức sửa nội dung sản phẩm, ESLint + Prettier, trạng thái bài viết `draft`/`published`, chính sách version (D-21), Vitest + Playwright (D-22), quy ước đặt tên + comment tiếng Việt (D-23), `git init` (D-24), script DB (D-26), GitHub + quy trình nhánh (D-27), remote repo (D-39).

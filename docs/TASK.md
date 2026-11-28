@@ -17,7 +17,8 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-014 Nền SEO: `lib/seo.ts`, `sitemap.ts`, `robots.ts`, JSON-LD, test unit + e2e
 - [x] T-015 Bảo mật env: `lib/env.ts` (công khai) và `lib/env.server.ts` (server-only + Zod), `.dockerignore`, mở rộng `.gitignore`
 - [x] T-016 Viết tài liệu DESIGN_PRINCIPLES, SEO, PERFORMANCE, SECURITY, LANDING_PAGE_BLUEPRINT
-- [ ] T-012 Cấu hình remote GitHub khi người dùng cung cấp URL (Q-21); đề xuất bật bảo vệ nhánh `main` (D-27)
+- [x] T-012 Cấu hình remote GitHub và push `main` + `chore/init-nextjs` (D-39)
+- [ ] T-017 Người dùng bật bảo vệ nhánh `main` trên GitHub (Q-21b) và gộp PR `chore/init-nextjs` vào `main`
 - [ ] T-013 Thêm script `db:generate`, `db:migrate`, `db:studio` khi cấu hình Drizzle (D-26), cùng T-008
 
 ## Giai đoạn 1: Site công khai (PRD 01, LANDING_PAGE_BLUEPRINT)

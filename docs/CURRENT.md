@@ -14,7 +14,7 @@ Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết đ�
 
 - Giai đoạn 0 (chuẩn bị) **đã xong**. Nền dự án chạy được; chưa có nội dung trang thật.
 - Đã kiểm chứng: `pnpm build` (các trang dựng tĩnh), `pnpm lint`, `pnpm typecheck`, `pnpm test` (6 test unit), `pnpm test:e2e` (8 test Playwright) — tất cả đều qua. CSS build ra khoảng 7 KB, không chứa màu xám.
-- Git: nhánh `main` và `chore/init-nextjs`; remote GitHub `origin`.
+- Git: remote `origin` = `github.com/phanuy261991-hash/webnexa` (private). Nhánh `main` mới có tài liệu ban đầu; **toàn bộ mã nguồn nằm ở nhánh `chore/init-nextjs`, chờ gộp vào `main` qua pull request** (T-017).
 - Chưa có: nội dung trang thật, Auth.js, Tiptap, schema DB, Dockerfile production.
 
 ## Quyết định chính (chi tiết ở [DECISIONS.md](DECISIONS.md))
