@@ -28,6 +28,7 @@ Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt c�
 │  ├─ /tinh-nang/dat-lich-tiep-nhan  Đặt lịch và tiếp nhận              [ ]
 │  ├─ /tinh-nang/kham-benh           Khám bệnh và bệnh án điện tử       [ ]
 │  └─ /tinh-nang/kho-thuoc           Kho thuốc và vật tư                [ ]
+├─ /ve-chung-toi                    Về chúng tôi (thay khối #congty)    [ ] mockup chờ duyệt
 ├─ /bang-gia                        Bảng giá chi tiết                  [ ]
 ├─ /lien-he                         Liên hệ                            [ ]
 │

@@ -26,6 +26,11 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-04 (tiếp): Mockup trang tính năng được duyệt, thêm mockup Về chúng tôi
+
+- Người dùng duyệt mockup `/tinh-nang` (sau khi dải "Luồng khám" đổi từ ô phẳng sang thẻ nổi có số trong vòng tròn và đường nối nét đứt; áp dụng cả dải 4 bước ở trang Kho thuốc). Tạm chưa code.
+- Dựng mockup trang `/ve-chung-toi` (máy tính và 390px) theo yêu cầu bỏ khối Về chúng tôi khỏi trang chủ: hero có khung cam kết cách làm, dải 4 con số chạy khi tải đè lên hero, giới thiệu và thông tin pháp nhân, sứ mệnh/tầm nhìn/giá trị, lịch sử phát triển, đội ngũ, đối tác, liên hệ. Mọi dữ liệu chưa có thật mang nhãn cam "Mẫu". Chưa viết code.
+
 ## 2026-12-04: Đổi hướng sang website NEXA Med bằng Astro
 
 Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/`), chọn Astro thay Next.js và bỏ phần admin. Website NEXA Solution tạm dừng, tài liệu và mockup đã duyệt giữ trong git.

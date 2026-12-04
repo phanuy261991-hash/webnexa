@@ -32,7 +32,7 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 ## Đang chờ duyệt: mockup các trang tính năng
 
-Người dùng muốn mỗi chức năng phổ biến là một landing page. Đã chốt (2026-12-04): làm thử **3 trang** (Đặt lịch và tiếp nhận, Khám bệnh và bệnh án điện tử, Kho thuốc và vật tư); cấu trúc `/tinh-nang` (trang tổng hợp) + `/tinh-nang/<tên>`; menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách. Mockup (trang tổng hợp, landing Kho thuốc, bản điện thoại): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . **Chưa viết code** cho tới khi người dùng duyệt (D-41). Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình chưa có nên dùng khung giữ chỗ.
+Người dùng muốn mỗi chức năng phổ biến là một landing page. Đã chốt (2026-12-04): làm thử **3 trang** (Đặt lịch và tiếp nhận, Khám bệnh và bệnh án điện tử, Kho thuốc và vật tư); cấu trúc `/tinh-nang` (trang tổng hợp) + `/tinh-nang/<tên>`; menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách. Mockup (trang tổng hợp, landing Kho thuốc, bản điện thoại): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Người dùng đã **duyệt** mockup này (2026-12-04, sau khi dải bước đổi sang thẻ nổi) nhưng yêu cầu **tạm chưa code**. Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình chưa có nên dùng khung giữ chỗ.
 
 ## Bản xem thử GitHub Pages (D-55)
 
@@ -83,3 +83,12 @@ docs/reference/               brief và mockup gốc
 ```
 
 `DECISIONS.md` và `CHANGELOG.md` còn chứa nhiều mục của hướng Next.js cũ; chúng là lịch sử nên giữ nguyên, quyết định nào bị thay thế đã ghi rõ ở D-50 đến D-54.
+
+## Đang chờ duyệt: mockup trang Về chúng tôi
+
+Người dùng (2026-12-04) muốn bỏ khối "Về chúng tôi" khỏi trang chủ và đưa thành trang riêng `/ve-chung-toi`: giới thiệu công ty, sứ mệnh, tầm nhìn, lịch sử phát triển, đội ngũ, đối tác và khách hàng, liên hệ, cùng dải con số chạy khi tải trang. Mockup (bảng 4 và 5 trong cùng artifact, bản máy tính và 390px): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Thiết kế theo gợi ý của skill ui-ux-pro-max: kiểu Soft UI, dải con số đè lên đáy hero (bằng chứng đặt ngay sau hero), mọi biểu tượng là SVG nét 2px. **Chưa viết code** cho tới khi người dùng duyệt (D-41).
+
+Điểm cần lưu ý khi code:
+- Mọi mục có nhãn cam "Mẫu" (con số, mốc lịch sử, đội ngũ, logo đối tác, pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn) là dữ liệu chưa có thật; phải giữ nhãn và cờ `isPlaceholder` cho tới khi có số thật. Không tự bịa.
+- Số chạy khi tải: chữ số nằm sẵn trong HTML; hiệu ứng chạy bằng CSS `@property` (đã thử trên Chromium, chạy đúng từ 0 đến đích) và dừng khi `prefers-reduced-motion`. Trình duyệt không hỗ trợ `@property` thì thấy số đích ngay, không hỏng. Chưa chốt: dùng CSS này hay IntersectionObserver (chạy khi cuộn tới).
+- Menu: mục "Về chúng tôi" trỏ tới `/ve-chung-toi` thay cho `/#congty`; xoá `About.astro` khỏi `src/pages/index.astro`; thêm vào `docs/SITEMAP.md`; cập nhật `COMPANY`/`CONTACT` trong `src/consts.ts`.

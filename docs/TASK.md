@@ -45,7 +45,10 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 ## Giai đoạn 6: Trang tính năng (landing page từng chức năng)
 - [x] T-251 Chốt phạm vi: 3 trang thử, `/tinh-nang/<tên>`, menu bấm vào trang tổng hợp
 - [x] T-252 Dựng mockup: trang tổng hợp, landing Kho thuốc, bản điện thoại
-- [!] T-253 Người dùng duyệt mockup — **chờ duyệt**; chưa code
+- [x] T-253 Người dùng duyệt mockup trang tính năng (2026-12-04); tạm chưa code
 - [ ] T-254 Code trang tổng hợp `/tinh-nang` và khuôn landing dùng chung
 - [ ] T-255 Ba trang: kho-thuoc, kham-benh, dat-lich-tiep-nhan (nội dung từ `nexamed-full.txt`)
 - [ ] T-256 Cập nhật menu, sitemap, JSON-LD FAQ cho từng trang; thay khung giữ chỗ bằng ảnh thật khi có
+- [x] T-257 Dựng mockup trang Về chúng tôi (máy tính + 390px)
+- [!] T-258 Người dùng duyệt mockup Về chúng tôi — **chờ duyệt**; chưa code
+- [ ] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu, thêm sitemap
