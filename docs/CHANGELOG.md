@@ -65,6 +65,8 @@ Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/
 - Sửa Accessibility trang chủ: liên kết hotline trong đoạn chữ ở khối Hỏi AI thiếu gạch chân (`AskAi.astro`).
 - Kiểm 11 cỡ màn hình (320, 360, 390, 414, 600, 768, 820, 1024, 1280, 1440, 1920) trên 4 trang: **không cuộn ngang ở cỡ nào**.
 - Sửa vùng bấm dưới 44px: logo, mục menu ngang, "Xem tất cả bài viết", breadcrumb ở blog. Sau sửa, đo lại không còn vùng bấm nào dưới 44px.
+- Bỏ dòng huy hiệu `Đang chạy thật tại phòng khám · bản 0.9.7` ở đầu Hero theo yêu cầu người dùng (gồm cả CSS `.badge`). Thông tin phiên bản vẫn còn ở phần Về chúng tôi và Hỏi đáp.
+
 ### Removed (tài liệu của hướng cũ)
 - `docs/PRD/*`, `ADMIN_CMS`, `DATABASE`, `I18N`, `LANDING_PAGE_BLUEPRINT`, `ARCHITECTURE`, `PLAN`, `SECURITY`, `PERFORMANCE`. Lấy lại từ nhánh `chore/init-nextjs` nếu cần.
 - Số trang build nay là 6 (thêm 404); `dist/sitemap-0.xml` có 5 URL vì 404 bị loại.
