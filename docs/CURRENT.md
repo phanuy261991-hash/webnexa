@@ -1,57 +1,53 @@
 # CURRENT: Trạng thái hiện tại
 
-Cập nhật lần cuối: 2026-11-28 (phiên 1)
+Cập nhật lần cuối: 2026-12-04
 
 Đọc file này đầu mỗi phiên, sau đó đọc [CLAUDE.md](../CLAUDE.md). Cuối phiên: cập nhật "Trạng thái", "Việc tiếp theo", [TASK.md](TASK.md), và thêm mục vào [CHANGELOG.md](CHANGELOG.md).
 
-## Bối cảnh dự án
+## Dự án này là gì
 
-Website cho công ty NEXA Solution, sản phẩm đầu tiên NEXA Med; sau này thêm NEXA Edu, NEXA ERM. Chủ dự án không chỉ định sẵn công nghệ, đã chốt qua trắc nghiệm. Giao tiếp bằng tiếng Việt.
+Website giới thiệu **NEXA Med** — phần mềm quản lý phòng khám của NEXA Solution. Tên miền dự kiến `nexamed.vn`. Trang thuần tĩnh, chỉ tiếng Việt, có blog bằng Markdown.
 
-Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết định đã chốt, ưu tiên dùng chung code, code gọn và bảo mật. Với mục chưa chốt, hỏi dạng trắc nghiệm có giải thích ưu/nhược và đánh dấu phương án đề xuất.
+**Đổi hướng ngày 2026-12-04 (D-50 đến D-54):** trước đó dự án là website công ty NEXA Solution dùng Next.js. Người dùng cung cấp brief và mockup riêng cho NEXA Med, chọn Astro và bỏ phần admin. Website NEXA Solution tạm dừng, tài liệu và mockup đã duyệt giữ lại trong git để làm sau.
+
+Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết định đã chốt, **dựng mockup cho duyệt trước khi code giao diện (D-41)**, ưu tiên dùng chung code, code gọn và bảo mật.
 
 ## Trạng thái
 
-- Giai đoạn 0 (chuẩn bị) **đã xong**. Nền dự án chạy được; chưa có nội dung trang thật.
-- Đã kiểm chứng: `pnpm build` (các trang dựng tĩnh), `pnpm lint`, `pnpm typecheck`, `pnpm test` (6 test unit), `pnpm test:e2e` (8 test Playwright) — tất cả đều qua. CSS build ra khoảng 7 KB, không chứa màu xám.
-- Git: remote `origin` = `github.com/phanuy261991-hash/webnexa` (private). Nhánh `main` mới có tài liệu ban đầu; **toàn bộ mã nguồn nằm ở nhánh `chore/init-nextjs`, chờ gộp vào `main` qua pull request** (T-017).
-- Chưa có: nội dung trang thật, Auth.js, Tiptap, schema DB, Dockerfile production.
-
-## Quyết định chính (chi tiết ở [DECISIONS.md](DECISIONS.md))
-
-- Phương án A đầy đủ (D-36): site công khai dạng landing page + admin tự viết có quản lý bài theo danh mục và trình soạn thảo.
-- Next.js 16.4.6, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.5, next-intl 4.16.2, Drizzle 0.45.4, pnpm (D-28).
-- **Next 16 khác kiến thức cũ**: dùng `src/proxy.ts` thay `middleware.ts`, `params` là Promise. Đọc `node_modules/next/dist/docs/` trước khi viết code Next.
-- Thiết kế sắc nét, cấm xám/bóng mờ/blur (D-31); CSS 3 tầng trong `src/styles/` (D-32); ESLint chặn vi phạm.
-- SEO từ đầu (D-33), ưu tiên hiệu suất và hiệu ứng đơn giản (D-34), secret không nằm trong source (D-35).
-- Bố cục landing page học từ vttechsolution.com, không sao chép nhận diện (D-38).
+- Nhánh `feat/nexamed-astro`. Nhánh `chore/init-nextjs` giữ nguyên dự án Next.js cũ.
+- **Đã chạy được**: `pnpm build` ra 5 trang tĩnh, `pnpm lint` sạch, `astro check` 0 lỗi 0 cảnh báo.
+- Đã kiểm bằng ảnh chụp thật qua máy chủ preview ở 390px, 768px, 1440px: không cuộn ngang, phông Be Vietnam Pro tải đúng, không lỗi console.
+- Trang chủ đủ 16 section theo mockup đã duyệt (`docs/reference/mockup-nexamed-v1.html`).
+- Blog: 3 bài mẫu, trang danh sách, trang bài viết, RSS, JSON-LD `BlogPosting` và `BreadcrumbList`.
+- SEO: sitemap tự sinh, robots.txt, canonical, Open Graph, JSON-LD `SoftwareApplication` + `FAQPage`.
+- `public/nexamed-full.txt`: tài liệu đầy đủ cho khối Hỏi AI đọc.
 
 ## Đang chờ người dùng
 
-- **Duyệt mockup v3**: https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF (trang chủ + trang liên hệ). Bản v1 bị chê nhạt và lỗi thời; v3 đã đổi hướng theo D-47.
-- **Chờ nhận**: file logo gốc (Q-33), thông tin liên hệ thật (Q-28), ảnh chụp màn hình NEXA Med, số liệu và nhận xét khách hàng thật (Q-29).
+- **Ba vùng dữ liệu mẫu** (có nhãn cam trên trang, `TODO` trong mã): trích dẫn phòng khám pilot, bảng giá thật, pháp nhân và email. Không đưa trang lên mạng khi chưa có.
+- **Sáu ảnh chụp màn hình** từ bản demo 0.9.7. Lưu ý: dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập vài dòng mẫu trước khi chụp bước 04. Không để dữ liệu bệnh nhân thật trong ảnh.
+- **Ảnh chia sẻ mạng xã hội** `public/og-default.png` chưa có.
+- Link fanpage Facebook thật.
 
 ## Việc tiếp theo (chi tiết ở [TASK.md](TASK.md))
 
-1. Chốt nhóm câu hỏi cho giai đoạn 1: Q-15 (logo, màu, font, domain), Q-16 (nội dung), Q-22 (từ khóa), Q-25 (section và hiệu ứng), Q-27 (bảng giá), Q-28 (kênh liên hệ), Q-29 (số liệu, khách hàng thật). Không có các mục này thì không dựng được trang thật.
-2. Q-26: đường dẫn `/` giữ chuyển theo ngôn ngữ trình duyệt hay luôn về `/vi`.
-3. T-102: thay token TẠM trong `src/styles/tokens.css` bằng màu và font thương hiệu.
-4. T-103, T-104: layout chung và bộ section dùng chung, theo [LANDING_PAGE_BLUEPRINT.md](LANDING_PAGE_BLUEPRINT.md).
-5. T-105 đến T-108: trang chủ, trang NEXA Med, SEO từng trang, đo hiệu suất.
+1. Chạy Lighthouse trên bản build, chỉnh cho đạt ≥ 90 mobile ở Performance và SEO.
+2. Nhận ảnh chụp màn hình, thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu.
+3. Ba trang phụ nếu cần: Tính năng, Bảng giá, Liên hệ.
+4. Điền ba vùng dữ liệu thật rồi mới deploy.
+5. Chốt nơi deploy (Cloudflare Pages hoặc Netlify đều chạy được vì là trang tĩnh).
 
 ## Rủi ro và lưu ý
 
-- **Nội dung là nút thắt lớn nhất.** Code đã sẵn sàng nhưng chưa có logo, màu, ảnh chụp màn hình NEXA Med, số liệu và nội dung thật. Thiếu các thứ này thì trang chỉ là khung rỗng.
-- Phạm vi admin lớn (auth, phân quyền, upload, Tiptap, bộ kiểm tra SEO, danh mục, sửa nội dung sản phẩm). Làm tuần tự theo PLAN, không song song.
-- Tự vận hành VPS: tự lo SSL, backup, cập nhật bảo mật (Q-17 đến Q-19, Q-23). Người dùng từng phân vân giữa VPS và hosting thường; D-08 giữ nguyên VPS vì cần Postgres và Node.
-- `tokens.css` đang dùng màu TẠM; không coi là màu thương hiệu.
-- Ngưỡng trong SEO.md và PERFORMANCE.md là đề xuất, người dùng chưa duyệt (Q-22).
-- Bảng `leads` chứa dữ liệu cá nhân: chỉ admin đọc, không log nội dung.
-- Mỗi Server Action ghi dữ liệu phải: kiểm quyền → validate Zod → ghi → revalidate ISR.
-- Thêm component shadcn phải viết lại theo token; bản mặc định dùng xám, opacity và bóng (D-37).
+- **Astro tĩnh không chạy được admin CMS.** Nếu sau này cần người không biết code đăng bài, có ba đường: thêm SSR vào Astro, dùng CMS ngoài như Decap (lưu bài vào git, miễn phí), hoặc dựng app riêng. Ghi rõ ở D-51.
+- TypeScript phải giữ `~6.0.3`; `@astrojs/check` chưa hỗ trợ TS 7.
+- Schema bài viết bắt buộc đủ trường SEO, thiếu là build lỗi. Đây là chủ ý, không phải lỗi.
+- Quầng sáng trang trí (`.glow`) tràn ra ngoài khung là chủ ý, nằm trong phần tử có `overflow: hidden`.
+- Mockup NEXA Solution đã duyệt vẫn còn tại https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF
+- Nhiều tài liệu trong `docs/` vẫn viết cho dự án Next.js cũ (ADMIN_CMS, DATABASE, I18N, SITEMAP, LANDING_PAGE_BLUEPRINT, PRD). Chúng chưa được cập nhật theo hướng mới và chỉ dùng lại khi quay về làm website NEXA Solution.
 
 ## Cách tiếp tục phiên mới
 
 1. Đọc CURRENT.md → CLAUDE.md → [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
-2. Đọc PRD và file kỹ thuật theo việc sắp làm (xem "Additional Documentation" trong CLAUDE.md).
+2. Xem `docs/reference/BRIEF-nexamed-v1.md` và `mockup-nexamed-v1.html` để biết yêu cầu gốc.
 3. Nếu yêu cầu mới trái với [DECISIONS.md](DECISIONS.md), nêu rõ mâu thuẫn và hỏi trước khi làm.

@@ -1,0 +1,188 @@
+---
+/** Bảng so sánh ba kiểu cài đặt. Dữ liệu tách riêng để sửa một chỗ. */
+const columns = [
+  { name: "Cài tại phòng khám", highlight: true },
+  { name: "Máy chủ riêng (VPS)", highlight: false },
+  { name: "SaaS", highlight: false },
+];
+
+const rows = [
+  {
+    label: "Dữ liệu nằm ở",
+    cells: [
+      "Máy tính, NAS hoặc máy chủ đặt tại phòng khám",
+      "VPS do phòng khám hoặc NEXA Solution thuê",
+      "Hạ tầng dùng chung, mỗi phòng khám một tên miền phụ",
+    ],
+  },
+  {
+    label: "Truy cập",
+    cells: [
+      "Mạng nội bộ, vào bằng địa chỉ IP",
+      "Tên miền, có HTTPS",
+      "Tên miền phụ riêng, có HTTPS",
+    ],
+  },
+  {
+    label: "Mất Internet",
+    accent: true,
+    cells: ["Vẫn dùng bình thường trong mạng nội bộ", "Không truy cập được", "Không truy cập được"],
+  },
+  {
+    label: "Phù hợp với",
+    cells: [
+      "Phòng khám muốn dữ liệu nằm trong nhà, mạng Internet không ổn định",
+      "Nhiều chi nhánh, cần truy cập từ ngoài",
+      "Muốn dùng ngay, không quản hạ tầng",
+    ],
+  },
+  {
+    label: "Hiện bán theo",
+    cells: ["Mua đứt", "Mua đứt", "Sắp có, liên hệ để biết thêm"],
+  },
+];
+---
+
+<section id="trienkhai" class="deploy">
+  <div class="wrap">
+    <span class="eyebrow">Triển khai</span>
+    <div class="head reveal">
+      <h2 class="h-section">Dữ liệu của phòng khám nằm ở đâu là do phòng khám chọn</h2>
+      <p class="lede">
+        Cùng một phần mềm, ba cách cài. Chọn cách nào là tuỳ hạ tầng và cách phòng khám muốn giữ dữ
+        liệu.
+      </p>
+    </div>
+
+    <div class="scroller reveal">
+      <table>
+        <caption class="sr-only">So sánh ba cách triển khai NEXA Med</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="sr-only">Tiêu chí</span>
+            </th>
+            {columns.map((col) => (
+              <th scope="col">
+                <span class:list={["pill", col.highlight && "pill-on"]}>{col.name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class:list={[row.accent && "accent"]}>
+              <th scope="row" class="lab">
+                {row.label}
+              </th>
+              {row.cells.map((cell, i) => (
+                <td class:list={[row.accent && (i === 0 ? "good" : "warn")]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="after reveal">
+      Hiện NEXA Solution ưu tiên bản cài tại phòng khám. Nếu đường truyền ở chỗ anh chị hay rớt, đây
+      là lựa chọn an toàn nhất: mất Internet thì phòng khám vẫn khám và thu tiền bình thường.
+    </p>
+  </div>
+</section>
+
+<style>
+  .deploy {
+    background: var(--color-surface);
+    padding-block: 100px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    margin: 14px 0 48px;
+  }
+  .head h2 {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .head .lede {
+    flex: 1 1 380px;
+    min-width: 0;
+    align-self: flex-end;
+  }
+
+  .scroller {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 15px;
+    line-height: 1.6;
+    vertical-align: top;
+  }
+  thead th {
+    font-weight: 600;
+    font-size: 14px;
+  }
+  thead th:first-child {
+    width: 160px;
+  }
+
+  .pill {
+    display: inline-block;
+    background: #eef1f0;
+    border-radius: var(--radius-pill);
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .pill-on {
+    background: var(--color-teal);
+    color: var(--color-surface);
+  }
+
+  .lab {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+  .accent {
+    background: var(--color-tint);
+  }
+  .accent .lab {
+    color: var(--color-teal-text);
+  }
+  .good {
+    color: var(--color-teal);
+    font-weight: 600;
+  }
+  .warn {
+    color: var(--color-amber-text);
+  }
+
+  .after {
+    margin-top: 36px;
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 820px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

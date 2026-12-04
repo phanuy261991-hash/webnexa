@@ -1,106 +1,46 @@
 /*
- * TẦNG 1: TOKEN (một nguồn sự thật cho màu, bán kính, bóng).
- * Thứ tự: primitive (giá trị thô) -> semantic (vai trò) -> dùng trong component.
- * Quy tắc thiết kế: docs/DESIGN_PRINCIPLES.md (không xám, không bóng mờ, không blur).
- *
- * Nguồn màu, font, bán kính: design system "NEXA Med" của người dùng (D-45).
- * Thang chữ được mở rộng cho web marketing: design system gốc dựng cho app nội bộ
- * mật độ cao, cỡ chữ tối đa 30px, quá nhỏ cho tiêu đề trang landing.
- *
- * D-47: được dùng gradient, bóng nhiều tầng và quầng sáng để tạo chiều sâu.
- * Ràng buộc còn lại là không trông như mẫu AI sinh ra (xem docs/DESIGN_PRINCIPLES.md).
+ * TẦNG 1: TOKEN — một nguồn sự thật cho màu, phông, bán kính.
+ * Bảng màu lấy từ brief NEXA Med (docs/reference/BRIEF-nexamed-v1.md).
+ * Phông Be Vietnam Pro theo D-49: có bộ tiếng Việt đầy đủ, số 0 không gạch chéo.
+ * Component chỉ dùng token, không viết thẳng mã màu.
  */
 
-/* Primitive: xóa toàn bộ thang mặc định của Tailwind để các lớp bị cấm không tồn tại */
 @theme {
+  /* Xóa thang mặc định của Tailwind để chỉ còn token của dự án */
   --color-*: initial;
-  --shadow-*: initial;
-  --inset-shadow-*: initial;
-  --drop-shadow-*: initial;
-  --blur-*: initial;
   --radius-*: initial;
   --font-*: initial;
 
-  /* Màu thô: lấy đúng từ design system NEXA Med */
-  --color-white: #ffffff;
-  --color-canvas-mist: #f6f7f6;
-  --color-charcoal-ink: #1c1f1e;
-  --color-muted-slate: #6b7270; /* mực nhạt ngả lục, không phải xám trung tính; đạt AA trên nền trắng */
-  --color-clinical-teal: #0e7c66;
-  --color-clinical-teal-hover: #0b6552;
-  --color-clinical-teal-active: #094f40;
-  --color-whisper-border: rgba(28, 31, 30, 0.08);
+  /* ---- Màu theo brief ---- */
+  --color-ink: #0f1412; /* nền tối: hero, phản biện, footer */
+  --color-ink-text: #141a18; /* chữ chính trên nền sáng */
+  --color-teal: #0a5c4c; /* băng định vị, nút phụ, tiêu đề nhấn */
+  --color-teal-600: #0e7c66; /* màu thương hiệu chính, quầng sáng */
+  --color-mint: #34b293; /* nút chính, chữ nhấn trên nền tối */
+  --color-mint-soft: #9fe3ce; /* hoạ tiết nền, chữ phụ trên nền teal */
+  --color-surface: #ffffff; /* thẻ nội dung */
+  --color-bg: #f4f6f5; /* nền trang */
+  --color-tint: #e9f1ed; /* thẻ nhấn vùng sáng */
+  --color-muted: #5a6663; /* chữ phụ */
+  --color-amber-bg: #fdf3e0; /* khối cảnh báo phạm vi */
+  --color-amber-text: #6b4a0b; /* chữ trong khối cảnh báo */
 
-  /* Màu tín hiệu: chỉ dùng cho trạng thái thật, không dùng để trang trí */
-  --color-amber-caution: #b45309;
-  --color-rose-alert: #b91c1c;
-  --color-sage-confirmed: #15803d;
+  /* Sắc độ phụ, suy ra từ bảng trên để dùng cho chữ trên nền tối */
+  --color-ink-soft: #a9b4b0;
+  --color-ink-dim: #7f8c88;
+  --color-teal-text: #143e34;
+  --color-teal-sub: #3c5a52;
+  --color-line: rgba(15, 20, 18, 0.09);
+  --color-line-soft: rgba(255, 255, 255, 0.1);
 
-  /*
-   * Font: Be Vietnam Pro cho toàn bộ website (D-49).
-   * Không dùng phông mono trên web: số 0 của phông mono có gạch chéo, trông máy móc.
-   * Số thẳng hàng theo cột nhờ font-variant-numeric: tabular-nums (đặt ở base.css).
-   * Nhãn kỹ thuật tạo dáng riêng bằng chữ hoa và giãn chữ, không đổi phông.
-   * Riêng app NEXA Med vẫn giữ Geist Mono theo design system của sản phẩm đó.
-   */
-  --font-sans: "Be Vietnam Pro", -apple-system, "Segoe UI", sans-serif;
+  /* ---- Phông ---- */
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Bán kính: nhỏ và nhất quán */
-  --radius-none: 0;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* ---- Bán kính theo brief ---- */
   --radius-pill: 999px;
-
-  /* Bóng nhiều tầng (gần, giữa, xa) để tạo chiều sâu thật — D-47 */
-  --shadow-card: 0 1px 2px rgba(28, 31, 30, 0.06);
-  --shadow-panel:
-    0 2px 4px rgba(4, 22, 18, 0.25), 0 18px 36px -18px rgba(4, 22, 18, 0.55),
-    0 40px 80px -40px rgba(4, 22, 18, 0.6);
-
-  /* Gradient trong tông thương hiệu. Không dùng gradient tím–xanh mặc định. */
-  --gradient-deep: linear-gradient(
-    168deg,
-    #0d3b31 0%,
-    #09261f 48%,
-    #061411 100%
-  );
-  --gradient-ink: linear-gradient(
-    168deg,
-    #1f2724 0%,
-    #161a19 55%,
-    #0e1110 100%
-  );
-  --gradient-teal: linear-gradient(135deg, #16a184 0%, #0a4e40 100%);
-  --gradient-edge: linear-gradient(
-    90deg,
-    transparent,
-    rgba(45, 173, 140, 0.6),
-    transparent
-  );
-
-  /* Quầng sáng đặt lệch góc, làm nguồn sáng cho khối nền tối */
-  --glow-teal: radial-gradient(
-    circle,
-    rgba(22, 161, 132, 0.26) 0%,
-    rgba(22, 161, 132, 0.08) 42%,
-    transparent 68%
-  );
-
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Semantic: đặt tên theo vai trò, component chỉ dùng tầng này (bg-surface, text-primary...) */
-@theme inline {
-  --color-canvas: var(--color-canvas-mist);
-  --color-surface: var(--color-white);
-  --color-primary: var(--color-charcoal-ink);
-  --color-secondary: var(--color-muted-slate);
-  --color-accent: var(--color-clinical-teal);
-  --color-accent-hover: var(--color-clinical-teal-hover);
-  --color-accent-active: var(--color-clinical-teal-active);
-  --color-accent-contrast: var(--color-white);
-  --color-border: var(--color-whisper-border);
-  --color-border-strong: var(--color-charcoal-ink);
-  --color-ring: var(--color-clinical-teal);
+  --radius-card: 22px;
+  --radius-device: 26px;
+  --radius-icon: 13px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
 }

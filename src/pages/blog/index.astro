@@ -1,0 +1,230 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublishedPosts, getCategories, formatDate, isoDate } from "@/lib/blog";
+import { SITE } from "@/consts";
+
+const posts = await getPublishedPosts();
+const categories = await getCategories();
+const [featured, ...rest] = posts;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: `Bài viết · ${SITE.name}`,
+  description:
+    "Quy định ngành y tế, kinh nghiệm vận hành phòng khám và hướng dẫn dùng phần mềm quản lý phòng khám.",
+  url: new URL("/blog", SITE.domain).href,
+  publisher: { "@type": "Organization", name: "NEXA Solution", url: SITE.domain },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: isoDate(post.data.pubDate),
+    url: new URL(`/blog/${post.id}`, SITE.domain).href,
+  })),
+};
+---
+
+<BaseLayout
+  title="Bài viết"
+  description="Quy định ngành y tế, kinh nghiệm vận hành phòng khám và hướng dẫn dùng phần mềm quản lý phòng khám, viết bởi đội NEXA Solution."
+  jsonLd={jsonLd}
+>
+  <section class="head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Đường dẫn">
+        <a href="/">Trang chủ</a>
+        <span aria-hidden="true">›</span>
+        <span>Bài viết</span>
+      </nav>
+      <span class="eyebrow">Bài viết</span>
+      <h1 class="h-section">Quy định ngành và kinh nghiệm vận hành phòng khám</h1>
+      <p class="lede">
+        Chúng tôi viết lại những gì gặp khi làm việc cùng phòng khám: quy định mới, cách xử lý điểm
+        nghẽn trong vận hành, và hướng dẫn dùng phần mềm.
+      </p>
+
+      {categories.length > 0 && (
+        <ul class="cats">
+          {categories.map((cat) => (
+            <li>
+              {cat.name} <span>{cat.count}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap">
+      {featured && (
+        <a class="feature reveal" href={`/blog/${featured.id}`}>
+          <div class="feature-media ph">Ảnh bài viết</div>
+          <div class="feature-body">
+            <p class="meta">
+              <time datetime={isoDate(featured.data.pubDate)}>
+                {formatDate(featured.data.pubDate)}
+              </time>
+              <span aria-hidden="true">·</span>
+              <span class="cat">{featured.data.category}</span>
+            </p>
+            <h2>{featured.data.title}</h2>
+            <p class="desc">{featured.data.description}</p>
+            <span class="more">Đọc bài →</span>
+          </div>
+        </a>
+      )}
+
+      {rest.length > 0 && (
+        <ul class="grid">
+          {rest.map((post) => (
+            <li class="reveal">
+              <a href={`/blog/${post.id}`}>
+                <p class="meta">
+                  <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span class="cat">{post.data.category}</span>
+                </p>
+                <h3>{post.data.title}</h3>
+                <p class="desc">{post.data.description}</p>
+                <span class="more">Đọc bài →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {posts.length === 0 && <p class="empty">Chưa có bài viết nào. Mời anh chị quay lại sau.</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 48px 64px;
+  }
+  .crumb {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-bottom: 28px;
+  }
+  .head h1 {
+    margin: 14px 0 0;
+    max-width: 18ch;
+  }
+  .head .lede {
+    margin-top: 20px;
+    max-width: 62ch;
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .cats li {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-tint);
+    color: var(--color-teal-text);
+  }
+  .cats span {
+    color: var(--color-teal-sub);
+  }
+
+  .list {
+    padding-block: 64px 96px;
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 44px;
+    align-items: center;
+    padding-bottom: 48px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--color-line);
+    color: inherit;
+  }
+  .feature-media {
+    aspect-ratio: 16 / 10;
+  }
+  .feature h2 {
+    font-size: clamp(25px, 2.8vw, 34px);
+    margin: 10px 0 14px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+    background: var(--color-line);
+    border-block: 1px solid var(--color-line);
+  }
+  .grid li {
+    background: var(--color-bg);
+  }
+  .grid a {
+    display: block;
+    padding: 32px 30px 34px;
+    height: 100%;
+    color: inherit;
+    transition: background-color 240ms ease;
+  }
+  .grid a:hover {
+    background: var(--color-surface);
+  }
+  .grid h3 {
+    font-size: 21px;
+    margin: 10px 0 12px;
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--color-muted);
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .cat {
+    color: var(--color-teal);
+    font-weight: 600;
+  }
+  .desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .more {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-teal);
+  }
+  .feature:hover .more,
+  .grid a:hover .more {
+    color: var(--color-teal-600);
+  }
+  .empty {
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 860px) {
+    .feature {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

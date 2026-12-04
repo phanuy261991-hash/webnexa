@@ -1,23 +1,27 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3000;
+const PORT = 4321;
 
+/**
+ * Playwright ở đây dùng để kiểm tra giao diện bằng ảnh chụp thật,
+ * không phải để chạy bộ kiểm thử đầy đủ. Chạy trên bản đã build.
+ */
 export default defineConfig({
-  testDir: "./tests/e2e",
+  testDir: "./tests",
   fullyParallel: true,
-  forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
   reporter: "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
-  // Tự chạy dev server khi test; dùng lại server đang chạy nếu có
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
+    { name: "mobile", use: { ...devices["Pixel 7"] } },
+  ],
   webServer: {
-    command: "pnpm dev",
+    command: "pnpm build && pnpm preview --port 4321",
     url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    reuseExistingServer: true,
+    timeout: 180_000,
   },
 });

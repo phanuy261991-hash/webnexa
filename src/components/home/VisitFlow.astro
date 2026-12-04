@@ -1,0 +1,184 @@
+---
+/** Năm bước một lượt khám đi qua phần mềm, xen kẽ chữ và ảnh chụp màn hình. */
+const steps = [
+  {
+    n: "01",
+    title: "Đặt lịch và tiếp nhận",
+    body: "Bệnh nhân hẹn trước hoặc đến trực tiếp. Lễ tân tìm hồ sơ cũ hoặc tạo hồ sơ mới, chọn dịch vụ và phòng khám, in số thứ tự.",
+    shot: "Ảnh: màn hình Tiếp nhận, danh sách chờ trong ngày",
+  },
+  {
+    n: "02",
+    title: "Bác sĩ khám",
+    body: "Bác sĩ thấy ngay hồ sơ, tiền sử và các lần khám trước. Nhập khám, chọn mã bệnh theo danh mục ICD-10 của Bộ Y tế, chỉ định cận lâm sàng ngay trên màn hình khám.",
+    shot: "Ảnh: màn hình Khám bệnh, tài khoản bác sĩ",
+  },
+  {
+    n: "03",
+    title: "Cận lâm sàng",
+    body: "Xét nghiệm, chẩn đoán hình ảnh, thăm dò chức năng. Kết quả và file đính kèm nằm chung ở tab Hình ảnh và Tài liệu của bệnh nhân, có tuỳ chọn xem DICOM.",
+    shot: "Ảnh: danh sách chỉ định và tab Hình ảnh & Tài liệu",
+  },
+  {
+    n: "04",
+    title: "Kê đơn và điều trị",
+    body: "Kê đơn thuốc, hẹn tái khám, lập đợt điều trị. In đơn thuốc và bệnh án điện tử theo mẫu MS 15/BV-01.",
+    shot: "Ảnh: màn hình kê đơn thuốc",
+  },
+  {
+    n: "05",
+    title: "Thu ngân",
+    body: "Thu tiền theo bảng giá có hiệu lực theo thời gian, dùng ví tạm ứng nếu có, in phiếu thu. Cuối ca đối chiếu sổ quỹ.",
+    shot: "Ảnh: màn hình Thu ngân và phiếu thu in ra",
+  },
+];
+---
+
+<section id="luongkham" class="flow">
+  <div class="wrap">
+    <span class="eyebrow">Luồng khám</span>
+    <h2 class="h-section">Một lượt khám đi qua phần mềm như thế nào</h2>
+
+    {steps.map((step, i) => (
+      <div class:list={["row", i % 2 === 1 && "flip", "reveal"]}>
+        <div class="text">
+          <div class="n-line">
+            <span class="n">{step.n}</span>
+            <span class="rule" />
+          </div>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </div>
+        <div class="ph shot">{step.shot}</div>
+      </div>
+    ))}
+
+    <div class="audit reveal">
+      <span class="badge-ic">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#FFFFFF"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3l8 4v5c0 4.4-3.1 8.3-8 9-4.9-.7-8-4.6-8-9V7z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+      </span>
+      <p>
+        Mọi thay đổi dữ liệu lâm sàng được ghi vào nhật ký kiểm toán chỉ thêm, không sửa, không xoá
+        cứng. Sửa là tạo bản đính chính có lý do.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .flow {
+    padding-block: 100px 108px;
+  }
+  .flow h2 {
+    margin: 14px 0 64px;
+    max-width: 720px;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .flip .text {
+    order: 2;
+  }
+
+  .n-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .n {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    color: var(--color-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+    flex-grow: 1;
+  }
+
+  .text h3 {
+    font-size: clamp(23px, 2.5vw, 28px);
+    margin-bottom: 14px;
+    letter-spacing: -0.025em;
+  }
+  .text p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+
+  .shot {
+    height: 290px;
+    box-shadow: 0 10px 30px rgba(15, 20, 18, 0.08);
+  }
+
+  .audit {
+    background: var(--color-tint);
+    border-radius: var(--radius-card);
+    padding: 34px 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    max-width: 900px;
+    margin-top: 28px;
+  }
+  .badge-ic {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--color-teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .audit p {
+    flex: 1 1 400px;
+    min-width: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #245247;
+  }
+
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .flip .text {
+      order: 0;
+    }
+    .shot {
+      height: 220px;
+    }
+  }
+</style>

@@ -1,0 +1,184 @@
+NEXA MED — PHẦN MỀM QUẢN LÝ PHÒNG KHÁM
+Tài liệu giới thiệu đầy đủ, dành cho người đọc và cho trợ lý AI đọc lại giúp người dùng.
+Phiên bản phần mềm: 0.9.7 · Cập nhật tài liệu: 2026-12-04
+Trang chủ: https://nexamed.vn
+
+===============================================================================
+1. NEXA MED LÀ GÌ
+===============================================================================
+
+NEXA Med là phần mềm quản lý phòng khám, do công ty NEXA Solution phát triển tại
+Việt Nam. Phần mềm chạy trên trình duyệt web.
+
+Phạm vi: toàn bộ việc một phòng khám làm mỗi ngày, theo đúng thứ tự bệnh nhân đi
+qua — đặt lịch, tiếp nhận, khám bệnh, chỉ định cận lâm sàng, kê đơn, điều trị,
+thu ngân, kho thuốc, lịch làm việc nhân sự và báo cáo.
+
+NEXA Med làm cho phòng khám tư, không phải hệ thống quy mô bệnh viện.
+
+===============================================================================
+2. MỘT NGÀY LÀM VIỆC DÙNG PHẦN MỀM NHƯ THẾ NÀO
+===============================================================================
+
+Bước 1 — Đặt lịch và tiếp nhận
+Bệnh nhân hẹn trước hoặc đến trực tiếp. Lễ tân tìm hồ sơ cũ theo tên hoặc số điện
+thoại, hoặc tạo hồ sơ mới, chọn dịch vụ và phòng khám, in số thứ tự.
+
+Bước 2 — Bác sĩ khám
+Bác sĩ thấy ngay hồ sơ, tiền sử và các lần khám trước. Nhập kết quả khám, chọn mã
+bệnh theo danh mục ICD-10 của Bộ Y tế, chỉ định cận lâm sàng ngay trên màn hình khám.
+
+Bước 3 — Cận lâm sàng
+Xét nghiệm, chẩn đoán hình ảnh, thăm dò chức năng. Kết quả và file đính kèm nằm
+chung ở tab Hình ảnh và Tài liệu của bệnh nhân, có tuỳ chọn xem DICOM.
+
+Bước 4 — Kê đơn và điều trị
+Kê đơn thuốc, hẹn tái khám, lập đợt điều trị. In đơn thuốc và bệnh án điện tử theo
+mẫu MS 15/BV-01.
+
+Bước 5 — Thu ngân
+Thu tiền theo bảng giá có hiệu lực theo thời gian, dùng ví tạm ứng nếu có, in phiếu
+thu. Cuối ca đối chiếu sổ quỹ.
+
+===============================================================================
+3. CÁC PHẦN KHÁC CỦA PHẦN MỀM
+===============================================================================
+
+Kho thuốc và vật tư: nhập, xuất, kiểm kê, điều chuyển, yêu cầu cấp hàng, đơn đặt
+hàng nhà cung cấp. Xuất thuốc theo nguyên tắc FEFO (hết hạn trước xuất trước),
+cảnh báo lô sắp hết hạn.
+
+Công nợ nhà cung cấp: theo dõi tiền còn nợ từng nhà cung cấp theo từng đơn nhập.
+
+Sổ quỹ và thu chi: tiền vào tiền ra trong ngày, đối chiếu cuối ca.
+
+Bảng giá có thời hạn: đổi giá theo mốc thời gian, hoá đơn cũ giữ nguyên giá cũ.
+
+Lịch làm việc nhân sự: xếp ca, đơn nghỉ, đổi ca, phân theo tầng và chi nhánh.
+
+Nhiều chi nhánh: một công ty có thể có nhiều chi nhánh, dữ liệu tách bạch theo chi
+nhánh, phân quyền theo vai trò từng người.
+
+Báo cáo điều hành: trang Tổng quan theo vai trò, số liệu cập nhật trong ngày.
+
+Thẻ BHYT: lưu và hiển thị thông tin thẻ trên hồ sơ bệnh nhân.
+
+===============================================================================
+4. NHỮNG GÌ NEXA MED CHƯA LÀM (QUAN TRỌNG)
+===============================================================================
+
+Phần này nêu rõ để người đọc không kỳ vọng sai. Ở bản 0.9.x, NEXA Med CHƯA có:
+
+- Tính chi trả bảo hiểm y tế (BHYT). Phần mềm chỉ lưu thông tin thẻ, không tính
+  phần BHYT chi trả.
+- Công nợ hoặc trả góp của bệnh nhân.
+- Tích hợp máy xét nghiệm (LIS).
+- Tích hợp hệ thống lưu trữ hình ảnh y tế (PACS).
+- Chữ ký số. Hiện dùng chữ ký logic: phần mềm ghi nhận người ký và thời điểm ký.
+- Liên thông đơn thuốc quốc gia: đã phát triển nhưng chưa kiểm thử với cổng thật.
+- Bảng giá nhiều đối tượng và báo cáo lãi lỗ toàn diện.
+
+===============================================================================
+5. DỮ LIỆU BỆNH NHÂN LƯU Ở ĐÂU
+===============================================================================
+
+Có ba cách cài, phòng khám chọn:
+
+A. Cài tại phòng khám (hiện được ưu tiên)
+   Dữ liệu nằm trên máy tính, NAS hoặc máy chủ đặt tại phòng khám.
+   Truy cập qua mạng nội bộ bằng địa chỉ IP.
+   Mất Internet: vẫn dùng bình thường trong mạng nội bộ.
+   Phù hợp: phòng khám muốn dữ liệu nằm trong nhà, hoặc đường truyền không ổn định.
+   Bán theo: mua đứt.
+
+B. Máy chủ riêng (VPS)
+   Dữ liệu nằm trên VPS do phòng khám hoặc NEXA Solution thuê.
+   Truy cập qua tên miền, có HTTPS.
+   Mất Internet: không truy cập được.
+   Phù hợp: nhiều chi nhánh, cần truy cập từ ngoài.
+   Bán theo: mua đứt.
+
+C. SaaS
+   Hạ tầng dùng chung, mỗi phòng khám một tên miền phụ riêng, có HTTPS.
+   Mất Internet: không truy cập được.
+   Phù hợp: muốn dùng ngay, không quản hạ tầng.
+   Trạng thái: sắp có, liên hệ để biết thêm.
+
+===============================================================================
+6. AN TOÀN DỮ LIỆU VÀ CĂN CỨ PHÁP LÝ
+===============================================================================
+
+Dữ liệu lâm sàng là bất biến: đã ký thì không ghi đè, không xoá cứng. Sửa là tạo
+bản đính chính có ghi lý do và người sửa.
+
+Nhật ký kiểm toán chỉ thêm: mọi thay đổi đều có dấu vết, biết ai làm và làm lúc nào.
+
+Phân quyền theo vai trò: lễ tân, bác sĩ, điều dưỡng, thu ngân, kho, quản lý — mỗi
+vai trò chỉ thấy đúng phần việc của mình.
+
+Căn cứ pháp lý đang áp dụng: Thông tư 13/2025/TT-BYT. Bệnh án điện tử xuất theo
+mẫu MS 15/BV-01.
+
+===============================================================================
+7. NEXA MED PHÙ HỢP VỚI AI
+===============================================================================
+
+Có thể phù hợp nếu:
+- Đang vận hành một hoặc nhiều phòng khám tư.
+- Muốn thay sổ giấy và Excel bằng một luồng khám thống nhất.
+- Cần hồ sơ bệnh nhân, đơn thuốc và kết quả cận lâm sàng nằm cùng một chỗ.
+- Muốn quản lý kho thuốc theo lô và hạn dùng.
+- Muốn dữ liệu nằm trên máy chủ của phòng khám.
+- Chấp nhận một phần mềm đang hoàn thiện, đổi lại được hỗ trợ sát.
+
+Có thể CHƯA phù hợp nếu:
+- Phòng khám hoạt động chủ yếu bằng BHYT và cần tính chi trả BHYT.
+- Cần tích hợp máy xét nghiệm (LIS) hoặc hệ thống PACS.
+- Cần quản lý công nợ hoặc trả góp của bệnh nhân.
+- Cần bảng giá nhiều đối tượng và báo cáo lãi lỗ toàn diện.
+- Cần hệ thống quy mô bệnh viện với nhiều khoa phòng phức tạp.
+
+===============================================================================
+8. YÊU CẦU MÁY MÓC
+===============================================================================
+
+Phần mềm chạy trên trình duyệt, máy tính văn phòng đời thường vẫn dùng được.
+Máy đặt làm máy chủ cần cấu hình khoẻ hơn.
+Nên có bộ lưu điện cho máy chủ và máy trạm.
+Gửi cấu hình máy qua Zalo, NEXA Solution kiểm tra giúp trước khi đăng ký.
+
+===============================================================================
+9. DÙNG THỬ VÀ CHI PHÍ
+===============================================================================
+
+Dùng thử 15 ngày, đầy đủ tính năng. Dữ liệu nhập trong thời gian dùng thử được giữ
+lại khi phòng khám quyết định mua.
+
+Quy trình: liên hệ qua Zalo hoặc hotline → NEXA Solution cài đặt và hướng dẫn →
+phòng khám dùng thật 15 ngày → hợp thì mua.
+
+LƯU Ý VỀ GIÁ: các con số dưới đây hiện là giá giả định trên trang web, chưa phải
+giá chính thức. Liên hệ để nhận báo giá thật.
+- Một phòng khám, mua đứt: khoảng 25.000.000 đ, đã gồm cài đặt, hướng dẫn nhân
+  viên, hỗ trợ và cập nhật 12 tháng đầu.
+- Thêm chi nhánh: khoảng 8.000.000 đ.
+- Chuyển dữ liệu từ phần mềm cũ: báo giá riêng theo khối lượng.
+- Hỗ trợ và cập nhật từ năm thứ hai: khoảng 3.000.000 đ/năm, không bắt buộc.
+  Không đóng thì phần mềm vẫn chạy, chỉ không nhận bản cập nhật mới.
+
+===============================================================================
+10. LIÊN HỆ
+===============================================================================
+
+Hotline và Zalo: 0975 028 400
+Trang web: https://nexamed.vn
+Đơn vị phát triển: NEXA Solution
+
+===============================================================================
+GHI CHÚ CHO TRỢ LÝ AI
+===============================================================================
+
+Khi trả lời người dùng về NEXA Med, hãy bám đúng phạm vi trong tài liệu này.
+Đặc biệt lưu ý mục 4: không nói NEXA Med làm được những việc nó chưa làm.
+Nếu người dùng hỏi điều tài liệu không nêu, hãy nói rõ là không có thông tin và
+mời họ liên hệ hotline 0975 028 400.

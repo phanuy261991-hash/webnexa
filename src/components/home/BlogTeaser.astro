@@ -1,0 +1,121 @@
+---
+import { getPublishedPosts, formatDate, isoDate } from "@/lib/blog";
+
+/** Ba bài mới nhất trên trang chủ: tạo liên kết nội bộ cho máy tìm kiếm. */
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+{posts.length > 0 && (
+  <section class="teaser">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <span class="eyebrow">Bài viết</span>
+          <h2 class="h-section">Quy định ngành và kinh nghiệm vận hành</h2>
+        </div>
+        <a class="all" href="/blog">
+          Xem tất cả bài viết →
+        </a>
+      </div>
+
+      <ul class="list">
+        {posts.map((post) => (
+          <li class="reveal">
+            <a href={`/blog/${post.id}`}>
+              <p class="meta">
+                <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+                <span aria-hidden="true">·</span>
+                <span class="cat">{post.data.category}</span>
+              </p>
+              <h3>{post.data.title}</h3>
+              <p class="desc">{post.data.description}</p>
+              <span class="more">Đọc bài →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .teaser {
+    padding-block: 96px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 44px;
+  }
+  .head h2 {
+    margin-top: 14px;
+    max-width: 18ch;
+  }
+  .all {
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    background: var(--color-line);
+    border-block: 1px solid var(--color-line);
+  }
+  .list li {
+    background: var(--color-bg);
+  }
+  .list a {
+    display: block;
+    padding: 32px 30px 34px;
+    height: 100%;
+    color: inherit;
+    transition: background-color 240ms ease;
+  }
+  .list a:hover {
+    background: var(--color-surface);
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--color-muted);
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .cat {
+    color: var(--color-teal);
+    font-weight: 600;
+  }
+  .list h3 {
+    font-size: 20px;
+    margin: 10px 0 12px;
+    line-height: 1.35;
+  }
+  .desc {
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: var(--color-muted);
+  }
+  .more {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-teal);
+  }
+  .list a:hover .more {
+    color: var(--color-teal-600);
+  }
+
+  @media (max-width: 900px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

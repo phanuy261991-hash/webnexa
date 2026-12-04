@@ -1,0 +1,75 @@
+---
+import Seo from "@/components/Seo.astro";
+import Nav from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/consts";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+  /** Nav nổi trên nền tối của hero; trang trong thì dùng nav nền sáng */
+  navOnDark?: boolean;
+}
+
+const { navOnDark = false, ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <Seo {...seo} />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Bỏ qua, tới nội dung chính
+    </a>
+    {!navOnDark && <Nav />}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <style>
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        z-index: 100;
+        background: var(--color-ink);
+        color: var(--color-surface);
+        padding: 12px 18px;
+        font-weight: 600;
+      }
+      .skip:focus {
+        left: 0;
+      }
+    </style>
+
+    <script>
+      // Hiện dần khi cuộn. Tắt hẳn khi người dùng chọn giảm chuyển động.
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const items = document.querySelectorAll(".reveal");
+
+      if (calm.matches || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("in"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("in");
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>

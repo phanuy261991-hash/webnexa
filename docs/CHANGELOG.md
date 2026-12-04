@@ -26,6 +26,32 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-04: Đổi hướng sang website NEXA Med bằng Astro
+
+Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/`), chọn Astro thay Next.js và bỏ phần admin. Website NEXA Solution tạm dừng, tài liệu và mockup đã duyệt giữ trong git.
+
+### Added
+- Dự án Astro 7.4.14 + Tailwind 4.3.5, xuất HTML tĩnh, không gửi JavaScript của framework.
+- Trang chủ đủ 16 section theo mockup: Hero, PainPoints, Positioning, VisitFlow, FeatureGrid, Deployment, DataSafety, Objection, FitCheck, Testimonial, TrialCta, Pricing, Faq, BlogTeaser, AskAi, About.
+- **Blog**: content collection với schema Zod bắt buộc đủ trường SEO, trang danh sách, trang bài viết, bài liên quan, RSS, ba bài mẫu.
+- SEO: `Seo.astro` dùng chung, sitemap tự sinh, robots.txt, canonical, Open Graph, JSON-LD `SoftwareApplication`, `FAQPage`, `BlogPosting`, `BreadcrumbList`.
+- `public/nexamed-full.txt`: tài liệu đầy đủ cho khối Hỏi AI, nêu rõ cả những gì phần mềm chưa làm.
+- `docs/reference/`: brief và mockup gốc đã duyệt.
+
+### Changed
+- `docs/SITEMAP.md` viết lại cho nexamed.vn; sitemap kỹ thuật nay tự sinh khi build, không viết tay.
+- `README.md` viết lại: cách chạy, cách viết bài mới, ba vùng dữ liệu mẫu phải thay trước khi lên mạng.
+- Bảng màu theo brief, giữ phông Be Vietnam Pro thay cho Geist (D-54).
+- ESLint, Prettier, lint-staged chuyển sang cấu hình cho Astro.
+
+### Removed
+- Next.js, next-intl, Drizzle, Postgres, docker-compose, Vitest, cấu hình i18n song ngữ.
+
+### Đã kiểm chứng
+- `pnpm build`: 5 trang tĩnh. `pnpm lint`: sạch. `astro check`: 0 lỗi, 0 cảnh báo.
+- Ảnh chụp thật qua máy chủ preview ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng, không lỗi console.
+- `dist/sitemap-0.xml`: đủ 5 URL.
+
 ## 2026-11-28: Phiên 1 (tiếp), sơ đồ trang và mockup
 
 ### Added

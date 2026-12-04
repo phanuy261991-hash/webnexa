@@ -1,0 +1,136 @@
+---
+/** Hai cột tự kiểm tra: phù hợp và chưa phù hợp. Nói thẳng để khách tự loại. */
+const fit = [
+  "Anh chị đang vận hành một hoặc nhiều phòng khám tư.",
+  "Muốn thay sổ giấy và Excel bằng một luồng khám thống nhất.",
+  "Cần hồ sơ bệnh nhân, đơn thuốc và kết quả cận lâm sàng nằm cùng một chỗ.",
+  "Muốn quản lý kho thuốc theo lô và hạn dùng.",
+  "Muốn dữ liệu nằm trên máy chủ của phòng khám.",
+  "Chấp nhận một phần mềm đang hoàn thiện, đổi lại được hỗ trợ sát và góp ý được vào sản phẩm.",
+];
+
+const notFit = [
+  "Phòng khám hoạt động chủ yếu bằng BHYT và cần phần mềm tính chi trả BHYT.",
+  "Cần tích hợp máy xét nghiệm (LIS) hoặc hệ thống PACS.",
+  "Cần quản lý công nợ hoặc trả góp của bệnh nhân.",
+  "Cần bảng giá nhiều đối tượng và báo cáo lãi lỗ toàn diện.",
+  "Cần một hệ thống quy mô bệnh viện với nhiều khoa phòng phức tạp.",
+];
+---
+
+<section class="fit">
+  <div class="wrap">
+    <span class="eyebrow">Tự kiểm tra</span>
+    <h2 class="h-section">NEXA Med phù hợp với ai</h2>
+
+    <div class="cols">
+      <div class="col yes reveal">
+        <h3>Có thể phù hợp nếu</h3>
+        <ul>
+          {fit.map((item) => (
+            <li>
+              <span class="mark" aria-hidden="true">
+                ✓
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="col no reveal">
+        <h3>Có thể chưa phù hợp nếu</h3>
+        <ul>
+          {notFit.map((item) => (
+            <li>
+              <span class="mark dim" aria-hidden="true">
+                —
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <p class="closing reveal">Nói thẳng từ đầu vẫn hơn để anh chị mua rồi mới phát hiện thiếu.</p>
+  </div>
+</section>
+
+<style>
+  .fit {
+    padding-block: 100px 108px;
+  }
+  .fit h2 {
+    margin: 14px 0 48px;
+  }
+
+  .cols {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .col {
+    flex: 1 1 440px;
+    min-width: 0;
+    border-radius: var(--radius-card);
+    padding: 40px 36px;
+  }
+  .yes {
+    background: var(--color-tint);
+  }
+  .no {
+    background: var(--color-surface);
+  }
+
+  .col h3 {
+    font-size: 22px;
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  .yes h3 {
+    color: var(--color-teal-text);
+  }
+  .no h3 {
+    color: #3c4341;
+  }
+
+  .col li {
+    display: flex;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.6;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .col li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .yes li {
+    border-bottom: 1px solid rgba(20, 62, 52, 0.12);
+    color: var(--color-teal-text);
+  }
+  .no li {
+    border-bottom: 1px solid var(--color-line);
+    color: #3c4341;
+  }
+
+  .mark {
+    color: var(--color-teal-600);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .dim {
+    color: #9aa5a1;
+  }
+
+  .closing {
+    margin-top: 36px;
+    font-size: clamp(20px, 2.2vw, 24px);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+</style>

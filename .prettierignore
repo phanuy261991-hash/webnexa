@@ -1,9 +1,8 @@
-.next
+dist
+.astro
 node_modules
-coverage
-playwright-report
-test-results
 pnpm-lock.yaml
-src/db/migrations
+public/nexamed-full.txt
+docs/reference
 # Tài liệu Markdown giữ nguyên định dạng bảng đã viết tay
 *.md

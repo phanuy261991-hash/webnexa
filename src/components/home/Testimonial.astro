@@ -1,0 +1,124 @@
+---
+/**
+ * Trích dẫn phòng khám pilot.
+ * TODO: thay toàn bộ bằng lời thật và xin phép trước khi đưa trang lên mạng.
+ */
+const quote = {
+  text: "Trước đây mỗi lần bệnh nhân cũ quay lại, lễ tân phải lục sổ tìm lần khám trước, có hôm mất cả chục phút. Giờ mở hồ sơ là thấy hết. Cuối ngày tôi xem được luôn hôm nay khám bao nhiêu lượt, thu bao nhiêu, không phải chờ kế toán tổng hợp.",
+  clinic: "Phòng khám Đa khoa Mẫu",
+  place: "TP. Thủ Dầu Một, Bình Dương",
+  person: "BS. Nguyễn Văn Mẫu",
+  role: "Phụ trách chuyên môn",
+  since: "Dùng từ tháng 10/2026",
+  isPlaceholder: true,
+};
+---
+
+<section class="quote-sec">
+  <div class="wrap wrap-narrow">
+    {quote.isPlaceholder && <span class="mau">Mẫu — thay bằng lời thật của phòng khám pilot</span>}
+
+    <div class="grid reveal">
+      <div class="main">
+        <div class="mark" aria-hidden="true">
+          “
+        </div>
+        <blockquote>{quote.text}</blockquote>
+      </div>
+
+      <figure class="who">
+        <div class="avatar" aria-hidden="true"></div>
+        <figcaption>
+          <p class="clinic">{quote.clinic}</p>
+          <p class="place">{quote.place}</p>
+          <p class="person">{quote.person}</p>
+          <p class="role">{quote.role}</p>
+          <p class="since">{quote.since}</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="consent">Trích dẫn được đăng với sự đồng ý của phòng khám.</p>
+  </div>
+</section>
+
+<style>
+  .quote-sec {
+    background: var(--color-surface);
+    padding-block: 96px;
+  }
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: flex-start;
+    margin-top: 16px;
+  }
+  .main {
+    flex: 1 1 540px;
+    min-width: 0;
+  }
+  .mark {
+    font-size: 56px;
+    line-height: 1;
+    color: var(--color-mint);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  blockquote {
+    margin: 0;
+    font-size: clamp(21px, 2.4vw, 27px);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .who {
+    flex: 1 1 280px;
+    min-width: 0;
+    margin: 0;
+    background: var(--color-tint);
+    border-radius: var(--radius-md);
+    padding: 30px 28px;
+  }
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    margin-bottom: 20px;
+  }
+  .clinic {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-teal-text);
+    margin-bottom: 4px;
+  }
+  .place {
+    font-size: 15px;
+    color: var(--color-teal-sub);
+    margin-bottom: 18px;
+  }
+  .person {
+    font-size: 15px;
+    color: var(--color-teal-text);
+    margin-bottom: 2px;
+  }
+  .role {
+    font-size: 15px;
+    color: var(--color-teal-sub);
+    margin-bottom: 18px;
+  }
+  .since {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--color-teal-sub);
+  }
+
+  .consent {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+</style>

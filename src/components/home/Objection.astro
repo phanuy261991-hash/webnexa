@@ -1,0 +1,121 @@
+---
+/** Băng tối nói thẳng về cạnh tranh, không né tránh. */
+---
+
+<section class="obj">
+  <div class="deco" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <svg width="100%" height="100%" class="plus">
+      <defs>
+        <pattern id="plusObj" width="52" height="52" patternUnits="userSpaceOnUse">
+          <path
+            d="M26 19v14M19 26h14"
+            stroke="#9FE3CE"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          ></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#plusObj)"></rect>
+    </svg>
+    <svg viewBox="0 0 1200 100" preserveAspectRatio="none" class="pulse">
+      <path
+        d="M0 52h240l18-32 17 66 22-48 15 24h110l20-40 18 70 21-52 14 12h705"
+        fill="none"
+        stroke="#34B293"
+        stroke-width="2"
+        stroke-linejoin="round"
+      ></path>
+    </svg>
+  </div>
+
+  <div class="wrap inner reveal">
+    <p class="q">Ngoài kia đã có nhiều phần mềm quản lý phòng khám rồi.</p>
+    <p class="a">
+      Đúng. NEXA Med không phải phần mềm duy nhất, và cũng không nói rằng mình nhiều tính năng hơn
+      tất cả. Có những hệ thống lớn hơn, làm được nhiều thứ NEXA Med chưa làm.
+    </p>
+    <p class="punch">
+      Câu hỏi quan trọng không phải phần mềm nào nhiều tính năng nhất, mà là{" "}
+      <span class="hl">phần mềm nào chạy đúng cách phòng khám của tôi đang vận hành.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .obj {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .glow-1 {
+    width: 680px;
+    height: 680px;
+    background: var(--color-teal-600);
+    filter: blur(160px);
+    opacity: 0.34;
+    top: -220px;
+    left: -160px;
+  }
+  .glow-2 {
+    width: 520px;
+    height: 520px;
+    background: var(--color-mint);
+    filter: blur(170px);
+    opacity: 0.14;
+    bottom: -240px;
+    right: -140px;
+  }
+  .plus {
+    position: absolute;
+    inset: 0;
+    opacity: 0.09;
+  }
+  .pulse {
+    position: absolute;
+    left: 0;
+    top: 52%;
+    width: 100%;
+    height: 120px;
+    opacity: 0.16;
+  }
+
+  .inner {
+    max-width: 920px;
+    padding-block: 108px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .q {
+    font-size: 17px;
+    color: var(--color-ink-dim);
+    margin-bottom: 20px;
+  }
+  .a {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+    margin-bottom: 48px;
+  }
+  .punch {
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.28;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .hl {
+    color: var(--color-mint);
+  }
+</style>

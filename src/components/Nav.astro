@@ -1,0 +1,274 @@
+---
+/**
+ * Thanh điều hướng dạng pill nổi. Dùng ở cả hero nền tối và trang trong nền sáng.
+ * Trên màn hình hẹp menu gập lại thành nút mở, dùng <details> nên không cần JavaScript.
+ */
+import { NAV } from "@/consts";
+
+interface Props {
+  /** Đặt trong hero nền tối: chữ sáng, viền mờ */
+  onDark?: boolean;
+}
+
+const { onDark = false } = Astro.props;
+---
+
+<div class:list={["navbar", onDark ? "on-dark" : "on-light"]}>
+  <div class="wrap">
+    <details class="shell">
+      <summary class="bar">
+        <a class="brand" href="/">
+          <span class="mark" aria-hidden="true">
+            N<span>+</span>
+          </span>
+          <span class="name">
+            NEXA<span>Med</span>
+          </span>
+        </a>
+
+        <nav class="links" aria-label="Menu chính">
+          {NAV.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+
+        <a class="cta" href="/#dungthu">
+          Dùng thử 15 ngày
+        </a>
+
+        <span class="toggle" aria-hidden="true">
+          <svg
+            class="bars"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18"></path>
+          </svg>
+          <svg
+            class="x"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </span>
+      </summary>
+
+      <nav class="drawer" aria-label="Menu điện thoại">
+        {NAV.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+        <a class="cta" href="/#dungthu">
+          Dùng thử 15 ngày
+        </a>
+      </nav>
+    </details>
+  </div>
+</div>
+
+<style>
+  .navbar {
+    padding-block: 18px;
+  }
+  .on-light {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .shell {
+    border-radius: var(--radius-card);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 26px;
+    padding: 9px 9px 9px 22px;
+    border-radius: var(--radius-pill);
+    list-style: none;
+    cursor: default;
+  }
+  .bar::-webkit-details-marker {
+    display: none;
+  }
+
+  .on-dark .bar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .on-light .bar {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .mark span {
+    color: var(--color-teal-600);
+  }
+  .name {
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+  .on-dark .brand,
+  .on-dark .name {
+    color: var(--color-surface);
+  }
+  .on-light .brand,
+  .on-light .name {
+    color: var(--color-ink-text);
+  }
+  .name span {
+    color: var(--color-mint);
+  }
+  .on-light .name span {
+    color: var(--color-teal-600);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 500;
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .on-dark .links a {
+    color: #edf2f0;
+  }
+  .on-light .links a {
+    color: var(--color-ink-text);
+  }
+  .links a:hover {
+    color: var(--color-mint);
+  }
+  .on-light .links a:hover {
+    color: var(--color-teal-600);
+  }
+
+  .cta {
+    background: var(--color-mint);
+    color: #06211b;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+  .cta:hover {
+    background: #2aa184;
+    color: #06211b;
+  }
+
+  .toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .on-dark .toggle {
+    color: var(--color-surface);
+  }
+  .toggle .x {
+    display: none;
+  }
+
+  .drawer {
+    display: none;
+  }
+
+  @media (max-width: 940px) {
+    .links {
+      display: none;
+    }
+    .bar > .cta {
+      display: none;
+    }
+    .toggle {
+      display: flex;
+      margin-left: auto;
+    }
+    .bar {
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .shell[open] .toggle .x {
+      display: block;
+    }
+    .shell[open] .toggle .bars {
+      display: none;
+    }
+
+    .drawer {
+      display: grid;
+      gap: 2px;
+      margin-top: 10px;
+      padding: 14px 18px 18px;
+      border-radius: var(--radius-card);
+    }
+    .on-dark .drawer {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .on-light .drawer {
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+    }
+    .drawer a {
+      padding: 13px 2px;
+      font-size: 16px;
+      font-weight: 500;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .on-dark .drawer a {
+      color: #edf2f0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .on-light .drawer a {
+      color: var(--color-ink-text);
+      border-bottom: 1px solid var(--color-line);
+    }
+    .drawer .cta {
+      justify-content: center;
+      margin-top: 14px;
+      border-bottom: 0;
+      color: #06211b;
+    }
+  }
+</style>

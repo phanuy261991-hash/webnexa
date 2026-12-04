@@ -1,0 +1,304 @@
+---
+/** Bento tám tính năng còn lại, mỗi ô một icon. */
+const small = [
+  {
+    title: "Công nợ nhà cung cấp",
+    body: "Theo dõi tiền còn nợ từng nhà cung cấp theo từng đơn nhập.",
+    path: "M3 6h18M3 12h12M3 18h7",
+  },
+  {
+    title: "Sổ quỹ và thu chi",
+    body: "Tiền vào tiền ra trong ngày, đối chiếu cuối ca.",
+    path: "M3 6h18v13H3zM3 10h18M7 15h4",
+  },
+  {
+    title: "Bảng giá có thời hạn",
+    body: "Đổi giá theo mốc thời gian, hoá đơn cũ giữ nguyên giá cũ.",
+    path: "M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2",
+  },
+  {
+    title: "Lịch làm việc nhân sự",
+    body: "Xếp ca, đơn nghỉ, đổi ca, phân theo tầng và chi nhánh.",
+    path: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",
+  },
+];
+---
+
+<section id="tinhnang" class="feat">
+  <div class="wrap">
+    <span class="eyebrow">Tính năng</span>
+    <h2 class="h-section">Những phần còn lại</h2>
+
+    <div class="bento">
+      <div class="cell span2 tint reveal">
+        <span class="ic teal-ic">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 7l9-4 9 4v10l-9 4-9-4z"></path>
+            <path d="M3 7l9 4 9-4M12 11v10"></path>
+          </svg>
+        </span>
+        <h3 class="h-card teal-text">Kho thuốc và vật tư</h3>
+        <p class="teal-sub">
+          Nhập, xuất, kiểm kê, điều chuyển, yêu cầu cấp hàng, đơn đặt hàng nhà cung cấp. Xuất thuốc
+          theo FEFO, cảnh báo lô sắp hết hạn.
+        </p>
+      </div>
+
+      {small.map((item) => (
+        <div class="cell plain reveal">
+          <span class="ic soft-ic">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#0A5C4C"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={item.path} />
+            </svg>
+          </span>
+          <h3 class="sm-title">{item.title}</h3>
+          <p class="sm-body">{item.body}</p>
+        </div>
+      ))}
+
+      <div class="cell span2 dark reveal">
+        <div class="deco" aria-hidden="true">
+          <div class="glow"></div>
+          <svg width="100%" height="100%" class="plus">
+            <defs>
+              <pattern id="plusFeat" width="44" height="44" patternUnits="userSpaceOnUse">
+                <path
+                  d="M22 16v12M16 22h12"
+                  stroke="#34B293"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                ></path>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#plusFeat)"></rect>
+          </svg>
+        </div>
+        <span class="ic mint-ic">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#34B293"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 21V8l6-4 6 4v13"></path>
+            <path d="M16 12h4v9M4 21h16M9 21v-5h2v5"></path>
+          </svg>
+        </span>
+        <h3 class="h-card on-dark">Nhiều chi nhánh</h3>
+        <p class="on-dark-sub">
+          Một công ty nhiều chi nhánh, dữ liệu tách bạch theo chi nhánh, phân quyền theo vai trò
+          từng người.
+        </p>
+      </div>
+
+      <div class="cell span2 plain reveal">
+        <span class="ic soft-ic">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0A5C4C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path>
+          </svg>
+        </span>
+        <h3 class="md-title">Báo cáo điều hành</h3>
+        <p class="sm-body">Trang Tổng quan theo vai trò, số liệu cập nhật trong ngày.</p>
+      </div>
+
+      <div class="cell span2 plain reveal">
+        <span class="ic soft-ic">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#0A5C4C"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <circle cx="8" cy="12" r="2.5"></circle>
+            <path d="M14 10h5M14 14h3"></path>
+          </svg>
+        </span>
+        <h3 class="md-title">Thẻ BHYT</h3>
+        <p class="sm-body">Lưu và hiển thị thông tin thẻ trên hồ sơ bệnh nhân.</p>
+      </div>
+    </div>
+
+    <div class="scope reveal">
+      <p class="warn">
+        NEXA Med hiện chưa tính chi trả BHYT, chưa có công nợ hay trả góp của bệnh nhân, chưa tích
+        hợp máy xét nghiệm (LIS) và PACS.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feat {
+    padding-block: 92px 100px;
+  }
+  .feat h2 {
+    margin: 14px 0 52px;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .cell {
+    border-radius: var(--radius-card);
+    padding: 30px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .span2 {
+    grid-column: span 2;
+    padding: 38px 36px;
+  }
+
+  .plain {
+    background: var(--color-surface);
+  }
+  .tint {
+    background: var(--color-tint);
+  }
+  .dark {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  .teal-ic {
+    background: var(--color-teal);
+  }
+  .soft-ic {
+    background: var(--color-tint);
+  }
+  .mint-ic {
+    background: rgba(52, 178, 147, 0.16);
+    position: relative;
+    z-index: 1;
+  }
+
+  .teal-text {
+    color: var(--color-teal-text);
+    margin-bottom: 12px;
+  }
+  .teal-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #3c5a52;
+  }
+  .sm-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .md-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+  .sm-body {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .on-dark {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+  }
+  .on-dark-sub {
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+  .deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: var(--color-teal-600);
+    filter: blur(110px);
+    opacity: 0.42;
+    top: -120px;
+    right: -80px;
+  }
+  .plus {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .scope {
+    margin-top: 32px;
+  }
+  .warn {
+    padding: 22px 26px;
+    background: var(--color-amber-bg);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-amber-text);
+    max-width: 760px;
+  }
+
+  @media (max-width: 980px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .span2 {
+      grid-column: span 1;
+      padding: 30px 28px;
+    }
+  }
+</style>

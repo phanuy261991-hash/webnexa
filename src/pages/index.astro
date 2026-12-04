@@ -1,0 +1,76 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Hero from "@/components/home/Hero.astro";
+import PainPoints from "@/components/home/PainPoints.astro";
+import Positioning from "@/components/home/Positioning.astro";
+import VisitFlow from "@/components/home/VisitFlow.astro";
+import FeatureGrid from "@/components/home/FeatureGrid.astro";
+import Deployment from "@/components/home/Deployment.astro";
+import DataSafety from "@/components/home/DataSafety.astro";
+import Objection from "@/components/home/Objection.astro";
+import FitCheck from "@/components/home/FitCheck.astro";
+import Testimonial from "@/components/home/Testimonial.astro";
+import TrialCta from "@/components/home/TrialCta.astro";
+import Pricing from "@/components/home/Pricing.astro";
+import Faq, { faqs } from "@/components/home/Faq.astro";
+import AskAi from "@/components/home/AskAi.astro";
+import About from "@/components/home/About.astro";
+import BlogTeaser from "@/components/home/BlogTeaser.astro";
+import { SITE } from "@/consts";
+
+const organization = { "@type": "Organization", name: "NEXA Solution", url: SITE.domain };
+
+// Gộp phần mềm và câu hỏi thường gặp vào một khối dữ liệu có cấu trúc
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: SITE.name,
+      applicationCategory: "HealthApplication",
+      operatingSystem: "Web",
+      description: SITE.description,
+      url: SITE.domain,
+      softwareVersion: SITE.version,
+      author: organization,
+      publisher: organization,
+      areaServed: { "@type": "Country", name: "Việt Nam" },
+      inLanguage: "vi-VN",
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "VND",
+        price: "25000000",
+        availability: "https://schema.org/InStock",
+        description: "Mua đứt cho một phòng khám, đã gồm cài đặt và hỗ trợ 12 tháng đầu",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout navOnDark jsonLd={jsonLd}>
+  <Hero />
+  <PainPoints />
+  <Positioning />
+  <VisitFlow />
+  <FeatureGrid />
+  <Deployment />
+  <DataSafety />
+  <Objection />
+  <FitCheck />
+  <Testimonial />
+  <TrialCta />
+  <Pricing />
+  <Faq />
+  <BlogTeaser />
+  <AskAi />
+  <About />
+</BaseLayout>

@@ -1,0 +1,224 @@
+---
+/** Lưới bento sáu câu hỏi mà chủ phòng khám hay phải tự hỏi mỗi ngày. */
+const asides = [
+  "Bệnh nhân này lần trước bác sĩ nào khám, kê thuốc gì?",
+  "Kết quả xét nghiệm của ca sáng đã về chưa?",
+];
+const more = [
+  "Ca trực tuần sau ai làm, ai đã xin nghỉ?",
+  "Cuối ngày tiền mặt trong két có khớp với phiếu thu không?",
+];
+---
+
+<section class="pain">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="head-left">
+        <span class="eyebrow">Vấn đề</span>
+        <h2 class="h-section">Phòng khám đông lên, việc giấy tờ cũng đông lên theo.</h2>
+      </div>
+      <p class="head-right lede">
+        Mỗi ngày có bệnh nhân đặt lịch, bệnh nhân đến khám, chỉ định cận lâm sàng, đơn thuốc, thuốc
+        xuất kho, tiền thu vào. Khi còn ít, sổ sách và Excel vẫn chạy được. Khi nhiều lên, mỗi câu
+        hỏi đơn giản lại phải mở ba file và hỏi lại hai người.
+      </p>
+    </div>
+
+    <div class="bento">
+      <div class="cell wide tint reveal">
+        <span class="ghost big">01</span>
+        <p class="lead-q">Hôm nay khám được bao nhiêu lượt, thu được bao nhiêu?</p>
+      </div>
+
+      <div class="cell plain reveal">
+        <span class="ghost">02</span>
+        <p>{asides[0]}</p>
+      </div>
+
+      <div class="cell plain reveal">
+        <span class="ghost">03</span>
+        <p>{asides[1]}</p>
+      </div>
+
+      <div class="cell dark reveal">
+        <svg width="100%" height="100%" class="plus" aria-hidden="true">
+          <defs>
+            <pattern id="plusPain" width="44" height="44" patternUnits="userSpaceOnUse">
+              <path
+                d="M22 16v12M16 22h12"
+                stroke="#34B293"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              ></path>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#plusPain)"></rect>
+        </svg>
+        <span class="ghost mint">04</span>
+        <p>Thuốc này trong kho còn bao nhiêu, lô nào sắp hết hạn?</p>
+      </div>
+
+      {more.map((text, i) => (
+        <div class="cell plain reveal">
+          <span class="ghost">{`0${i + 5}`}</span>
+          <p>{text}</p>
+        </div>
+      ))}
+
+      <div class="cell wide teal reveal">
+        <svg viewBox="0 0 600 80" preserveAspectRatio="none" class="pulse" aria-hidden="true">
+          <path
+            d="M0 44h180l14-24 14 50 18-38 12 20h80l16-30 15 54 17-42 11 10h223"
+            fill="none"
+            stroke="#9FE3CE"
+            stroke-width="2"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        <p class="closing">
+          Vận hành phòng khám không khó vì chuyên môn. Nó khó vì phải nhớ và kiểm soát quá nhiều thứ
+          cùng lúc.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pain {
+    padding-block: 92px 100px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    margin-bottom: 44px;
+  }
+  .head-left {
+    flex: 1 1 460px;
+    min-width: 0;
+  }
+  .head-left h2 {
+    margin-top: 14px;
+  }
+  .head-right {
+    flex: 1 1 380px;
+    min-width: 0;
+    align-self: flex-end;
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .cell {
+    border-radius: var(--radius-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .wide {
+    grid-column: span 2;
+  }
+
+  .plain {
+    background: var(--color-surface);
+    padding: 32px 30px;
+  }
+  .plain p {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .plain .ghost {
+    font-size: 38px;
+    color: #dce2df;
+  }
+
+  .tint {
+    background: var(--color-tint);
+    padding: 38px 36px;
+    display: flex;
+    align-items: flex-end;
+    gap: 28px;
+  }
+  .big {
+    color: #b3d2c7;
+  }
+  .lead-q {
+    font-size: clamp(22px, 2.4vw, 27px);
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-teal-text);
+  }
+
+  .dark {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    padding: 32px 30px;
+  }
+  .dark .ghost {
+    font-size: 38px;
+    position: relative;
+    z-index: 1;
+  }
+  .mint {
+    color: var(--color-mint);
+  }
+  .dark p {
+    margin-top: 18px;
+    font-size: 18px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+  .plus {
+    position: absolute;
+    inset: 0;
+    opacity: 0.12;
+  }
+
+  .teal {
+    background: var(--color-teal);
+    padding: 38px 36px;
+    display: flex;
+    align-items: center;
+  }
+  .pulse {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    opacity: 0.2;
+  }
+  .closing {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(21px, 2.3vw, 26px);
+    line-height: 1.45;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-surface);
+  }
+
+  @media (max-width: 980px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 680px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .wide {
+      grid-column: span 1;
+    }
+    .tint {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+</style>

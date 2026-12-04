@@ -2,26 +2,14 @@
 node_modules/
 .pnpm-store/
 
-# Next.js build
-.next/
-out/
-next-env.d.ts
+# Astro build và cache
+dist/
+.astro/
 
 # Environment (chỉ commit .env.example)
 .env
 .env.*
 !.env.example
-docker-compose.override.yml
-
-# Khóa, chứng chỉ, bản sao lưu (không bao giờ commit; xem docs/SECURITY.md)
-*.pem
-*.key
-*.p12
-*.pfx
-id_rsa*
-id_ed25519*
-*.dump
-/backups/
 
 # Logs và cache
 *.log
@@ -29,17 +17,21 @@ npm-debug.log*
 pnpm-debug.log*
 .eslintcache
 *.tsbuildinfo
-coverage/
+
+# Playwright
 /test-results/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
 
-# Upload cục bộ (nếu lưu ảnh trên đĩa; xem Q-07)
-/uploads/
-
-# Dữ liệu Postgres cục bộ (Docker volume)
-/pgdata/
+# Khóa, chứng chỉ, bản sao lưu (không bao giờ commit)
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+/backups/
 
 # Hệ điều hành và editor
 .DS_Store
@@ -49,5 +41,5 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 
-# Cài đặt Claude cục bộ (không commit)
+# Cài đặt Claude cục bộ
 .claude/settings.local.json

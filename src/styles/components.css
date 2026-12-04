@@ -1,10 +1,173 @@
 /*
- * TẦNG 3: COMPONENT DÙNG CHUNG (mẫu lặp lại nhiều nơi).
- * Đặt tên theo vai trò, không theo hình thức. Chỉ dùng class theo token.
- * Biến thể của từng component React làm bằng cva trong chính component đó.
+ * TẦNG 3: COMPONENT DÙNG CHUNG — mẫu lặp lại ở nhiều section.
+ * Đặt tên theo vai trò, không theo hình thức. Chỉ dùng giá trị từ token.
  */
 @layer components {
-  .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 md:px-8;
+  /* Khung nội dung chuẩn */
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .wrap-narrow {
+    max-width: 1100px;
+  }
+  .wrap-text {
+    max-width: 900px;
+  }
+
+  /* Nhãn nhỏ trên tiêu đề section */
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-teal);
+  }
+
+  /* Thang tiêu đề theo brief */
+  .h-hero {
+    font-size: clamp(34px, 5.2vw, 58px);
+    line-height: 1.08;
+  }
+  .h-section {
+    font-size: clamp(30px, 4.2vw, 46px);
+    line-height: 1.12;
+  }
+  .h-card {
+    font-size: clamp(22px, 2.4vw, 26px);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-muted);
+  }
+
+  /* Nút */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 15px 28px;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      transform 140ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-mint);
+    color: #06211b;
+  }
+  .btn-primary:hover {
+    background: #2aa184;
+    color: #06211b;
+  }
+  .btn-outline-light {
+    color: var(--color-surface);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .btn-outline-light:hover {
+    color: var(--color-surface);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  .btn-white {
+    background: var(--color-surface);
+    color: var(--color-teal);
+  }
+  .btn-white:hover {
+    background: var(--color-tint);
+    color: var(--color-teal);
+  }
+  .btn-square {
+    border-radius: var(--radius-sm);
+  }
+
+  /* Thẻ nội dung */
+  .card {
+    border-radius: var(--radius-card);
+    padding: 30px 28px;
+    background: var(--color-surface);
+  }
+
+  /* Ô icon vuông bo góc */
+  .ic {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  /* Số lớn mờ làm nền trong lưới bento */
+  .ghost {
+    font-size: 52px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  /* Khung giữ chỗ cho ảnh chụp màn hình chưa có */
+  .ph {
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+  }
+
+  /* Nhãn đánh dấu vùng còn dữ liệu mẫu */
+  .mau {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-amber-text);
+    background: var(--color-amber-bg);
+    border-radius: var(--radius-pill);
+    padding: 5px 12px;
+  }
+
+  /* Hiện dần khi cuộn; tắt khi người dùng chọn giảm chuyển động */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

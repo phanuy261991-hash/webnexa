@@ -1,0 +1,119 @@
+---
+/** Accordion dùng <details> thuần, không cần JavaScript. */
+export const faqs = [
+  {
+    q: "Máy tính cũ ở phòng khám có chạy được không?",
+    a: "Phần mềm chạy trên trình duyệt, máy tính văn phòng đời thường vẫn dùng được. Máy đặt làm máy chủ thì cần khoẻ hơn một chút. Nhắn Zalo kèm cấu hình máy, NEXA Solution kiểm tra giúp trước khi anh chị đăng ký.",
+  },
+  {
+    q: "Dữ liệu bệnh nhân lưu ở đâu, có gửi lên mạng không?",
+    a: "Với bản cài tại phòng khám, dữ liệu nằm trên máy chủ đặt tại phòng khám và không gửi ra ngoài. Với bản VPS, dữ liệu nằm trên máy chủ do phòng khám hoặc NEXA Solution thuê, truy cập qua HTTPS.",
+  },
+  {
+    q: "Mất điện hoặc mất Internet thì sao?",
+    a: "Mất Internet: bản cài tại phòng khám vẫn chạy bình thường trong mạng nội bộ. Bản VPS và SaaS thì không truy cập được. Mất điện thì cần bộ lưu điện cho máy chủ và máy trạm, giống như mọi thiết bị khác tại quầy.",
+  },
+  {
+    q: "Phần mềm có xuất được bệnh án điện tử và đơn thuốc để in không?",
+    a: "Có. Bệnh án điện tử theo mẫu MS 15/BV-01, đơn thuốc và phiếu thu đều in được. Hiện dùng chữ ký logic ghi nhận người ký và thời điểm ký, chữ ký số chưa triển khai.",
+  },
+  {
+    q: "Có dùng được cho nhiều chi nhánh không?",
+    a: "Được. Một công ty có thể có nhiều chi nhánh, dữ liệu tách bạch theo chi nhánh, phân quyền theo vai trò từng người.",
+  },
+  {
+    q: "Nhân viên không rành máy tính thì học bao lâu?",
+    a: "Phần mềm đi theo đúng thứ tự công việc hằng ngày nên không phải nhớ nhiều. NEXA Solution hướng dẫn trực tiếp khi cài đặt và hỗ trợ trong thời gian đầu.",
+  },
+  {
+    q: "Có hỗ trợ cài đặt và chuyển dữ liệu cũ sang không?",
+    a: "Cài đặt và hướng dẫn nằm trong gói. Chuyển dữ liệu từ phần mềm cũ hoặc từ file Excel thì tuỳ khối lượng, NEXA Solution xem dữ liệu rồi báo lại.",
+  },
+  {
+    q: "Mua đứt rồi có phải trả thêm hàng năm không?",
+    a: "Năm đầu đã bao gồm hỗ trợ và cập nhật. Từ năm thứ hai có phí hỗ trợ và cập nhật hằng năm, không bắt buộc. Không đóng thì phần mềm vẫn chạy, chỉ không nhận bản cập nhật mới.",
+  },
+  {
+    q: "Phần mềm đang ở phiên bản nào, đã có phòng khám nào dùng chưa?",
+    a: "Hiện là bản 0.9.x, đang chạy thật tại phòng khám và được cập nhật theo góp ý của người dùng. Bản 1.0.0 sẽ chốt sau giai đoạn này.",
+  },
+];
+---
+
+<section id="hoidap" class="faq">
+  <div class="wrap wrap-narrow">
+    <span class="eyebrow">Câu hỏi</span>
+    <h2 class="h-section">Câu hỏi thường gặp</h2>
+
+    <div class="list reveal">
+      {faqs.map((item, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span>{item.q}</span>
+            <span class="sign" aria-hidden="true">
+              +
+            </span>
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--color-surface);
+    padding-block: 96px;
+  }
+  .faq h2 {
+    margin: 14px 0 40px;
+    font-size: clamp(28px, 3.6vw, 42px);
+  }
+
+  .list {
+    border-top: 1px solid var(--color-line);
+  }
+  details {
+    border-bottom: 1px solid var(--color-line);
+  }
+  summary {
+    cursor: pointer;
+    padding: 22px 4px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    min-height: 56px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--color-teal);
+  }
+
+  .sign {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--color-teal);
+    flex-shrink: 0;
+    transition: transform 240ms ease;
+  }
+  details[open] .sign {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    margin: 0;
+    padding: 0 4px 24px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--color-muted);
+    max-width: 660px;
+  }
+</style>

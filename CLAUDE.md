@@ -2,127 +2,103 @@
 
 ## 1. Project Overview
 
-Website NEXA Solution gồm: trang giới thiệu công ty, một trang cho mỗi sản phẩm (hiện có NEXA Med; sau này NEXA Edu, NEXA ERM), blog và form liên hệ/đăng ký demo.
-Khách truy cập xem nội dung song ngữ Việt/Anh và gửi form (gửi email qua Resend/SMTP, đồng thời lưu vào Postgres).
-Nhân sự nội bộ đăng nhập trang quản trị để đăng bài blog, sửa nội dung trang sản phẩm và xem danh sách khách đăng ký, theo vai trò (admin, biên tập viên).
+Website giới thiệu **NEXA Med** — phần mềm quản lý phòng khám do NEXA Solution phát triển. Tên miền dự kiến `nexamed.vn`.
+Trang thuần tĩnh, chỉ tiếng Việt: một trang chủ dài gồm 16 section, cộng blog bằng Markdown trong repo.
+Khách truy cập đọc nội dung, xem bảng giá, rồi liên hệ qua Zalo hoặc hotline. Không có đăng nhập, không có cơ sở dữ liệu.
+
+> Đổi hướng 2026-12-04 (D-50 đến D-54): trước đó là website công ty NEXA Solution dùng Next.js. Hướng cũ tạm dừng, tài liệu và mockup giữ ở nhánh `chore/init-nextjs`.
 
 ## 2. Tech Stack
 
-- Node.js 26 (LTS), package manager **pnpm 9.15.9** (cấm npm/yarn, chỉ commit `pnpm-lock.yaml`)
-- Next.js 16.4.6 (App Router, Turbopack) + React 19.3.1 + TypeScript ~6.0.3 strict (không nâng TS lên 7 vì typescript-eslint chỉ hỗ trợ `<6.1`)
-- Next 16 khác kiến thức cũ (`src/proxy.ts` thay middleware, `params` bất đồng bộ): đọc `node_modules/next/dist/docs/` trước khi viết code Next.js
-- Tailwind CSS 4.3.5 + shadcn/ui (chỉ có `components.json` và `cn`; component thêm vào phải viết lại theo token)
-- next-intl 4.16.2: `vi` / `en`, mặc định `vi`
-- PostgreSQL 18 (Docker, dev) + Drizzle ORM 0.45.4 + drizzle-kit 0.31.11 + pg 8.23.1; Zod 4.6.7
-- Render trang công khai: ISR, gọi revalidate khi admin ghi dữ liệu
-- ESLint 10.16.0 + Prettier 3.10.1; Vitest 5.1.2 (unit) + Playwright 1.65.1 (e2e); Husky + lint-staged + commitlint
-- Chưa cài (cài khi làm feature): Auth.js (Q-05: v4 stable hay v5 beta), Tiptap, Resend/SMTP (Q-12)
-- Triển khai: VPS Docker + Nginx (chưa chốt nhà cung cấp, Q-17)
+- Node.js ≥ 22.23.4, package manager **pnpm 9.15.9** (cấm npm/yarn, chỉ commit `pnpm-lock.yaml`)
+- **Astro 7.4.14**, `output: "static"` — xuất HTML tĩnh, không gửi JavaScript của framework xuống trình duyệt
+- Tailwind CSS 4.3.5 qua `@tailwindcss/vite`
+- TypeScript **~6.0.3** — không nâng lên 7 vì `@astrojs/check` chưa hỗ trợ
+- `@astrojs/sitemap` 3.7.7, `@astrojs/rss` 4.0.14, Zod 4.6.7 (schema bài viết)
+- Phông **Be Vietnam Pro** (Google Fonts), không dùng phông mono
+- ESLint 10 + typescript-eslint + eslint-plugin-astro, Prettier 3 + prettier-plugin-astro
+- Playwright 1.65.2 (chụp ảnh kiểm tra giao diện), Husky + lint-staged + commitlint
+- **Không có**: React, database, admin, i18n, SSR
 
 ## 3. Dev Commands
 
-Script có sẵn trong `package.json`:
-
 ```bash
-pnpm install          # cài dependencies
-pnpm dev              # chạy dev server
-pnpm build            # build production
-pnpm lint             # ESLint
-pnpm typecheck        # tsc --noEmit
+pnpm install
+pnpm dev        # máy chủ phát triển
+pnpm build      # xuất HTML tĩnh vào dist/
+pnpm preview    # xem thử bản đã build
+pnpm lint       # ESLint
+pnpm check      # astro check, kiểm tra kiểu dữ liệu
+pnpm format     # Prettier
 ```
 
-Cần `.env` (copy từ `.env.example`) và Postgres chạy qua Docker trước khi dùng DB; `pnpm build` production cần `NEXT_PUBLIC_SITE_URL`. Test: `pnpm test` (Vitest), `pnpm test:e2e` (Playwright, lần đầu chạy `pnpm exec playwright install chromium`). Script DB: `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:studio` (xem [DATABASE.md](docs/DATABASE.md)).
+Kiểm tra giao diện bằng ảnh chụp thật: chạy `pnpm preview` rồi dùng Playwright chụp qua `http://localhost:4321`. Mở file trong `dist/` trực tiếp sẽ không tải được CSS vì đường dẫn `/_astro/` không phân giải với giao thức `file://`.
 
 ## 4. Core Logic Summary
 
-Mỗi miền nghiệp vụ nằm trong `src/features/<blog|leads|products|auth|...>/`; thêm sản phẩm mới chỉ thêm route và content, không sửa code feature cũ.
-Mọi thao tác ghi dữ liệu đi qua Server Action/Route Handler, bắt buộc validate Zod và kiểm tra vai trò ở server.
-Chi tiết đầy đủ và edge case xem [ARCHITECTURE.md](docs/ARCHITECTURE.md) và [ADMIN_CMS.md](docs/ADMIN_CMS.md).
+Mỗi section trang chủ là một component trong `src/components/home/`, ghép lại ở `src/pages/index.astro`.
+Bài viết là file Markdown trong `src/content/blog/`, schema Zod ở `src/content.config.ts` bắt buộc đủ trường SEO — thiếu hoặc sai độ dài thì build dừng ngay.
+Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 
 ## 5. Key Constraints
 
 **Quy trình làm việc (ưu tiên cao nhất)**
-- Tuân thủ tuyệt đối các quyết định đã chốt trong file này; không tự đổi công nghệ, thư viện, kiến trúc.
+- Tuân thủ tuyệt đối các quyết định trong [DECISIONS.md](docs/DECISIONS.md); không tự đổi công nghệ, thư viện, kiến trúc.
 - Không tự sửa code ngoài phạm vi được yêu cầu; muốn thay đổi thêm phải hỏi ý người dùng trước.
-- **Mọi giao diện phải dựng mockup cho người dùng duyệt TRƯỚC khi code.** Áp dụng cho trang mới, section mới, màn hình admin, thay đổi bố cục đáng kể. Chưa duyệt thì không viết code giao diện. Sửa nhỏ (đổi chữ, sửa lỗi, tinh chỉnh khoảng cách đã duyệt) thì không cần.
-- Mục ghi "chưa chốt": không tự chọn giá trị, phải hỏi người dùng (danh sách: [OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)).
+- **Mọi giao diện phải dựng mockup cho người dùng duyệt TRƯỚC khi code.** Chưa duyệt thì không viết code giao diện. Sửa nhỏ trong phạm vi đã duyệt thì không cần.
+- Mục ghi "chưa chốt": không tự chọn giá trị, phải hỏi người dùng ([OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)).
 - Toàn bộ tài liệu nằm trong `docs/` (ngoài `README.md`, `CLAUDE.md` ở gốc).
 
-**Đầu phiên:** đọc `docs/CURRENT.md` → `docs/OPEN_QUESTIONS.md`; trước khi làm một module, đọc PRD tương ứng trong `docs/PRD/`.
+**Đầu phiên:** đọc `docs/CURRENT.md` → `docs/OPEN_QUESTIONS.md`; xem `docs/reference/` để biết brief và mockup gốc.
 
-**Trước khi kết thúc hoặc chuyển phiên (bắt buộc):** cập nhật các file sau để phiên sau có đủ ngữ cảnh.
-- Luôn cập nhật:
-  - `docs/CURRENT.md`: ngày cập nhật, trạng thái thực tế (đã có/chưa có gì), việc tiếp theo theo thứ tự, rủi ro, điều đang dang dở.
-  - `docs/TASK.md`: đổi trạng thái `[ ]`/`[~]`/`[x]`/`[!]` của task; task bị chặn ghi lý do.
-  - `docs/CHANGELOG.md`: thêm mục theo ngày với Added/Changed/Fixed/Removed, ghi file bị ảnh hưởng.
-- Cập nhật khi có thay đổi tương ứng:
-  - `docs/DECISIONS.md`: quyết định mới (ID `D-xx` tăng dần, kèm phương án đã loại và lý do); đổi quyết định cũ thì thêm mục mới, không xóa mục cũ.
-  - `docs/OPEN_QUESTIONS.md`: thêm mục chưa chốt (`Q-xx`); mục đã chốt thì xóa khỏi đây và ghi vào DECISIONS.
-  - `docs/PRD/*`: yêu cầu, phạm vi hoặc tiêu chí hoàn thành đổi.
-  - `docs/PLAN.md`: thứ tự hoặc phạm vi giai đoạn đổi.
-  - `docs/ARCHITECTURE.md`, `ADMIN_CMS.md`, `DATABASE.md`, `I18N.md`, `CODING_STANDARDS.md`: cấu trúc, quy tắc hoặc schema kỹ thuật đổi.
-  - `CLAUDE.md`: tech stack, version, lệnh, ràng buộc đổi; luôn giữ dưới 150 dòng, chi tiết đẩy sang `docs/`.
-  - `README.md`: cách chạy dự án hoặc cấu trúc thư mục đổi.
-- Quy tắc ghi: dùng ngày tuyệt đối `YYYY-MM-DD` (không ghi "hôm qua", "tuần trước"); không ghi secret hay dữ liệu khách; ghi sự thật đã kiểm chứng, mục chưa chắc ghi "chưa chốt"; kiểm tra không còn liên kết chết; commit tài liệu cùng thay đổi code liên quan.
+**Trước khi kết thúc hoặc chuyển phiên (bắt buộc):**
+- Luôn cập nhật: `docs/CURRENT.md` (trạng thái thực tế, việc tiếp theo, rủi ro), `docs/TASK.md` (trạng thái task), `docs/CHANGELOG.md` (mục theo ngày).
+- Cập nhật khi có thay đổi: `docs/DECISIONS.md` (ID `D-xx` tăng dần, kèm phương án đã loại và lý do; đổi quyết định cũ thì thêm mục mới, không xóa), `docs/OPEN_QUESTIONS.md`, `docs/SITEMAP.md`, `CLAUDE.md` (giữ dưới 150 dòng), `README.md`.
+- Quy tắc ghi: ngày tuyệt đối `YYYY-MM-DD`; không ghi secret hay dữ liệu khách; ghi sự thật đã kiểm chứng, mục chưa chắc ghi "chưa chốt"; không để liên kết chết; commit tài liệu cùng thay đổi code.
 
 **Code**
 - TypeScript strict; cấm `any` và `@ts-ignore` (ngoại lệ phải có comment nêu lý do).
-- Mọi input phía server (form, API, Server Action) phải parse bằng Zod trước khi xử lý.
-- Cấm hardcode chữ hiển thị; mọi chuỗi giao diện nằm trong `messages/vi.json` và `messages/en.json`, hai file luôn đủ key như nhau.
-- Server Component là mặc định; chỉ thêm `"use client"` khi thật sự cần state, effect hoặc event.
-- Ưu tiên dùng chung code: trước khi viết mới phải tìm component/hàm/schema đã có để tái sử dụng; không copy-paste giữa các feature.
-- Code gọn, đặt tên rõ nghĩa, mỗi file một trách nhiệm; không để code chết, console.log, TODO không rõ chủ.
-- Đặt tên: file `kebab-case`, component `PascalCase`, biến/hàm `camelCase`, bảng DB `snake_case`; tên bằng tiếng Anh, comment bằng tiếng Việt (chi tiết [CODING_STANDARDS.md](docs/CODING_STANDARDS.md)).
-- Logic kiểm quyền và schema Zod mới phải có test Vitest.
+- Cấm `console.log`; chỉ cho phép `console.warn` và `console.error`.
+- Mỗi section là một component riêng; không nhồi nhiều section vào một file.
+- Dữ liệu lặp lại (danh sách bước, tính năng, câu hỏi) tách thành mảng trong phần frontmatter, không viết tay nhiều lần trong HTML.
+- Đặt tên: file component `PascalCase.astro`, file khác `kebab-case`; biến và hàm `camelCase`; tên bằng tiếng Anh, comment bằng tiếng Việt.
+- Code gọn, mỗi file một trách nhiệm; không để code chết hay TODO không rõ chủ.
 
-**Bảo mật**
-- Mọi route và Server Action của admin phải kiểm tra phiên đăng nhập và vai trò ở server, không chỉ ẩn nút ở giao diện.
-- Secret không bao giờ nằm trong source/git (giấu file trong source không phải bảo mật). Chỉ đọc secret qua `src/lib/env.server.ts` (server-only + Zod); `src/lib/env.ts` chỉ chứa biến `NEXT_PUBLIC_*` công khai; không log, không trả secret ra response; `.env.example` chỉ chứa tên biến.
-- Production: file env đặt ngoài thư mục source, chỉ tài khoản chạy app đọc được, truyền vào container lúc chạy, không đưa secret vào image (chi tiết [SECURITY.md](docs/SECURITY.md)).
-- Truy vấn DB chỉ qua Drizzle (tham số hóa); cấm nối chuỗi SQL.
-- Nội dung do Tiptap tạo ra phải được sanitize trước khi render ra HTML.
-- Form công khai phải có chống spam (honeypot hoặc Turnstile) và giới hạn tần suất.
+**Nội dung và dữ liệu mẫu**
+- **Không bịa số liệu, tên khách hàng, giá hay thông tin pháp nhân.** Ba vùng còn là mẫu (trích dẫn phòng khám, bảng giá, pháp nhân) phải giữ nhãn cam và cờ `isPlaceholder` cho tới khi có dữ liệu thật.
+- Không đưa trang lên mạng khi ba vùng đó chưa có dữ liệu thật.
+- `public/nexamed-full.txt` phải khớp đúng phạm vi thật của phần mềm: không ghi tính năng chưa có (chi trả BHYT, LIS, PACS, công nợ bệnh nhân, chữ ký số).
+- Ảnh chụp màn hình không được chứa tên thật, số căn cước, số thẻ bảo hiểm hay chẩn đoán thật.
 
 **Giao diện** (chi tiết [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md))
-- Mục tiêu: đẹp, ấn tượng, **có chiều sâu**. Được dùng gradient (trong tông thương hiệu), bóng nhiều tầng, quầng sáng, lớp nhiễu, nghiêng 3D.
-- Ràng buộc duy nhất: **không được trông như mẫu AI sinh ra** — không gradient tím–xanh mặc định, không glassmorphism dùng bừa, không lưới ba thẻ bo tròn giống hệt nhau, không emoji làm icon, không căn giữa tất cả.
-- Xen kẽ nền sáng và nền tối giữa các section; không bọc mọi khối trong khung bo tròn rời rạc.
-- CSS gọn và phân cấp trong `src/styles/` (tokens → base → components). Cấm `style={{}}` và giá trị tùy ý (`bg-[#...]`); ESLint chặn.
-- Màu, cỡ, bán kính, bóng, gradient chỉ lấy từ token; chuỗi class lặp từ 2 nơi trở lên gom thành component (cva).
-- Thêm component shadcn phải viết lại theo token và bảng màu thương hiệu.
-- **Responsive là bắt buộc**: chạy tốt từ 360px đến màn hình rộng, đặc biệt điện thoại và iPad (dọc 768px, ngang 1024px). Không cuộn ngang ở mọi kích thước; vùng bấm tối thiểu 44px; menu ngang ẩn thì phải có nút menu thay thế. Breakpoint chuẩn trong [DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md).
+- Bảng màu và bán kính theo brief NEXA Med, khai trong `src/styles/tokens.css`. Component chỉ dùng token, không viết thẳng mã màu.
+- CSS ba tầng: `tokens.css` → `base.css` → `components.css`, gộp ở `global.css`. Style riêng của một section đặt trong thẻ `<style>` của chính component đó.
+- Không được trông như mẫu AI sinh ra: không gradient tím–xanh mặc định, không glassmorphism dùng bừa, không emoji làm icon, không căn giữa tất cả.
+- **Responsive bắt buộc**: chạy tốt từ 360px trở lên, không cuộn ngang ở mọi kích thước, vùng bấm tối thiểu 44px.
+- Hiệu ứng chỉ CSS đơn giản, tôn trọng `prefers-reduced-motion`. Cấm thư viện animation.
 
-**SEO** (chi tiết [SEO.md](docs/SEO.md))
-- Mọi trang công khai gọi `buildMetadata()` (title, description, canonical, hreflang vi/en/x-default, Open Graph); không tự viết metadata rời rạc.
-- Mỗi trang đúng 1 `<h1>`, heading không nhảy cấp, mọi ảnh có `alt`, URL ngắn không dấu; nội dung chính phải có trong HTML render từ server.
-- Trang mới phải thêm vào `src/app/sitemap.ts`. Bài blog chỉ xuất bản khi qua bộ kiểm tra SEO bắt buộc.
-
-**Hiệu suất** (chi tiết [PERFORMANCE.md](docs/PERFORMANCE.md))
-- Core Web Vitals: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1. Ảnh qua `next/image`, font qua `next/font`.
-- Hiệu ứng chỉ CSS đơn giản (transform/màu, ≤ 300ms, tôn trọng `prefers-reduced-motion`); cấm thư viện animation, parallax, video nền khi chưa được duyệt.
-- Code admin và Tiptap không được lọt vào bundle trang công khai.
+**SEO và hiệu suất** (chi tiết [SEO.md](docs/SEO.md), [PERFORMANCE.md](docs/PERFORMANCE.md))
+- Mọi trang đi qua `BaseLayout`, dùng chung `Seo.astro`; không tự viết thẻ `<head>` rời rạc.
+- Mỗi trang đúng một `<h1>`, heading không nhảy cấp, mọi ảnh có `alt` tiếng Việt kèm `width` và `height`.
+- Nội dung chính phải nằm sẵn trong HTML, không render bằng JavaScript phía client.
+- Trang mới tự vào sitemap; trang không nên lập chỉ mục thì đặt `noindex` và thêm vào bộ lọc trong `astro.config.mjs`.
+- Mục tiêu Lighthouse mobile ≥ 90 ở Performance và SEO.
 
 **Quy trình git**
-- Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`...).
-- Chạy `pnpm lint` và `pnpm typecheck` đạt trước khi commit.
-- Remote: GitHub (chưa cấu hình, chờ URL). `main` luôn chạy được và là nhánh deploy; làm trên nhánh `feat/...`, `fix/...`, `docs/...`, `chore/...` rồi gộp qua pull request.
+- Commit theo Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`…).
+- Chạy `pnpm lint` và `pnpm check` đạt trước khi commit.
+- Remote GitHub `origin`. `main` luôn chạy được; làm trên nhánh `feat/...`, `fix/...`, `docs/...` rồi gộp qua pull request.
 - Không push trực tiếp lên `main`, không force-push; chỉ push hoặc tạo PR khi người dùng yêu cầu.
 
 ## 6. Additional Documentation
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): dùng khi thêm route, trang sản phẩm mới hoặc feature mới; có cấu trúc thư mục và luồng dữ liệu.
-- [docs/ADMIN_CMS.md](docs/ADMIN_CMS.md): dùng khi làm trang quản trị, phân quyền, đăng bài, quản lý lead.
-- [docs/DATABASE.md](docs/DATABASE.md): dùng khi đổi schema, tạo migration hoặc truy vấn dữ liệu.
-- [docs/I18N.md](docs/I18N.md): dùng khi thêm ngôn ngữ, thêm chuỗi giao diện hoặc nội dung song ngữ.
-- [docs/CODING_STANDARDS.md](docs/CODING_STANDARDS.md): dùng khi viết hoặc review code; có quy ước đặt tên, mẫu Server Action.
-- [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md): dùng khi thiết kế giao diện, viết CSS hoặc thêm component; có điều cấm, kiến trúc CSS.
-- [docs/LANDING_PAGE_BLUEPRINT.md](docs/LANDING_PAGE_BLUEPRINT.md): dùng khi dựng trang chủ, trang sản phẩm, trang liên hệ; có thứ tự section và ràng buộc.
-- [docs/SEO.md](docs/SEO.md): dùng khi tạo trang, viết nội dung hoặc làm bộ kiểm tra SEO cho blog; có checklist.
-- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): dùng khi thêm trang, ảnh, hiệu ứng hoặc thư viện; có ngân sách và danh sách hiệu ứng.
-- [docs/SECURITY.md](docs/SECURITY.md): dùng khi thêm biến môi trường, tích hợp dịch vụ hoặc triển khai; có quy tắc bảo vệ secret.
-- [docs/PRD/](docs/PRD/): dùng trước khi làm một module để biết yêu cầu, phạm vi, tiêu chí hoàn thành (01 Public-Site đến 06 Admin-Leads-Users).
-- [docs/PLAN.md](docs/PLAN.md) và [docs/TASK.md](docs/TASK.md): dùng để biết lộ trình và việc đang làm.
-- [docs/CURRENT.md](docs/CURRENT.md): dùng đầu mỗi phiên để biết trạng thái hiện tại và việc tiếp theo.
-- [docs/DECISIONS.md](docs/DECISIONS.md): dùng để biết vì sao một công nghệ/cách làm được chọn trước khi đề xuất thay đổi.
-- [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md): dùng để biết mục nào chưa chốt và cần hỏi người dùng.
-- [docs/CHANGELOG.md](docs/CHANGELOG.md): dùng để xem lịch sử thay đổi theo ngày.
+- [docs/CURRENT.md](docs/CURRENT.md): đọc đầu mỗi phiên — trạng thái, việc tiếp theo, rủi ro.
+- [docs/TASK.md](docs/TASK.md): danh sách công việc theo giai đoạn.
+- [docs/DECISIONS.md](docs/DECISIONS.md): vì sao chọn công nghệ và cách làm hiện tại.
+- [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md): mục chưa chốt, cần hỏi người dùng.
+- [docs/SITEMAP.md](docs/SITEMAP.md): sơ đồ trang và quy tắc khi thêm trang mới.
+- [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md): nguyên tắc thiết kế và kiến trúc CSS.
+- [docs/SEO.md](docs/SEO.md) · [docs/PERFORMANCE.md](docs/PERFORMANCE.md) · [docs/SECURITY.md](docs/SECURITY.md).
+- [docs/CHANGELOG.md](docs/CHANGELOG.md): lịch sử thay đổi theo ngày.
+- [docs/reference/](docs/reference/): brief và mockup gốc đã duyệt — nguồn tham chiếu chính xác về bố cục và câu chữ.
+- Tài liệu của hướng cũ (ADMIN_CMS, DATABASE, I18N, LANDING_PAGE_BLUEPRINT, CODING_STANDARDS, ARCHITECTURE, PRD) vẫn còn trong `docs/` nhưng **viết cho dự án Next.js**, chỉ dùng lại khi quay về làm website NEXA Solution.

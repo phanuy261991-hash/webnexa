@@ -1,0 +1,96 @@
+---
+/**
+ * Thẻ head dùng chung cho mọi trang: title, description, canonical,
+ * Open Graph, Twitter và dữ liệu có cấu trúc.
+ * Trang không tự viết thẻ meta rời rạc, luôn đi qua đây.
+ */
+import { SITE } from "@/consts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Ảnh chia sẻ, đường dẫn gốc hoặc URL tuyệt đối */
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  /** Dữ liệu schema.org thêm cho riêng trang này */
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = "/og-default.png",
+  type = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.domain).href;
+const imageUrl = new URL(image, Astro.site ?? SITE.domain).href;
+
+// Tổ chức phát triển phần mềm, khai ở mọi trang
+const organization = {
+  "@type": "Organization",
+  name: "NEXA Solution",
+  url: SITE.domain,
+};
+
+const defaultJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: SITE.name,
+  applicationCategory: "HealthApplication",
+  operatingSystem: "Web",
+  description: SITE.description,
+  url: SITE.domain,
+  softwareVersion: SITE.version,
+  author: organization,
+  publisher: organization,
+  areaServed: { "@type": "Country", name: "Việt Nam" },
+  inLanguage: "vi-VN",
+};
+
+const structured = jsonLd ?? defaultJsonLd;
+// Escape "<" để dữ liệu không thể đóng thẻ script
+const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:image" content={imageUrl} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`Bài viết · ${SITE.name}`}
+  href="/rss.xml"
+/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+/>
+
+<script type="application/ld+json" is:inline set:html={structuredJson} />

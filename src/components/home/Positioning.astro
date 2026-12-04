@@ -1,0 +1,160 @@
+---
+/** Băng teal nêu định vị, kèm dải nghiệp vụ phòng khám đi qua mỗi ngày. */
+const steps = [
+  "Đặt lịch",
+  "Tiếp nhận",
+  "Khám bệnh",
+  "Kê đơn",
+  "Cận lâm sàng",
+  "Điều trị",
+  "Thu ngân",
+  "Kho",
+  "Nhân sự",
+  "Báo cáo",
+];
+const active = "Khám bệnh";
+---
+
+<section class="pos">
+  <div class="deco" aria-hidden="true">
+    <div class="glow"></div>
+    <svg width="100%" height="100%" class="plus">
+      <defs>
+        <pattern id="plusPos" width="52" height="52" patternUnits="userSpaceOnUse">
+          <path
+            d="M26 19v14M19 26h14"
+            stroke="#9FE3CE"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          ></path>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#plusPos)"></rect>
+    </svg>
+
+    <svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" class="scene">
+      <defs>
+        <linearGradient id="fadePos" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#000000"></stop>
+          <stop offset="0.45" stop-color="#777777"></stop>
+          <stop offset="1" stop-color="#FFFFFF"></stop>
+        </linearGradient>
+        <mask id="maskPos">
+          <rect width="1200" height="320" fill="url(#fadePos)"></rect>
+        </mask>
+      </defs>
+      <g mask="url(#maskPos)" fill="#9FE3CE" opacity="0.17">
+        <rect x="96" y="92" width="74" height="74" rx="10"></rect>
+        <rect x="120" y="112" width="26" height="34" rx="3" fill="#0F1412"></rect>
+        <rect x="110" y="122" width="46" height="14" rx="3" fill="#0F1412"></rect>
+        <circle cx="286" cy="150" r="23"></circle>
+        <path d="M252 320v-78a34 34 0 0 1 68 0v78z"></path>
+        <rect x="398" y="206" width="418" height="114" rx="6"></rect>
+        <rect x="384" y="192" width="446" height="18" rx="6"></rect>
+        <rect x="690" y="150" width="78" height="44" rx="5"></rect>
+        <rect x="722" y="194" width="14" height="10"></rect>
+        <circle cx="498" cy="140" r="24"></circle>
+        <path d="M462 192v-32a36 36 0 0 1 72 0v32z"></path>
+        <rect x="488" y="156" width="20" height="7" rx="3" fill="#0F1412"></rect>
+        <rect x="494" y="150" width="8" height="19" rx="3" fill="#0F1412"></rect>
+        <circle cx="918" cy="144" r="22"></circle>
+        <path d="M886 320v-88a32 32 0 0 1 64 0v88z"></path>
+        <rect x="1046" y="236" width="56" height="84" rx="7"></rect>
+        <path d="M1074 236c-30-10-44-40-34-70 30 6 46 34 34 70z"></path>
+        <path d="M1074 236c28-14 38-46 24-74-28 10-40 40-24 74z"></path>
+        <rect x="0" y="312" width="1200" height="8"></rect>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap inner reveal">
+    <h2>Một phòng khám không cần một hệ thống bệnh viện.</h2>
+    <p>
+      NEXA Med làm đúng những việc một phòng khám làm mỗi ngày, theo đúng thứ tự bệnh nhân đi qua.
+      Bật máy, mở phần mềm, làm việc.
+    </p>
+    <ul class="chips">
+      {steps.map((step) => (
+        <li class:list={[step === active && "on"]}>{step}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pos {
+    background: var(--color-ink);
+    color: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .deco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: var(--color-teal);
+    filter: blur(170px);
+    opacity: 0.5;
+    top: -280px;
+    left: 50%;
+    margin-left: -350px;
+  }
+  .plus {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+  }
+  .scene {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 320px;
+  }
+
+  .inner {
+    max-width: 900px;
+    padding-block: 100px 150px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  .inner h2 {
+    font-size: clamp(30px, 4.3vw, 48px);
+    line-height: 1.14;
+    margin-bottom: 24px;
+  }
+  .inner p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+    margin-bottom: 46px;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+  .chips li {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
+    padding: 9px 18px;
+    font-size: 14px;
+    color: #d4dcd9;
+  }
+  .chips .on {
+    background: var(--color-mint);
+    border-color: var(--color-mint);
+    color: #06211b;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,279 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import {
+  getPublishedPosts,
+  getRelatedPosts,
+  formatDate,
+  isoDate,
+  readingMinutes,
+} from "@/lib/blog";
+import { SITE } from "@/consts";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const related = await getRelatedPosts(post);
+const url = new URL(`/blog/${post.id}`, SITE.domain).href;
+const minutes = readingMinutes(post.body ?? "");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: isoDate(post.data.pubDate),
+      dateModified: isoDate(post.data.updatedDate ?? post.data.pubDate),
+      author: { "@type": "Organization", name: post.data.author, url: SITE.domain },
+      publisher: { "@type": "Organization", name: "NEXA Solution", url: SITE.domain },
+      mainEntityOfPage: { "@type": "WebPage", "@id": url },
+      articleSection: post.data.category,
+      keywords: [post.data.keyword, ...post.data.tags].join(", "),
+      inLanguage: "vi-VN",
+      url,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: SITE.domain },
+        { "@type": "ListItem", position: 2, name: "Bài viết", item: `${SITE.domain}/blog` },
+        { "@type": "ListItem", position: 3, name: post.data.title, item: url },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article class="post">
+    <header class="post-head">
+      <div class="wrap wrap-text">
+        <nav class="crumb" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span aria-hidden="true">›</span>
+          <a href="/blog">Bài viết</a>
+          <span aria-hidden="true">›</span>
+          <span>{post.data.category}</span>
+        </nav>
+
+        <p class="meta">
+          <span class="cat">{post.data.category}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{minutes} phút đọc</span>
+        </p>
+
+        <h1>{post.data.title}</h1>
+        <p class="lede">{post.data.description}</p>
+      </div>
+    </header>
+
+    <div class="wrap wrap-text body">
+      <Content />
+    </div>
+
+    <div class="wrap wrap-text">
+      <aside class="cta-box">
+        <h2>Xem NEXA Med chạy thật</h2>
+        <p>
+          Phần mềm quản lý phòng khám từ đặt lịch tới thu ngân. Dùng thử 15 ngày, dữ liệu nhập vào
+          được giữ lại khi phòng khám quyết định mua.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-square" href="/#dungthu">
+            Đăng ký dùng thử
+          </a>
+          <a class="btn btn-square outline" href="/#luongkham">
+            Xem luồng khám
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related">
+        <div class="wrap wrap-text">
+          <h2>Bài viết liên quan</h2>
+          <ul>
+            {related.map((item) => (
+              <li>
+                <a href={`/blog/${item.id}`}>
+                  <span class="r-cat">{item.data.category}</span>
+                  <span class="r-title">{item.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .post-head {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: 44px 56px;
+  }
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-bottom: 28px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-bottom: 18px;
+  }
+  .cat {
+    color: var(--color-teal);
+    font-weight: 600;
+  }
+  .post-head h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.14;
+  }
+  .post-head .lede {
+    margin-top: 20px;
+    max-width: 62ch;
+  }
+
+  .body {
+    padding-block: 56px 48px;
+  }
+
+  /* Kiểu chữ cho nội dung Markdown */
+  .body :global(h2) {
+    font-size: clamp(24px, 2.6vw, 31px);
+    margin: 48px 0 16px;
+  }
+  .body :global(h3) {
+    font-size: clamp(20px, 2vw, 23px);
+    margin: 34px 0 12px;
+  }
+  .body :global(p) {
+    font-size: 17.5px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    max-width: 68ch;
+  }
+  .body :global(ul),
+  .body :global(ol) {
+    margin: 0 0 24px;
+    padding-left: 22px;
+    max-width: 68ch;
+  }
+  .body :global(ul) {
+    list-style: disc;
+  }
+  .body :global(ol) {
+    list-style: decimal;
+  }
+  .body :global(li) {
+    font-size: 17.5px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .body :global(strong) {
+    font-weight: 600;
+  }
+  .body :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .body :global(blockquote) {
+    margin: 28px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 3px solid var(--color-mint);
+    color: var(--color-teal-text);
+  }
+  .body :global(img) {
+    border-radius: var(--radius-md);
+    margin-block: 28px;
+  }
+
+  .cta-box {
+    background: var(--color-tint);
+    border-radius: var(--radius-card);
+    padding: 36px 34px;
+  }
+  .cta-box h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: var(--color-teal-text);
+  }
+  .cta-box p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-teal-sub);
+    margin-bottom: 24px;
+    max-width: 56ch;
+  }
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .outline {
+    border-color: rgba(10, 92, 76, 0.26);
+    color: var(--color-teal);
+  }
+  .outline:hover {
+    background: var(--color-surface);
+    color: var(--color-teal);
+  }
+
+  .related {
+    padding-block: 56px 96px;
+  }
+  .related h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .related ul {
+    border-top: 1px solid var(--color-line);
+  }
+  .related li {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .related a {
+    display: grid;
+    gap: 5px;
+    padding: 20px 2px;
+    color: inherit;
+  }
+  .related a:hover .r-title {
+    color: var(--color-teal-600);
+  }
+  .r-cat {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-teal);
+  }
+  .r-title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+</style>

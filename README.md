@@ -1,70 +1,89 @@
-# NEXA Solution Website
+# NEXA Med — Website
 
-Website giới thiệu công ty NEXA Solution và các sản phẩm phần mềm: NEXA Med (sản phẩm đầu tiên), sau này NEXA Edu, NEXA ERM.
+Website giới thiệu phần mềm quản lý phòng khám **NEXA Med**, do NEXA Solution phát triển. Tên miền dự kiến: `nexamed.vn`.
 
-**Trạng thái:** đã khởi tạo nền Next.js (i18n, SEO cơ bản, công cụ lint/test); chưa có nội dung trang. Xem [docs/CURRENT.md](docs/CURRENT.md).
-
-## Tính năng dự kiến
-
-- Trang giới thiệu công ty và một trang cho mỗi sản phẩm
-- Song ngữ Việt/Anh
-- Blog
-- Form liên hệ / đăng ký demo
-- Trang quản trị: đăng bài, sửa nội dung trang sản phẩm, xem danh sách khách đăng ký, phân quyền admin/editor
+**Trạng thái:** trang chủ và blog đã dựng xong, chạy được. Chưa có ảnh chụp màn hình thật và chưa điền ba vùng dữ liệu mẫu (xem bên dưới).
 
 ## Công nghệ
 
-Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, next-intl, Auth.js, PostgreSQL, Drizzle ORM, Tiptap. Quản lý gói bằng pnpm. Triển khai trên VPS (Docker + Nginx).
+Astro 7 xuất HTML tĩnh, Tailwind CSS 4, phông Be Vietnam Pro. Không dùng React, không database, không admin — trang gần như toàn nội dung tĩnh nên không cần.
 
-Version cụ thể ghi trong [CLAUDE.md](CLAUDE.md).
-
-## Chạy dự án (sau khi khởi tạo)
+## Chạy dự án
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # máy chủ phát triển
+pnpm build      # xuất HTML tĩnh vào dist/
+pnpm preview    # xem thử bản đã build
+pnpm lint       # ESLint
+pnpm check      # astro check, kiểm tra kiểu dữ liệu
+pnpm format     # Prettier
 ```
 
-Cần file `.env` (copy từ `.env.example`) và Postgres chạy bằng Docker. Các lệnh khác xem [CLAUDE.md](CLAUDE.md).
+Cần Node.js 22.23.4 trở lên.
 
-## Cấu trúc tài liệu
-
-```
-README.md              Giới thiệu dự án (cho người)
-CLAUDE.md              Quy tắc làm việc và index kỹ thuật cho Claude
-docs/
-  PLAN.md              Lộ trình phát triển theo giai đoạn
-  TASK.md              Danh sách công việc và trạng thái
-  CURRENT.md           Trạng thái hiện tại, việc tiếp theo (đọc đầu mỗi phiên)
-  CHANGELOG.md         Lịch sử thay đổi
-  DECISIONS.md         Các quyết định đã chốt và lý do
-  OPEN_QUESTIONS.md    Các mục chưa chốt
-  PRD/                 Yêu cầu sản phẩm theo từng module (01 đến 06)
-  ARCHITECTURE.md      Kiến trúc, cấu trúc route và thư mục, ISR
-  ADMIN_CMS.md         Trang quản trị, vai trò, bảo mật
-  DATABASE.md          Postgres + Drizzle
-  I18N.md              Quy tắc song ngữ vi/en
-  CODING_STANDARDS.md  Quy chuẩn viết code
-```
-
-Toàn bộ tài liệu nằm trong `docs/`.
-
-## Cấu trúc mã nguồn
+## Cấu trúc
 
 ```
 src/
-  app/                  Route, layout, page (mỏng)
-  features/             Theo tính năng: blog, leads, products, auth
-  components/           ui (shadcn/ui), layout (header, footer)
-  lib/  i18n/  db/      Tiện ích dùng chung, cấu hình next-intl, schema + migration
-messages/               vi.json, en.json
-public/                 Tài nguyên tĩnh
+  pages/
+    index.astro            trang chủ, ghép 16 section
+    blog/index.astro       danh sách bài viết
+    blog/[...slug].astro   trang bài viết
+    rss.xml.ts             nguồn RSS
+  components/
+    Nav.astro  Footer.astro  Seo.astro
+    home/                  mỗi section trang chủ là một component
+  content/blog/            bài viết dạng Markdown
+  layouts/BaseLayout.astro
+  styles/                  tokens → base → components → global
+  consts.ts                thông tin dùng chung, các mục TODO
+public/
+  nexamed-full.txt         tài liệu đầy đủ cho khối Hỏi AI
+  robots.txt  favicon.svg
+docs/reference/            brief và mockup gốc đã duyệt
 ```
 
-Chi tiết ở [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+## Viết bài mới
 
-## Quy trình tài liệu
+Tạo một file `.md` trong `src/content/blog/`. Tên file là đường dẫn trên web.
 
-- Đầu phiên: đọc `docs/CURRENT.md`.
-- Trước khi làm một module: đọc PRD tương ứng trong `docs/PRD/`.
-- Sau khi làm: cập nhật `docs/TASK.md`, `docs/CURRENT.md`, `docs/CHANGELOG.md`; có quyết định mới thì ghi `docs/DECISIONS.md`.
+```markdown
+---
+title: "Tiêu đề bài, 10 đến 90 ký tự"
+description: "Mô tả cho thẻ meta, 70 đến 170 ký tự"
+pubDate: 2026-12-04
+category: "Quy định" # hoặc Vận hành, Hướng dẫn, Sản phẩm
+keyword: "từ khóa chính"
+tags: ["thẻ 1", "thẻ 2"]
+draft: false
+---
+
+Nội dung bài viết.
+```
+
+Các trường trên là **bắt buộc** và được kiểm tra khi build. Thiếu hoặc sai độ dài thì build dừng ngay, nên bài đăng lên luôn đủ dữ liệu cho SEO.
+
+Đặt `draft: true` để bài chỉ hiện khi chạy `pnpm dev`, không lên bản thật.
+
+## Ba vùng còn là dữ liệu mẫu
+
+**Không đưa trang lên mạng khi ba vùng này chưa có dữ liệu thật.** Chúng được đánh dấu bằng nhãn cam trên trang và bằng `TODO` trong mã nguồn.
+
+| Vùng | Sửa ở đâu |
+|---|---|
+| Trích dẫn phòng khám | `src/components/home/Testimonial.astro` |
+| Bảng giá | `src/components/home/Pricing.astro` |
+| Pháp nhân và email | `src/consts.ts` |
+
+Sau khi điền, đặt `isPlaceholder: false` để nhãn cam biến mất.
+
+## Ảnh chụp màn hình cần thay
+
+Sáu khung giữ chỗ trong trang chủ cần ảnh thật từ bản demo 0.9.7: màn hình Tổng quan, Tiếp nhận, Khám bệnh, chỉ định cận lâm sàng, kê đơn, Thu ngân.
+
+Khi chụp: không để tên thật, số căn cước, số thẻ bảo hiểm hay chẩn đoán thật. Chụp rộng tối thiểu 2560px rồi xuất WebP.
+
+## Tài liệu
+
+Quy ước làm việc và các quyết định nằm trong [CLAUDE.md](CLAUDE.md) và thư mục [docs/](docs/).
