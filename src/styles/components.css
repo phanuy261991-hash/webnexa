@@ -55,10 +55,10 @@
     justify-content: center;
     gap: 9px;
     font: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
-    min-height: 48px;
-    padding: 15px 28px;
+    min-height: 52px;
+    padding: 15px 30px;
     border-radius: var(--radius-pill);
     border: 1px solid transparent;
     cursor: pointer;
@@ -72,17 +72,22 @@
   .btn:active {
     transform: translateY(1px);
   }
+  /* Nút chính phải nổi nhất trang: đậm, có vành và quầng sáng cùng màu */
   .btn-primary {
     background: var(--color-mint);
     color: #06211b;
+    font-weight: 700;
+    box-shadow:
+      0 0 0 4px rgba(52, 178, 147, 0.22),
+      0 10px 28px rgba(52, 178, 147, 0.32);
   }
   .btn-primary:hover {
-    background: #2aa184;
+    background: #4cc7a7;
     color: #06211b;
   }
   .btn-outline-light {
     color: var(--color-surface);
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.5);
   }
   .btn-outline-light:hover {
     color: var(--color-surface);

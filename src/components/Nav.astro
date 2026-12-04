@@ -99,13 +99,16 @@ const { onDark = false } = Astro.props;
     display: none;
   }
 
+  /* Nền đặc: menu dính trượt qua cả vùng tối lẫn vùng sáng nên không được trong suốt */
   .on-dark .bar {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, white 7%, var(--color-ink));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 30px rgba(15, 20, 18, 0.28);
   }
   .on-light .bar {
     background: var(--color-surface);
     border: 1px solid var(--color-line);
+    box-shadow: 0 6px 20px rgba(15, 20, 18, 0.06);
   }
 
   .brand {
@@ -116,14 +119,14 @@ const { onDark = false } = Astro.props;
   }
   /* Chiều cao logo đặt ở đây; chiều rộng tự theo tỉ lệ */
   .brand :global(.logo) {
-    height: 34px;
+    height: 36px;
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
-    font-size: 15px;
+    gap: 26px;
+    font-size: 16px;
     font-weight: 500;
     flex-grow: 1;
     justify-content: center;
@@ -149,14 +152,15 @@ const { onDark = false } = Astro.props;
   .cta {
     background: var(--color-mint);
     color: #06211b;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px 26px;
     border-radius: var(--radius-pill);
     flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(52, 178, 147, 0.22);
   }
   .cta:hover {
-    background: #2aa184;
+    background: #4cc7a7;
     color: #06211b;
   }
 
@@ -181,7 +185,7 @@ const { onDark = false } = Astro.props;
     display: none;
   }
 
-  @media (max-width: 940px) {
+  @media (max-width: 1080px) {
     .links {
       display: none;
     }
@@ -212,8 +216,8 @@ const { onDark = false } = Astro.props;
       border-radius: var(--radius-card);
     }
     .on-dark .drawer {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: color-mix(in srgb, white 7%, var(--color-ink));
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .on-light .drawer {
       background: var(--color-surface);

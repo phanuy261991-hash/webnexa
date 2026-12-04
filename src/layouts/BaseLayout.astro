@@ -28,13 +28,24 @@ const { navOnDark = false, ...seo } = Astro.props;
     <a class="skip" href="#main">
       Bỏ qua, tới nội dung chính
     </a>
-    {!navOnDark && <Nav />}
+    <div class:list={["site-nav", { overlay: navOnDark }]}>
+      <Nav onDark={navOnDark} />
+    </div>
     <main id="main">
       <slot />
     </main>
     <Footer />
 
     <style>
+      /* Menu dính trên đầu khi cuộn. Trang chủ: khối cao 0 để menu đè lên hero, vẫn dính. */
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+      }
+      .site-nav.overlay {
+        height: 0;
+      }
       .skip {
         position: absolute;
         left: -9999px;

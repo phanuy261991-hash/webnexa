@@ -1,5 +1,4 @@
 ---
-import Nav from "@/components/Nav.astro";
 import { SITE } from "@/consts";
 ---
 
@@ -30,8 +29,6 @@ import { SITE } from "@/consts";
       ></path>
     </svg>
   </div>
-
-  <Nav onDark />
 
   <div class="wrap intro">
     <h1 class="h-hero">
@@ -68,7 +65,8 @@ import { SITE } from "@/consts";
   .hero {
     background: var(--color-ink);
     color: var(--color-surface);
-    padding: 18px 0 190px;
+    /* Phần đầu chừa chỗ cho menu dính nằm đè lên (cao khoảng 102px) */
+    padding: 120px 0 190px;
     position: relative;
     overflow: hidden;
   }
@@ -81,29 +79,39 @@ import { SITE } from "@/consts";
     position: absolute;
     border-radius: 50%;
   }
+  /* Quầng sáng dùng nền chuyển sắc tròn thay cho filter blur: nhìn như nhau nhưng nhẹ hơn nhiều khi vẽ */
   .glow-1 {
-    width: 820px;
-    height: 820px;
-    background: var(--color-teal-600);
-    filter: blur(180px);
-    opacity: 0.34;
-    top: -360px;
+    width: 1300px;
+    height: 1300px;
+    background: radial-gradient(
+      circle closest-side,
+      color-mix(in srgb, var(--color-teal-600) 54%, transparent) 0%,
+      color-mix(in srgb, var(--color-teal-600) 48%, transparent) 30%,
+      color-mix(in srgb, var(--color-teal-600) 27%, transparent) 63%,
+      color-mix(in srgb, var(--color-teal-600) 8%, transparent) 85%,
+      transparent 100%
+    );
+    top: -600px;
     left: 50%;
-    margin-left: -410px;
+    margin-left: -650px;
   }
   .glow-2 {
-    width: 460px;
-    height: 460px;
-    background: var(--color-mint);
-    filter: blur(160px);
-    opacity: 0.14;
-    bottom: -200px;
-    right: -120px;
+    width: 1000px;
+    height: 1000px;
+    background: radial-gradient(
+      circle closest-side,
+      color-mix(in srgb, var(--color-mint) 9%, transparent) 0%,
+      color-mix(in srgb, var(--color-mint) 7%, transparent) 45%,
+      color-mix(in srgb, var(--color-mint) 3%, transparent) 75%,
+      transparent 100%
+    );
+    bottom: -470px;
+    right: -390px;
   }
   .plus {
     position: absolute;
     inset: 0;
-    opacity: 0.09;
+    opacity: 0.06;
   }
   .pulse {
     position: absolute;
@@ -129,9 +137,9 @@ import { SITE } from "@/consts";
   }
   .sub {
     margin: 0 auto 36px;
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.7;
-    color: var(--color-ink-soft);
+    color: var(--color-mint-soft);
     max-width: 640px;
   }
   .actions {
@@ -142,8 +150,8 @@ import { SITE } from "@/consts";
     margin-bottom: 20px;
   }
   .note {
-    font-size: 14px;
-    color: var(--color-ink-dim);
+    font-size: 15px;
+    color: var(--color-ink-soft);
   }
 
   .device-wrap {
