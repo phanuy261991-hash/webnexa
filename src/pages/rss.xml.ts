@@ -2,6 +2,7 @@ import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { getPublishedPosts } from "@/lib/blog";
 import { SITE } from "@/consts";
+import { withBase } from "@/lib/url";
 
 export async function GET(context: APIContext) {
   const posts = await getPublishedPosts();
@@ -16,8 +17,10 @@ export async function GET(context: APIContext) {
       description: post.data.description,
       pubDate: post.data.pubDate,
       categories: [post.data.category, ...post.data.tags],
-      link: `/blog/${post.id}`,
+      link: withBase(`/blog/${post.id}`),
     })),
+    // Không thêm dấu / cuối đường dẫn để khớp canonical và sitemap
+    trailingSlash: false,
     customData: "<language>vi-VN</language>",
   });
 }

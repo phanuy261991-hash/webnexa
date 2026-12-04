@@ -40,7 +40,7 @@ src/
   consts.ts                thông tin dùng chung, các mục TODO
 public/
   nexamed-full.txt         tài liệu đầy đủ cho khối Hỏi AI
-  robots.txt  favicon.svg
+  favicon.svg
 docs/reference/            brief và mockup gốc đã duyệt
 ```
 
@@ -77,6 +77,19 @@ Các trường trên là **bắt buộc** và được kiểm tra khi build. Thi
 | Pháp nhân và email | `src/consts.ts` |
 
 Sau khi điền, đặt `isPlaceholder: false` để nhãn cam biến mất.
+
+## Bản xem thử trên GitHub Pages
+
+Mỗi lần push lên `main`, workflow `.github/workflows/deploy.yml` tự build và đăng lên `https://phanuy261991-hash.github.io/webnexa/`. Bản này **chặn Google** vì còn dữ liệu mẫu.
+
+Thiết lập một lần: repo → **Settings → Pages → Source = GitHub Actions** (không chọn Deploy from a branch).
+
+Xem thử cục bộ đúng như trên GitHub:
+
+```powershell
+$env:SITE_URL='https://phanuy261991-hash.github.io'; $env:BASE_PATH='/webnexa'; $env:PUBLIC_NOINDEX='true'
+pnpm build; pnpm preview   # mở http://localhost:4321/webnexa/
+```
 
 ## Ảnh chụp màn hình cần thay
 

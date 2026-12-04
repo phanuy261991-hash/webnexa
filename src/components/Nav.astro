@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/lib/url";
 /**
  * Thanh điều hướng dạng pill nổi. Dùng ở cả hero nền tối và trang trong nền sáng.
  * Trên màn hình hẹp menu gập lại thành nút mở, dùng <details> nên không cần JavaScript.
@@ -18,17 +19,17 @@ const { onDark = false } = Astro.props;
   <div class="wrap">
     <details class="shell">
       <summary class="bar">
-        <a class="brand" href="/" aria-label="NEXA Med, về trang chủ">
+        <a class="brand" href={withBase("/")} aria-label="NEXA Med, về trang chủ">
           <Logo onDark={onDark} />
         </a>
 
         <nav class="links" aria-label="Menu chính">
           {NAV.map((item) => (
-            <a href={item.href}>{item.label}</a>
+            <a href={withBase(item.href)}>{item.label}</a>
           ))}
         </nav>
 
-        <a class="cta" href="/#dungthu">
+        <a class="cta" href={withBase("/#dungthu")}>
           Dùng thử 15 ngày
         </a>
 
@@ -62,9 +63,9 @@ const { onDark = false } = Astro.props;
 
       <nav class="drawer" aria-label="Menu điện thoại">
         {NAV.map((item) => (
-          <a href={item.href}>{item.label}</a>
+          <a href={withBase(item.href)}>{item.label}</a>
         ))}
-        <a class="cta" href="/#dungthu">
+        <a class="cta" href={withBase("/#dungthu")}>
           Dùng thử 15 ngày
         </a>
       </nav>

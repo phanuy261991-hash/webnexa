@@ -39,5 +39,5 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [!] T-241 Điền trích dẫn phòng khám pilot — **chờ người dùng cung cấp**
 - [!] T-242 Điền bảng giá thật — **chờ người dùng cung cấp**
 - [!] T-243 Điền pháp nhân, mã số thuế, địa chỉ, email — **chờ người dùng cung cấp**
-- [ ] T-244 Chốt nơi deploy và tên miền
+- [~] T-244 Chốt nơi deploy và tên miền: bản xem thử GitHub Pages đã cấu hình (D-55), chờ push `main` và bật Source = GitHub Actions; bản thật trên nexamed.vn chưa chốt (N-09)
 - [ ] T-245 Ba trang phụ: Tính năng, Bảng giá, Liên hệ (brief nói làm sau)

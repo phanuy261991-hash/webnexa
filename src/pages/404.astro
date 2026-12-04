@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/lib/url";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getPublishedPosts } from "@/lib/blog";
 import { CONTACT } from "@/consts";
@@ -21,22 +22,22 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 
       <ul class="links">
         <li>
-          <a href="/">Trang chủ NEXA Med</a>
+          <a href={withBase("/")}>Trang chủ NEXA Med</a>
         </li>
         <li>
-          <a href="/#luongkham">Luồng khám trong phần mềm</a>
+          <a href={withBase("/#luongkham")}>Luồng khám trong phần mềm</a>
         </li>
         <li>
-          <a href="/#tinhnang">Tính năng</a>
+          <a href={withBase("/#tinhnang")}>Tính năng</a>
         </li>
         <li>
-          <a href="/#gia">Bảng giá</a>
+          <a href={withBase("/#gia")}>Bảng giá</a>
         </li>
         <li>
-          <a href="/#hoidap">Câu hỏi thường gặp</a>
+          <a href={withBase("/#hoidap")}>Câu hỏi thường gặp</a>
         </li>
         <li>
-          <a href="/blog">Bài viết</a>
+          <a href={withBase("/blog")}>Bài viết</a>
         </li>
       </ul>
 
@@ -46,7 +47,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
           <ul>
             {posts.map((post) => (
               <li>
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <a href={withBase(`/blog/${post.id}`)}>{post.data.title}</a>
               </li>
             ))}
           </ul>

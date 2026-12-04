@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/lib/url";
 import { getPublishedPosts, formatDate, isoDate } from "@/lib/blog";
 
 /** Ba bài mới nhất trên trang chủ: tạo liên kết nội bộ cho máy tìm kiếm. */
@@ -13,7 +14,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
           <span class="eyebrow">Bài viết</span>
           <h2 class="h-section">Quy định ngành và kinh nghiệm vận hành</h2>
         </div>
-        <a class="all" href="/blog">
+        <a class="all" href={withBase("/blog")}>
           Xem tất cả bài viết →
         </a>
       </div>
@@ -21,7 +22,7 @@ const posts = (await getPublishedPosts()).slice(0, 3);
       <ul class="list">
         {posts.map((post) => (
           <li class="reveal">
-            <a href={`/blog/${post.id}`}>
+            <a href={withBase(`/blog/${post.id}`)}>
               <p class="meta">
                 <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
                 <span aria-hidden="true">·</span>

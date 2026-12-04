@@ -79,6 +79,7 @@ Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 
 **SEO và hiệu suất** (chi tiết [SEO.md](docs/SEO.md))
 - Mọi trang đi qua `BaseLayout`, dùng chung `Seo.astro`; không tự viết thẻ `<head>` rời rạc.
+- Liên kết nội bộ bắt đầu bằng `/` phải bọc `withBase()` (`src/lib/url.ts`), nếu không bản xem thử dưới `/webnexa` sẽ vỡ (D-55). Liên kết trong bài Markdown được tự xử lý.
 - Mỗi trang đúng một `<h1>`, heading không nhảy cấp, mọi ảnh có `alt` tiếng Việt kèm `width` và `height`.
 - Nội dung chính phải nằm sẵn trong HTML, không render bằng JavaScript phía client.
 - Trang mới tự vào sitemap; trang không nên lập chỉ mục thì đặt `noindex` và thêm vào bộ lọc trong `astro.config.mjs`.

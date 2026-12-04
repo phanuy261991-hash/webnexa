@@ -11,7 +11,7 @@ Mục tiêu: Google đọc được toàn bộ nội dung từ HTML, mỗi trang
 | Thẻ head dùng chung | `src/components/Seo.astro` | title, description, canonical, Open Graph, Twitter, JSON-LD |
 | Chuẩn hoá đường dẫn | `cleanPath()` trong `Seo.astro` | bỏ `.html` khỏi canonical — xem mục 3 |
 | Sitemap | `@astrojs/sitemap` trong `astro.config.mjs` | tự sinh, có `lastmod`, loại trừ trang 404 |
-| robots.txt | `public/robots.txt` | cho phép tất cả, trỏ tới sitemap |
+| robots.txt | `src/pages/robots.txt.ts` | sinh lúc build: bản thật cho phép và trỏ sitemap; bản xem thử chặn hết |
 | RSS | `src/pages/rss.xml.ts` | nguồn cấp cho blog |
 | Trang 404 | `src/pages/404.astro` | có `noindex`, dẫn về các phần chính |
 | Schema bài viết | `src/content.config.ts` | thiếu trường SEO thì **build dừng** |
@@ -26,6 +26,18 @@ Mục tiêu: Google đọc được toàn bộ nội dung từ HTML, mỗi trang
 - Liên kết có chữ mô tả đích đến. Không dùng "xem thêm" hay "tại đây" trơ trọi.
 - Trang không nên lập chỉ mục: truyền `noindex` cho `BaseLayout` **và** thêm vào `filter` trong `astro.config.mjs`.
 - Thêm liên kết nội bộ từ trang chủ hoặc menu tới trang mới, nếu không Google khó tìm thấy.
+
+## 2b. Bản xem thử và bản thật (D-55)
+
+Cùng một mã nguồn build ra hai bản, chọn bằng biến môi trường:
+
+| | Bản thật | Bản xem thử |
+|---|---|---|
+| `SITE_URL` | `https://nexamed.vn` (mặc định) | `https://phanuy261991-hash.github.io` |
+| `BASE_PATH` | `/` (mặc định) | `/webnexa` |
+| `PUBLIC_NOINDEX` | không đặt | `true` → thẻ `noindex` và robots chặn |
+
+Liên kết nội bộ phải qua `withBase()`. Sau khi sửa liên kết, build cả hai chế độ và kiểm không còn `href="/..."` thiếu `/webnexa` ở bản xem thử, và bản thật không đổi.
 
 ## 3. Đường dẫn — chỗ dễ sai nhất
 

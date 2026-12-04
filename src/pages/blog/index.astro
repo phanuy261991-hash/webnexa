@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@/lib/url";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getPublishedPosts, getCategories, formatDate, isoDate } from "@/lib/blog";
 import { SITE } from "@/consts";
@@ -33,7 +34,7 @@ const jsonLd = {
   <section class="head">
     <div class="wrap">
       <nav class="crumb" aria-label="Đường dẫn">
-        <a href="/">Trang chủ</a>
+        <a href={withBase("/")}>Trang chủ</a>
         <span aria-hidden="true">›</span>
         <span>Bài viết</span>
       </nav>
@@ -59,7 +60,7 @@ const jsonLd = {
   <section class="list">
     <div class="wrap">
       {featured && (
-        <a class="feature reveal" href={`/blog/${featured.id}`}>
+        <a class="feature reveal" href={withBase(`/blog/${featured.id}`)}>
           <div class="feature-media ph">Ảnh bài viết</div>
           <div class="feature-body">
             <p class="meta">
@@ -80,7 +81,7 @@ const jsonLd = {
         <ul class="grid">
           {rest.map((post) => (
             <li class="reveal">
-              <a href={`/blog/${post.id}`}>
+              <a href={withBase(`/blog/${post.id}`)}>
                 <p class="meta">
                   <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
                   <span aria-hidden="true">·</span>

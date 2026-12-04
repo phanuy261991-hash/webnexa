@@ -1,4 +1,5 @@
 ---
+import { withBase, withBaseInHtml } from "@/lib/url";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import {
@@ -17,6 +18,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// HTML bài viết đã dựng sẵn; dùng bản này để thêm base vào liên kết nội bộ
+const bodyHtml = post.rendered?.html ? withBaseInHtml(post.rendered.html) : null;
 const related = await getRelatedPosts(post);
 const url = new URL(`/blog/${post.id}`, SITE.domain).href;
 const minutes = readingMinutes(post.body ?? "");
@@ -60,9 +63,9 @@ const jsonLd = {
     <header class="post-head">
       <div class="wrap wrap-text">
         <nav class="crumb" aria-label="Đường dẫn">
-          <a href="/">Trang chủ</a>
+          <a href={withBase("/")}>Trang chủ</a>
           <span aria-hidden="true">›</span>
-          <a href="/blog">Bài viết</a>
+          <a href={withBase("/blog")}>Bài viết</a>
           <span aria-hidden="true">›</span>
           <span>{post.data.category}</span>
         </nav>
@@ -81,7 +84,7 @@ const jsonLd = {
     </header>
 
     <div class="wrap wrap-text body">
-      <Content />
+      {bodyHtml ? <Fragment set:html={bodyHtml} /> : <Content />}
     </div>
 
     <div class="wrap wrap-text">
@@ -92,10 +95,10 @@ const jsonLd = {
           được giữ lại khi phòng khám quyết định mua.
         </p>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-square" href="/#dungthu">
+          <a class="btn btn-primary btn-square" href={withBase("/#dungthu")}>
             Đăng ký dùng thử
           </a>
-          <a class="btn btn-square outline" href="/#luongkham">
+          <a class="btn btn-square outline" href={withBase("/#luongkham")}>
             Xem luồng khám
           </a>
         </div>
@@ -109,7 +112,7 @@ const jsonLd = {
           <ul>
             {related.map((item) => (
               <li>
-                <a href={`/blog/${item.id}`}>
+                <a href={withBase(`/blog/${item.id}`)}>
                   <span class="r-cat">{item.data.category}</span>
                   <span class="r-title">{item.data.title}</span>
                 </a>

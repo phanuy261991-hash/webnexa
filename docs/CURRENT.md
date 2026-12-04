@@ -30,6 +30,10 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 **Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
+## Bản xem thử GitHub Pages (D-55)
+
+Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Để chạy cần hai việc:** (1) commit này được push lên `main`; (2) trên GitHub: Settings → Pages → Source = **GitHub Actions**. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
+
 ## Logo
 
 Logo và favicon là file chính thức từ `C:\Users\Administrator\My Drive\NEXA-Med_Logo-Final_v3\NEXA-Med_Logo-Final_v1` (ngoài repo). Bản ngang có kèm dòng slogan nhỏ vì thư mục không có bản ngang không slogan. Còn dùng được: `Facebook-Avatar` (cho fanpage) và `Logo-Circle` PNG (có thể làm `apple-touch-icon` và `og-default.png`). Khi cần ảnh chia sẻ `og-default.png` nên lấy từ bộ này, không tự vẽ.

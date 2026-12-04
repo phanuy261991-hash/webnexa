@@ -5,6 +5,7 @@
  * Trang không tự viết thẻ meta rời rạc, luôn đi qua đây.
  */
 import { SITE } from "@/consts";
+import { isNoindexBuild, withBase } from "@/lib/url";
 
 interface Props {
   title?: string;
@@ -39,8 +40,11 @@ function cleanPath(pathname: string): string {
   return pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "") || "/";
 }
 
-const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site ?? SITE.domain).href;
-const imageUrl = new URL(image, Astro.site ?? SITE.domain).href;
+// Trang chủ khi có base (bản xem thử) phải là "/webnexa/" cho khớp sitemap
+const cleaned = cleanPath(Astro.url.pathname);
+const pagePath = cleaned === withBase("/").slice(0, -1) ? withBase("/") : cleaned;
+const canonical = new URL(pagePath, Astro.site ?? SITE.domain).href;
+const imageUrl = new URL(withBase(image), Astro.site ?? SITE.domain).href;
 
 // Tổ chức phát triển phần mềm, khai ở mọi trang
 const organization = {
@@ -74,7 +78,7 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{(noindex || isNoindexBuild) && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={type} />
 <meta property="og:title" content={pageTitle} />
@@ -89,13 +93,13 @@ const structuredJson = JSON.stringify(structured).replace(/</g, "\\u003c");
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
 
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+<link rel="sitemap" href={withBase("/sitemap-index.xml")} />
 <link
   rel="alternate"
   type="application/rss+xml"
   title={`Bài viết · ${SITE.name}`}
-  href="/rss.xml"
+  href={withBase("/rss.xml")}
 />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />

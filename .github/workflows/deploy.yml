@@ -1,0 +1,57 @@
+name: Deploy bản xem thử lên GitHub Pages
+
+# Chạy mỗi khi có commit mới trên main, hoặc bấm tay ở tab Actions.
+# Đây là bản XEM THỬ (chặn Google). Bản chạy thật trên nexamed.vn sẽ cấu hình riêng.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Phiên bản pnpm lấy từ trường packageManager trong package.json
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cài thư viện
+        run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: "0"
+
+      - name: Build
+        run: pnpm build
+        env:
+          SITE_URL: https://phanuy261991-hash.github.io
+          BASE_PATH: /webnexa
+          PUBLIC_NOINDEX: "true"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

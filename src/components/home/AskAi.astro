@@ -1,11 +1,13 @@
 ---
 import { SITE, CONTACT } from "@/consts";
+import { withBase } from "@/lib/url";
 
 /**
  * Khối Hỏi AI: mở trang AI với câu hỏi điền sẵn, trỏ tới tài liệu đầy đủ
  * tại /nexamed-full.txt để AI đọc rồi giải thích lại.
  */
-const question = `Đọc kỹ ${SITE.domain}/nexamed-full.txt rồi giải thích cho tôi bằng lời dễ hiểu: phần mềm quản lý phòng khám NEXA Med giúp phòng khám của tôi những gì, một ngày làm việc dùng ra sao, dữ liệu bệnh nhân lưu ở đâu, và nó có phù hợp với phòng khám của tôi không.`;
+const fullDocUrl = new URL(withBase("/nexamed-full.txt"), Astro.site ?? SITE.domain).href;
+const question = `Đọc kỹ ${fullDocUrl} rồi giải thích cho tôi bằng lời dễ hiểu: phần mềm quản lý phòng khám NEXA Med giúp phòng khám của tôi những gì, một ngày làm việc dùng ra sao, dữ liệu bệnh nhân lưu ở đâu, và nó có phù hợp với phòng khám của tôi không.`;
 
 const encoded = encodeURIComponent(question);
 
