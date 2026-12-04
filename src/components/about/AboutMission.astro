@@ -132,7 +132,7 @@ const isPlaceholder = true;
     border-radius: 28px;
   }
   .pn.mis {
-    background: #dcefe8;
+    background: color-mix(in srgb, var(--color-mint-soft) 40%, var(--color-surface));
     color: var(--color-ink-text);
   }
   .pn.vis {
@@ -168,7 +168,12 @@ const isPlaceholder = true;
     line-height: 1;
     font-weight: 300;
     letter-spacing: -0.04em;
-    opacity: 0.22;
+  }
+  .pn.mis .no {
+    color: var(--color-teal-600);
+  }
+  .pn.vis .no {
+    color: var(--color-ink-dim);
   }
   .statement {
     max-width: 30ch;
@@ -196,7 +201,7 @@ const isPlaceholder = true;
     line-height: 1.65;
   }
   .pn.mis .sub {
-    color: #34504a;
+    color: var(--color-teal-sub);
   }
   .pn.vis .sub {
     color: var(--color-ink-soft);

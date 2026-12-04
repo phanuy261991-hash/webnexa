@@ -82,7 +82,7 @@ const hasPlaceholder = milestones.some((m) => m.placeholder);
     top: 10px;
     bottom: 10px;
     width: 2px;
-    background: #cfe3dc;
+    background: color-mix(in srgb, var(--color-teal-600) 25%, var(--color-surface));
   }
   .tm {
     position: relative;
@@ -118,7 +118,7 @@ const hasPlaceholder = milestones.some((m) => m.placeholder);
     border-radius: 50%;
     background: var(--color-teal-600);
     box-shadow:
-      0 0 0 5px #e1f1ec,
+      0 0 0 5px var(--color-tint),
       0 0 0 6px var(--color-surface);
   }
   .item {
@@ -158,7 +158,7 @@ const hasPlaceholder = milestones.some((m) => m.placeholder);
     color: var(--color-surface);
   }
   .now .body {
-    color: #c9d6d1;
+    color: color-mix(in srgb, var(--color-surface) 80%, transparent);
   }
 
   @media (max-width: 640px) {

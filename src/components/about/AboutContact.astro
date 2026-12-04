@@ -156,7 +156,7 @@ const lines = [
     margin-bottom: 30px;
     font-size: 17px;
     line-height: 1.75;
-    color: #c9d6d1;
+    color: color-mix(in srgb, var(--color-surface) 80%, transparent);
   }
   .actions {
     display: flex;
@@ -209,7 +209,7 @@ const lines = [
   }
   .arrow {
     margin-left: auto;
-    color: #9aa6a2;
+    color: var(--color-ink-dim);
     transition:
       transform 200ms ease,
       color 200ms ease;

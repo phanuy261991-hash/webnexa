@@ -37,7 +37,7 @@ Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chư
 - `/ve-chung-toi` thay khối `#congty` ở trang chủ (đã xoá `About.astro`). Component ở `src/components/about/`. Đã bỏ khối đội ngũ và đối tác/khách hàng theo yêu cầu. Còn dữ liệu mẫu có nhãn cam "Mẫu": 4 con số, mốc lịch sử "20XX", pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn. **Phải thay bằng dữ liệu thật trước khi đăng** (cùng ba vùng mẫu cũ).
 - Số liệu chạy từ 0 bằng script nhỏ (IntersectionObserver), chữ số vẫn nằm sẵn trong HTML, bỏ qua khi `prefers-reduced-motion`. Đổi so với mockup (mockup dùng CSS `@property`) vì CSS sinh số không nằm trong HTML mà Google đọc được.
 - Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
-- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. **Chưa đo lại Lighthouse** cho các trang mới.
+- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; các trang còn lại chưa đo riêng.
 
 ## Bản xem thử GitHub Pages (D-55)
 

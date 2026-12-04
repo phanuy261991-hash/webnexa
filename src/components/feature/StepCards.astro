@@ -82,7 +82,7 @@ const { eyebrow, heading, steps, showStatus = false } = Astro.props;
     top: 44px;
     left: calc(100% + 4px);
     width: 20px;
-    border-top: 2px dashed #9fcfc0;
+    border-top: 2px dashed color-mix(in srgb, var(--color-teal-600) 40%, var(--color-surface));
   }
   .num {
     display: flex;
@@ -96,7 +96,7 @@ const { eyebrow, heading, steps, showStatus = false } = Astro.props;
     color: var(--color-surface);
     font-size: 16px;
     font-weight: 700;
-    box-shadow: 0 0 0 5px #e1f1ec;
+    box-shadow: 0 0 0 5px var(--color-tint);
   }
   h3 {
     font-size: 18px;
