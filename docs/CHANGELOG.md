@@ -60,6 +60,11 @@ Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/
 - `docs/CODING_STANDARDS.md` và `docs/DESIGN_PRINCIPLES.md` bỏ phần của Next.js, admin, shadcn, `font-mono`.
 - `CLAUDE.md`: bỏ liên kết tới tài liệu đã xoá.
 
+### Lighthouse và responsive (cùng ngày, buổi chiều)
+- Lighthouse mobile (Lighthouse 13.7, bản `pnpm preview`): trang chủ, `/blog` và một bài đều **Performance 100, SEO 100, Best Practices 100**; Accessibility 100 ở blog và bài, 95 ở trang chủ. LCP 1,5 giây, CLS 0, TBT 0 ms.
+- Sửa Accessibility trang chủ: liên kết hotline trong đoạn chữ ở khối Hỏi AI thiếu gạch chân (`AskAi.astro`).
+- Kiểm 11 cỡ màn hình (320, 360, 390, 414, 600, 768, 820, 1024, 1280, 1440, 1920) trên 4 trang: **không cuộn ngang ở cỡ nào**.
+- Sửa vùng bấm dưới 44px: logo, mục menu ngang, "Xem tất cả bài viết", breadcrumb ở blog. Sau sửa, đo lại không còn vùng bấm nào dưới 44px.
 ### Removed (tài liệu của hướng cũ)
 - `docs/PRD/*`, `ADMIN_CMS`, `DATABASE`, `I18N`, `LANDING_PAGE_BLUEPRINT`, `ARCHITECTURE`, `PLAN`, `SECURITY`, `PERFORMANCE`. Lấy lại từ nhánh `chore/init-nextjs` nếu cần.
 - Số trang build nay là 6 (thêm 404); `dist/sitemap-0.xml` có 5 URL vì 404 bị loại.

@@ -19,6 +19,7 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 - Trang chủ đủ 16 section. Blog có 3 bài mẫu, RSS, JSON-LD.
 - **SEO đã được kiểm trên HTML build thật** và sửa ba lỗi (xem "Bài học" bên dưới).
 - Đã kiểm bằng ảnh chụp thật qua `pnpm preview` ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng.
+- **Lighthouse mobile đã đạt:** Performance, SEO, Best Practices đều 100; Accessibility 95 → sửa gạch chân → đo lại 100. Một lần đo ngẫu nhiên ra Performance 83 (TBT 670 ms) là nhiễu máy; đo lại ba lần đều 100, nên khi đo hãy chạy lặp vài lần rồi lấy giá trị ổn định. Kiểm 11 cỡ màn hình 320–1920px, không cuộn ngang, vùng bấm đều ≥ 44px. Chạy lại Lighthouse sau khi thay ảnh chụp màn hình thật vì ảnh có thể kéo LCP xuống.
 - Mọi thay đổi đã commit (`7580b24`). Chưa push; chỉ push khi người dùng yêu cầu.
 
 ## Bài học — đừng lặp lại
@@ -39,10 +40,9 @@ Chi tiết ở [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), các mục P1:
 
 ## Việc tiếp theo
 
-1. Chạy Lighthouse trên bản `pnpm preview`, chỉnh cho Performance và SEO ≥ 90 mobile.
-2. Khi có ảnh: thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu và có `width` `height`.
-3. Hỏi người dùng các mục P2 trong OPEN_QUESTIONS (ba trang phụ, form liên hệ, nơi deploy).
-4. Khi đủ dữ liệu thật: đặt `isPlaceholder: false` ở ba vùng, deploy, gửi sitemap lên Google Search Console.
+1. Khi có ảnh: thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu và có `width` `height`.
+2. Hỏi người dùng các mục P2 trong OPEN_QUESTIONS (ba trang phụ, form liên hệ, nơi deploy).
+3. Khi đủ dữ liệu thật: đặt `isPlaceholder: false` ở ba vùng, deploy, gửi sitemap lên Google Search Console.
 
 ## Rủi ro
 

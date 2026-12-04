@@ -32,7 +32,8 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-233 Kiểm responsive bằng ảnh chụp thật ở 390px, 768px, 1440px
 - [x] T-235 Sửa canonical có `.html` bằng `cleanPath()`; thêm trang 404 `noindex`; thêm `lastmod` vào sitemap
 - [x] T-236 Viết lại `SEO.md` kèm checklist kiểm HTML build
-- [ ] T-234 Chạy Lighthouse, chỉnh cho đạt ≥ 90 mobile ở Performance và SEO
+- [x] T-234 Chạy Lighthouse: Performance 100, SEO 100 (2026-12-04); chạy lại khi có ảnh thật
+- [x] T-237 Kiểm 11 cỡ màn hình 320–1920px, sửa vùng bấm < 44px
 
 ## Giai đoạn 5: Trước khi lên mạng
 - [!] T-241 Điền trích dẫn phòng khám pilot — **chờ người dùng cung cấp**
