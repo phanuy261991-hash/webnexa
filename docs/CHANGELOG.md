@@ -73,6 +73,8 @@ Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/
 - **Đầu trang chủ dễ đọc hơn:** chữ phụ chuyển từ xám `#a9b4b0` sang mint nhạt `#9fe3ce` (tương phản 9,6–10,8:1), chữ ghi chú sáng hơn, quầng sáng đổi sang nền chuyển sắc tròn thay cho `filter: blur` (nhẹ hơn khi vẽ), hoạ tiết dấu cộng nhạt bớt.
 - **Nút CTA nổi hơn:** nút chính lớn hơn (52px), chữ đậm, có vành và quầng sáng mint; nút viền sáng rõ hơn.
 - **Menu dính trên đầu khi cuộn** (`position: sticky`), nền đặc để đọc được trên cả vùng tối và sáng. Menu chuyển sang nút mở ở ≤1080px (đúng `DESIGN_PRINCIPLES`, trước đó là 940px). `scroll-padding-top` để tiêu đề không bị menu che khi bấm liên kết `#`. Menu nay nằm ở `BaseLayout`, không còn nằm trong `Hero`.
+- **Đưa lên GitHub:** theo yêu cầu trực tiếp của người dùng, đã push `feat/nexamed-astro` và đẩy `main` tiến thẳng tới `995a053` (ngoại lệ một lần so với quy tắc không push thẳng `main`). Không force-push.
+
 ### Removed (tài liệu của hướng cũ)
 - `docs/PRD/*`, `ADMIN_CMS`, `DATABASE`, `I18N`, `LANDING_PAGE_BLUEPRINT`, `ARCHITECTURE`, `PLAN`, `SECURITY`, `PERFORMANCE`. Lấy lại từ nhánh `chore/init-nextjs` nếu cần.
 - Số trang build nay là 6 (thêm 404); `dist/sitemap-0.xml` có 5 URL vì 404 bị loại.

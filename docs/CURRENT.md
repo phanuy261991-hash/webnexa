@@ -20,7 +20,7 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 - **SEO đã được kiểm trên HTML build thật** và sửa ba lỗi (xem "Bài học" bên dưới).
 - Đã kiểm bằng ảnh chụp thật qua `pnpm preview` ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng.
 - **Lighthouse mobile đã đạt:** Performance, SEO, Best Practices đều 100; Accessibility 95 → sửa gạch chân → đo lại 100. Một lần đo ngẫu nhiên ra Performance 83 (TBT 670 ms) là nhiễu máy; đo lại ba lần đều 100, nên khi đo hãy chạy lặp vài lần rồi lấy giá trị ổn định. Kiểm 11 cỡ màn hình 320–1920px, không cuộn ngang, vùng bấm đều ≥ 44px. Chạy lại Lighthouse sau khi thay ảnh chụp màn hình thật vì ảnh có thể kéo LCP xuống.
-- Mọi thay đổi đã commit (`7580b24`). Chưa push; chỉ push khi người dùng yêu cầu.
+- **Đã đưa lên GitHub 2026-12-04:** nhánh `feat/nexamed-astro` và `main` cùng ở commit `995a053` (`main` được đẩy tiến thẳng theo yêu cầu trực tiếp của người dùng, không force-push). Repo là private, chưa có hosting nên chưa phải là đưa trang lên mạng. Từ đây quay lại quy tắc cũ: làm trên nhánh riêng, push và gộp qua pull request khi người dùng yêu cầu.
 
 ## Bài học — đừng lặp lại
 
