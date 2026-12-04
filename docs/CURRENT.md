@@ -19,7 +19,7 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 - Trang chủ đủ 16 section. Blog có 3 bài mẫu, RSS, JSON-LD.
 - **SEO đã được kiểm trên HTML build thật** và sửa ba lỗi (xem "Bài học" bên dưới).
 - Đã kiểm bằng ảnh chụp thật qua `pnpm preview` ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng.
-- **Có thay đổi chưa commit** từ sau commit `bfd652a`: sửa canonical, thêm trang 404, thêm `lastmod` vào sitemap, viết lại `SEO.md`, `OPEN_QUESTIONS.md`, `CURRENT.md`, `TASK.md`, `SITEMAP.md`, xóa tài liệu cũ. **Việc đầu tiên của phiên sau: kiểm `git status` rồi commit.**
+- Mọi thay đổi đã commit (`7580b24`). Chưa push; chỉ push khi người dùng yêu cầu.
 
 ## Bài học — đừng lặp lại
 
@@ -39,15 +39,15 @@ Chi tiết ở [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), các mục P1:
 
 ## Việc tiếp theo
 
-1. `git status`, rồi commit phần thay đổi chưa commit (xem trên).
-2. Chạy Lighthouse trên bản `pnpm preview`, chỉnh cho Performance và SEO ≥ 90 mobile.
-3. Khi có ảnh: thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu và có `width` `height`.
-4. Hỏi người dùng các mục P2 trong OPEN_QUESTIONS (ba trang phụ, form liên hệ, nơi deploy).
-5. Khi đủ dữ liệu thật: đặt `isPlaceholder: false` ở ba vùng, deploy, gửi sitemap lên Google Search Console.
+1. Chạy Lighthouse trên bản `pnpm preview`, chỉnh cho Performance và SEO ≥ 90 mobile.
+2. Khi có ảnh: thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu và có `width` `height`.
+3. Hỏi người dùng các mục P2 trong OPEN_QUESTIONS (ba trang phụ, form liên hệ, nơi deploy).
+4. Khi đủ dữ liệu thật: đặt `isPlaceholder: false` ở ba vùng, deploy, gửi sitemap lên Google Search Console.
 
 ## Rủi ro
 
 - **Astro tĩnh không chạy được admin CMS.** Nếu sau này cần người không biết code đăng bài: thêm SSR vào Astro, dùng CMS ngoài như Decap (lưu bài vào git, miễn phí), hoặc dựng app riêng. Ghi ở D-51.
+- `lastmod` trong sitemap hiện đặt bằng **thời điểm build** cho mọi trang, nên mọi URL đều báo vừa sửa. Nên đổi sang ngày thật của bài (`updatedDate` hoặc `pubDate`) trước khi lên mạng; chưa làm vì ngoài phạm vi được yêu cầu.
 - TypeScript phải giữ `~6.0.3`; `@astrojs/check` chưa hỗ trợ TS 7.
 - Schema bài viết ép đủ trường SEO, thiếu là build lỗi. Đây là chủ ý.
 - Giá trong trang và `nexamed-full.txt` đang là **giá giả định**. `nexamed-full.txt` ghi rõ điều này, nhưng phải sửa cùng lúc khi có giá thật.
