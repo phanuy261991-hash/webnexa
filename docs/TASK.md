@@ -46,9 +46,13 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-251 Chốt phạm vi: 3 trang thử, `/tinh-nang/<tên>`, menu bấm vào trang tổng hợp
 - [x] T-252 Dựng mockup: trang tổng hợp, landing Kho thuốc, bản điện thoại
 - [x] T-253 Người dùng duyệt mockup trang tính năng (2026-12-04); tạm chưa code
-- [ ] T-254 Code trang tổng hợp `/tinh-nang` và khuôn landing dùng chung
-- [ ] T-255 Ba trang: kho-thuoc, kham-benh, dat-lich-tiep-nhan (nội dung từ `nexamed-full.txt`)
-- [ ] T-256 Cập nhật menu, sitemap, JSON-LD FAQ cho từng trang; thay khung giữ chỗ bằng ảnh thật khi có
+- [x] T-254 Code trang tổng hợp `/tinh-nang` và khuôn landing dùng chung
+- [x] T-255 Ba trang: kho-thuoc, kham-benh, dat-lich-tiep-nhan (nội dung từ `nexamed-full.txt`)
+- [x] T-256 Cập nhật menu, sitemap, JSON-LD FAQ cho từng trang
+- [ ] T-260 Thay khung giữ chỗ bằng ảnh chụp màn hình thật (mỗi trang tính năng khoảng 4 ảnh) — **chờ ảnh**
+- [ ] T-261 Soạn các trang Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ (cùng khuôn)
+- [ ] T-262 Đo lại Lighthouse mobile cho `/tinh-nang`, ba trang con và `/ve-chung-toi`
 - [x] T-257 Dựng mockup trang Về chúng tôi (máy tính + 390px)
-- [!] T-258 Người dùng duyệt mockup Về chúng tôi — **chờ duyệt**; chưa code
-- [ ] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu, thêm sitemap
+- [x] T-258 Người dùng duyệt mockup Về chúng tôi (2026-12-04)
+- [x] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu
+- [!] T-263 Điền số liệu, mốc lịch sử, câu chữ sứ mệnh/tầm nhìn, giờ hỗ trợ thật cho `/ve-chung-toi` — **chờ người dùng cung cấp**

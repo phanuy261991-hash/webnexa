@@ -26,6 +26,14 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-04 (tiếp 2): Code trang tính năng và trang Về chúng tôi
+
+- Thêm `/tinh-nang` và ba trang con (`dat-lich-tiep-nhan`, `kham-benh`, `kho-thuoc`) theo mockup đã duyệt; dữ liệu ở `src/data/features.ts`. Mỗi trang có JSON-LD BreadcrumbList và FAQPage, mục "Điều cần biết" nêu phần chưa làm được.
+- Thêm `/ve-chung-toi` (hero, dải con số chạy khi hiện ra, giới thiệu và pháp nhân, sứ mệnh và tầm nhìn, lịch sử, liên hệ); xoá `About.astro` khỏi trang chủ. Dữ liệu chưa có thật mang nhãn cam "Mẫu".
+- Menu đổi: "Tính năng" → `/tinh-nang`, "Về chúng tôi" → `/ve-chung-toi`; menu đánh dấu trang đang xem (`aria-current`). Chân trang thêm "Về chúng tôi"; trang chủ có liên kết sang các trang mới; trang 404 trỏ `/tinh-nang`.
+- Bỏ lời kêu gọi riêng cuối từng trang vì chân trang đã có khối kêu gọi dùng thử (tránh hai khối liền nhau).
+- Kiểm tra: lint, check, build đạt; không cuộn ngang 360 đến 1440px; vùng bấm ≥44px.
+
 ## 2026-12-04 (tiếp): Mockup trang tính năng được duyệt, thêm mockup Về chúng tôi
 
 - Người dùng duyệt mockup `/tinh-nang` (sau khi dải "Luồng khám" đổi từ ô phẳng sang thẻ nổi có số trong vòng tròn và đường nối nét đứt; áp dụng cả dải 4 bước ở trang Kho thuốc). Tạm chưa code.

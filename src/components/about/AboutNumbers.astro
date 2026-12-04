@@ -1,0 +1,236 @@
+---
+/**
+ * Dải con số. Chữ số nằm sẵn trong HTML; script chỉ làm số chạy từ 0 khi khối hiện ra
+ * và bỏ qua hẳn khi người dùng chọn giảm chuyển động.
+ * TODO(chủ dự án): thay toàn bộ bằng số liệu thật trước khi đăng; còn là số mẫu thì giữ nhãn cam.
+ */
+const stats = [
+  { value: 25, unit: "+", label: "Phòng khám đang sử dụng" },
+  { value: 8, unit: "+", label: "Đối tác triển khai và tích hợp" },
+  { value: 120, unit: "nghìn+", label: "Lượt khám đã ghi nhận" },
+  { value: 3, unit: "năm", label: "Phát triển và vận hành thực tế" },
+];
+const isPlaceholder = true;
+---
+
+<section class="numbers">
+  <div class="wrap">
+    <div class="panel" data-numbers>
+      <svg
+        class="plus"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="4"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3v18M3 12h18"></path>
+      </svg>
+
+      <div class="head">
+        <span class="label">Con số</span>
+        <h2>NEXA Med trong những con số</h2>
+        <p>Chỉ những con số kiểm chứng được. Thêm số mới khi có dữ liệu thật.</p>
+        {isPlaceholder && <span class="mau">Số liệu mẫu, thay bằng số thật trước khi đăng</span>}
+      </div>
+
+      <ul class="grid">
+        {stats.map((stat) => (
+          <li>
+            <span class="v">
+              <span class="sr">{stat.value}</span>
+              <span
+                class="n"
+                data-count={stat.value}
+                aria-hidden="true"
+                style={`min-width:${String(stat.value).length}ch`}
+              >
+                {stat.value}
+              </span>
+              <small class:list={[stat.unit === "+" && "plus-sign"]}>{stat.unit}</small>
+            </span>
+            <span class="bar"></span>
+            <span class="l">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .numbers {
+    padding-top: 8px;
+  }
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 56px;
+    align-items: center;
+    padding: 56px;
+    background: var(--color-teal);
+    color: var(--color-surface);
+    border-radius: 32px;
+  }
+  .plus {
+    position: absolute;
+    right: -44px;
+    top: -44px;
+    width: 230px;
+    height: 230px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .head {
+    position: relative;
+  }
+  .label {
+    display: block;
+    margin-bottom: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-mint-soft);
+  }
+  h2 {
+    margin-bottom: 18px;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+  }
+  .head p {
+    max-width: 380px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #d3e8e1;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  li {
+    padding: 28px 28px 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  li:nth-child(even) {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .v {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+    font-size: clamp(46px, 5.4vw, 68px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  small {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-mint-soft);
+  }
+  /* Dấu + nâng lên như số mũ, sát con số */
+  small.plus-sign {
+    align-self: flex-start;
+    margin: 0.2em 0 0 -4px;
+    font-size: 0.5em;
+    font-weight: 700;
+    color: var(--color-mint);
+  }
+  .bar {
+    display: block;
+    width: 44px;
+    height: 3px;
+    margin: 16px 0 12px;
+    border-radius: 3px;
+    background: var(--color-mint);
+    transform-origin: left;
+  }
+  .l {
+    display: block;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #d3e8e1;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Vạch chỉ co về 0 khi script đã sẵn sàng; không có script thì vạch hiện đủ */
+  .panel[data-armed] .bar {
+    transform: scaleX(0);
+  }
+  .panel[data-armed].live .bar {
+    transform: scaleX(1);
+    transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (max-width: 1000px) {
+    .panel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      padding: 40px 28px;
+    }
+  }
+  @media (max-width: 520px) {
+    .panel {
+      padding: 32px 20px;
+      border-radius: 24px;
+    }
+    li {
+      padding: 22px 14px 20px;
+    }
+    .l {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  // Số chạy từ 0 khi khối hiện ra. Giảm chuyển động hoặc không hỗ trợ thì giữ nguyên số đích.
+  const panel = document.querySelector<HTMLElement>("[data-numbers]");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (panel && !calm && "IntersectionObserver" in window) {
+    const counters = panel.querySelectorAll<HTMLElement>("[data-count]");
+    panel.setAttribute("data-armed", "");
+
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      const duration = 1800;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        panel.classList.add("live");
+        counters.forEach(run);
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(panel);
+  }
+</script>

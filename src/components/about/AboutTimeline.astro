@@ -1,0 +1,203 @@
+---
+/**
+ * Lịch sử phát triển. Mốc "20XX" là mẫu, chờ chủ dự án điền năm thật;
+ * mốc 2026 dựa trên dữ kiện đã có (phiên bản 0.9.7, SaaS sắp có).
+ */
+import { SITE } from "@/consts";
+
+const milestones = [
+  {
+    year: "20XX",
+    title: "Bắt đầu từ nhu cầu thật của phòng khám",
+    body: "Mô tả lý do hình thành NEXA Med và vấn đề đầu tiên được giải quyết.",
+    placeholder: true,
+  },
+  {
+    year: "20XX",
+    title: "Phòng khám đầu tiên dùng thật",
+    body: "Phần mềm chạy hằng ngày, nhận góp ý và được sửa liên tục.",
+    placeholder: true,
+  },
+  {
+    year: "20XX",
+    title: "Mở rộng phạm vi chức năng",
+    body: "Thêm kho thuốc, cận lâm sàng, thu ngân và các mẫu in theo quy định.",
+    placeholder: true,
+  },
+  {
+    year: "2026",
+    title: `Phiên bản ${SITE.version.slice(0, 3)}.x và website NEXA Med`,
+    body: `Phiên bản hiện tại ${SITE.version}. Hình thức SaaS đang sắp có, liên hệ để biết thêm.`,
+    placeholder: false,
+    now: true,
+  },
+];
+const hasPlaceholder = milestones.some((m) => m.placeholder);
+---
+
+<section class="history">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Lịch sử phát triển</span>
+      <h2 class="h-section">Từ ý tưởng đến phần mềm chạy tại phòng khám</h2>
+      {hasPlaceholder && <span class="mau">Mốc thời gian mẫu, chờ số thật</span>}
+    </div>
+
+    <ol class="tl">
+      {milestones.map((m) => (
+        <li class:list={["tm", m.now && "now"]}>
+          <span class="yr">{m.year}</span>
+          <span class="dot" aria-hidden="true"></span>
+          <div class="card item reveal">
+            <p class="yr-m">{m.year}</p>
+            <h3>{m.title}</h3>
+            <p class="body">{m.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .history {
+    padding-block: 96px;
+    background: var(--color-surface);
+  }
+  .head {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+
+  .tl {
+    position: relative;
+  }
+  .tl::before {
+    content: "";
+    position: absolute;
+    left: 150px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: #cfe3dc;
+  }
+  .tm {
+    position: relative;
+    display: grid;
+    grid-template-columns: 110px 80px minmax(0, 1fr);
+    align-items: start;
+    padding-bottom: 24px;
+  }
+  .tm:last-child {
+    padding-bottom: 0;
+  }
+  .yr {
+    padding-top: 20px;
+    text-align: right;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-teal-600);
+  }
+  .dot {
+    position: relative;
+    height: 100%;
+  }
+  .dot::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 27px;
+    width: 14px;
+    height: 14px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: var(--color-teal-600);
+    box-shadow:
+      0 0 0 5px #e1f1ec,
+      0 0 0 6px var(--color-surface);
+  }
+  .item {
+    padding: 22px 26px;
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 12px 32px rgba(15, 20, 18, 0.06);
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .item:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 16px 36px rgba(15, 20, 18, 0.09);
+  }
+  .yr-m {
+    display: none;
+  }
+  h3 {
+    margin-bottom: 4px;
+    font-size: 19px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .body {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+  .now .item {
+    background: var(--color-ink);
+    border-color: transparent;
+    color: var(--color-surface);
+  }
+  .now .body {
+    color: #c9d6d1;
+  }
+
+  @media (max-width: 640px) {
+    .history {
+      padding-block: 72px;
+    }
+    .tl::before {
+      left: 13px;
+    }
+    .tm {
+      grid-template-columns: 28px minmax(0, 1fr);
+    }
+    .yr {
+      display: none;
+    }
+    .yr-m {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-teal-600);
+    }
+    .now .yr-m {
+      color: var(--color-mint);
+    }
+    .dot {
+      order: -1;
+    }
+    .dot::before {
+      left: 7px;
+      margin-left: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .item {
+      transition: none;
+    }
+    .item:hover {
+      transform: none;
+    }
+  }
+</style>

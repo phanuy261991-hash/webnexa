@@ -13,6 +13,11 @@ interface Props {
 }
 
 const { onDark = false } = Astro.props;
+
+// Trang đang xem: so đường dẫn đã bỏ ".html" với liên kết menu (bỏ qua liên kết có #)
+const here = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+const isCurrent = (href: string) =>
+  !href.includes("#") && (here === withBase(href) || here.startsWith(`${withBase(href)}/`));
 ---
 
 <div class:list={["navbar", onDark ? "on-dark" : "on-light"]}>
@@ -25,7 +30,9 @@ const { onDark = false } = Astro.props;
 
         <nav class="links" aria-label="Menu chính">
           {NAV.map((item) => (
-            <a href={withBase(item.href)}>{item.label}</a>
+            <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+              {item.label}
+            </a>
           ))}
         </nav>
 
@@ -63,7 +70,9 @@ const { onDark = false } = Astro.props;
 
       <nav class="drawer" aria-label="Menu điện thoại">
         {NAV.map((item) => (
-          <a href={withBase(item.href)}>{item.label}</a>
+          <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
         ))}
         <a class="cta" href={withBase("/#dungthu")}>
           Dùng thử 15 ngày
@@ -143,10 +152,12 @@ const { onDark = false } = Astro.props;
   .on-light .links a {
     color: var(--color-ink-text);
   }
-  .links a:hover {
+  .links a:hover,
+  .links a[aria-current="page"] {
     color: var(--color-mint);
   }
-  .on-light .links a:hover {
+  .on-light .links a:hover,
+  .on-light .links a[aria-current="page"] {
     color: var(--color-teal-600);
   }
 
@@ -239,6 +250,12 @@ const { onDark = false } = Astro.props;
     .on-light .drawer a {
       color: var(--color-ink-text);
       border-bottom: 1px solid var(--color-line);
+    }
+    .on-dark .drawer a[aria-current="page"] {
+      color: var(--color-mint);
+    }
+    .on-light .drawer a[aria-current="page"] {
+      color: var(--color-teal-600);
     }
     .drawer .cta {
       justify-content: center;

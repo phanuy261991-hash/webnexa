@@ -1,0 +1,113 @@
+---
+/** Một khối chi tiết: chữ một bên, khung ảnh chụp màn hình một bên; xen kẽ trái phải. */
+import type { FeatureDetail } from "@/data/features";
+
+interface Props {
+  detail: FeatureDetail;
+  /** Đặt ảnh bên trái, nền nhấn */
+  flip?: boolean;
+}
+
+const { detail, flip = false } = Astro.props;
+---
+
+<section class:list={["block", flip && "tint"]}>
+  <div class:list={["wrap", "row", flip && "flip"]}>
+    <div class="text reveal">
+      <span class="eyebrow">{detail.eyebrow}</span>
+      <h2>{detail.title}</h2>
+      <p>{detail.body}</p>
+      {detail.points.length > 0 && (
+        <ul>
+          {detail.points.map((point) => (
+            <li>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div class="ph shot reveal">{detail.shot}</div>
+  </div>
+</section>
+
+<style>
+  .block {
+    padding-block: 64px;
+  }
+  .tint {
+    background: var(--color-tint);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+  }
+  .flip .shot {
+    order: -1;
+  }
+  .text h2 {
+    margin: 12px 0 18px;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .text p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-muted);
+    margin-bottom: 22px;
+  }
+  .tint .text p {
+    color: var(--color-teal-sub);
+  }
+  ul {
+    display: grid;
+    gap: 12px;
+  }
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  li svg {
+    margin-top: 2px;
+    color: var(--color-teal-600);
+  }
+  .shot {
+    height: 320px;
+    border: 1px solid var(--color-line);
+  }
+
+  @media (max-width: 860px) {
+    .block {
+      padding-block: 48px;
+    }
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .flip .shot {
+      order: 0;
+    }
+    .shot {
+      height: 240px;
+    }
+  }
+</style>

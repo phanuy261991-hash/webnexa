@@ -1,0 +1,131 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import AboutNumbers from "@/components/about/AboutNumbers.astro";
+import AboutIntro from "@/components/about/AboutIntro.astro";
+import AboutMission from "@/components/about/AboutMission.astro";
+import AboutTimeline from "@/components/about/AboutTimeline.astro";
+import AboutContact from "@/components/about/AboutContact.astro";
+import { SITE, CONTACT } from "@/consts";
+import { withBase } from "@/lib/url";
+
+const description =
+  "NEXA Med do NEXA Solution phát triển và hỗ trợ trực tiếp: giới thiệu công ty, sứ mệnh, tầm nhìn, lịch sử phát triển và thông tin liên hệ.";
+
+const base = Astro.site ?? SITE.domain;
+
+// Chỉ khai những gì đã có thật: tên đơn vị, trang web, hotline. Không khai số liệu mẫu.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "Về chúng tôi",
+  url: new URL(withBase("/ve-chung-toi"), base).href,
+  inLanguage: "vi-VN",
+  about: {
+    "@type": "Organization",
+    name: "NEXA Solution",
+    url: SITE.domain,
+    telephone: CONTACT.hotline,
+  },
+};
+---
+
+<BaseLayout navOnDark title="Về chúng tôi" description={description} jsonLd={jsonLd}>
+  <PageHero
+    crumbs={[{ label: "Trang chủ", href: "/" }, { label: "Về chúng tôi" }]}
+    eyebrow="Về chúng tôi"
+    title="Người làm ra phần mềm cũng là người trả lời khi phòng khám cần hỗ trợ"
+    lead="NEXA Solution phát triển NEXA Med và đi cùng phòng khám từ lúc cài đặt đến lúc vận hành hằng ngày."
+  >
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={withBase("/#dungthu")}>
+        Dùng thử 15 ngày
+      </a>
+      <a class="btn btn-outline-light" href={CONTACT.zalo}>
+        Nhắn Zalo tư vấn
+      </a>
+    </Fragment>
+    <div slot="aside" class="facts">
+      <p class="facts-title">Cam kết cách làm</p>
+      <ul>
+        {[
+          "Phần mềm đang chạy thật tại phòng khám",
+          "Cập nhật liên tục theo góp ý của người dùng thật",
+          "Cài đặt và hướng dẫn nằm trong gói",
+          "Nói rõ phần mềm làm được gì và chưa làm được gì",
+        ].map((text) => (
+          <li>
+            <span class="ck">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+            </span>
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </PageHero>
+
+  <AboutNumbers />
+  <AboutIntro />
+  <AboutMission />
+  <AboutTimeline />
+  <AboutContact />
+</BaseLayout>
+
+<style>
+  .facts {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+  }
+  .facts-title {
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-mint);
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e4ede9;
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .ck {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: rgba(52, 178, 147, 0.2);
+    color: var(--color-mint);
+    flex-shrink: 0;
+  }
+</style>

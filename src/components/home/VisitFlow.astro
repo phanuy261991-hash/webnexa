@@ -1,15 +1,20 @@
 ---
+import { withBase } from "@/lib/url";
+import { featureUrl } from "@/data/features";
+
 /** Năm bước một lượt khám đi qua phần mềm, xen kẽ chữ và ảnh chụp màn hình. */
 const steps = [
   {
     n: "01",
     title: "Đặt lịch và tiếp nhận",
+    slug: "dat-lich-tiep-nhan",
     body: "Bệnh nhân hẹn trước hoặc đến trực tiếp. Lễ tân tìm hồ sơ cũ hoặc tạo hồ sơ mới, chọn dịch vụ và phòng khám, in số thứ tự.",
     shot: "Ảnh: màn hình Tiếp nhận, danh sách chờ trong ngày",
   },
   {
     n: "02",
     title: "Bác sĩ khám",
+    slug: "kham-benh",
     body: "Bác sĩ thấy ngay hồ sơ, tiền sử và các lần khám trước. Nhập khám, chọn mã bệnh theo danh mục ICD-10 của Bộ Y tế, chỉ định cận lâm sàng ngay trên màn hình khám.",
     shot: "Ảnh: màn hình Khám bệnh, tài khoản bác sĩ",
   },
@@ -48,6 +53,11 @@ const steps = [
           </div>
           <h3>{step.title}</h3>
           <p>{step.body}</p>
+          {step.slug && (
+            <a class="more" href={withBase(featureUrl(step.slug))}>
+              Xem trang chi tiết<span aria-hidden="true"> →</span>
+            </a>
+          )}
         </div>
         <div class="ph shot">{step.shot}</div>
       </div>
@@ -132,6 +142,15 @@ const steps = [
     font-size: 17px;
     line-height: 1.75;
     color: var(--color-muted);
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
   }
 
   .shot {

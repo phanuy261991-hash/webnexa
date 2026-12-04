@@ -1,0 +1,40 @@
+---
+/** Khối "Điều cần biết": nói thẳng phần phần mềm chưa làm được, theo D-quy tắc phạm vi thật. */
+import { SITE } from "@/consts";
+
+interface Props {
+  body: string;
+}
+
+const { body } = Astro.props;
+---
+
+<section class="notice">
+  <div class="wrap">
+    <div class="box">
+      <h2>Điều cần biết trước khi chọn (bản {SITE.version.slice(0, 3)}.x)</h2>
+      <p>{body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .notice {
+    padding-block: 8px 72px;
+  }
+  .box {
+    padding: 30px 32px;
+    background: var(--color-amber-bg);
+    color: var(--color-amber-text);
+    border-radius: var(--radius-card);
+  }
+  h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+</style>

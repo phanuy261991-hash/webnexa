@@ -1,0 +1,159 @@
+---
+/**
+ * Dải bước dạng thẻ nổi: số trong vòng tròn, đường nét đứt nối các thẻ.
+ * Dùng ở trang tổng hợp (5 bước, bước có trang riêng thì có liên kết) và ở từng landing (4 bước).
+ */
+import { withBase } from "@/lib/url";
+import { featureUrl } from "@/data/features";
+
+interface Step {
+  title: string;
+  body: string;
+  slug?: string;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  steps: Step[];
+  /** Ở trang tổng hợp: bước chưa có trang thì ghi "Trang đang soạn" */
+  showStatus?: boolean;
+}
+
+const { eyebrow, heading, steps, showStatus = false } = Astro.props;
+---
+
+<section class="steps">
+  <div class="wrap">
+    <span class="eyebrow">{eyebrow}</span>
+    <h2 class="h-section">{heading}</h2>
+    <ol class:list={["flow", steps.length === 5 && "five"]}>
+      {steps.map((step, i) => (
+        <li class="st reveal">
+          <span class="num">{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+          {step.slug && (
+            <a class="go" href={withBase(featureUrl(step.slug))}>
+              Xem chi tiết<span aria-hidden="true"> →</span>
+              <span class="sr">: {step.title}</span>
+            </a>
+          )}
+          {showStatus && !step.slug && <span class="soon">Trang đang soạn</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    padding-block: 88px 40px;
+  }
+  h2 {
+    margin: 14px 0 40px;
+    max-width: 720px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .flow.five {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .st {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 22px 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 20px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 8px 24px rgba(15, 20, 18, 0.05);
+  }
+  /* Đường nối nét đứt sang thẻ kế tiếp */
+  .st:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: calc(100% + 4px);
+    width: 20px;
+    border-top: 2px dashed #9fcfc0;
+  }
+  .num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--color-teal-600);
+    color: var(--color-surface);
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: 0 0 0 5px #e1f1ec;
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .st p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .five .st p {
+    font-size: 15px;
+  }
+  .go,
+  .soon {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 15px;
+  }
+  .go {
+    font-weight: 600;
+    color: var(--color-teal-600);
+  }
+  .soon {
+    color: var(--color-muted);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1100px) {
+    .flow,
+    .flow.five {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .st:not(:last-child)::after {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .steps {
+      padding-block: 64px 24px;
+    }
+    .flow,
+    .flow.five {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+</style>

@@ -30,9 +30,14 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 **Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
-## Đang chờ duyệt: mockup các trang tính năng
+## Đã làm (2026-12-04): trang tính năng và trang Về chúng tôi
 
-Người dùng muốn mỗi chức năng phổ biến là một landing page. Đã chốt (2026-12-04): làm thử **3 trang** (Đặt lịch và tiếp nhận, Khám bệnh và bệnh án điện tử, Kho thuốc và vật tư); cấu trúc `/tinh-nang` (trang tổng hợp) + `/tinh-nang/<tên>`; menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách. Mockup (trang tổng hợp, landing Kho thuốc, bản điện thoại): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Người dùng đã **duyệt** mockup này (2026-12-04, sau khi dải bước đổi sang thẻ nổi) nhưng yêu cầu **tạm chưa code**. Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình chưa có nên dùng khung giữ chỗ.
+Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chưa push:
+- `/tinh-nang` (trang tổng hợp) và `/tinh-nang/{dat-lich-tiep-nhan,kham-benh,kho-thuoc}`. Dữ liệu ở `src/data/features.ts`, component ở `src/components/feature/` và `PageHero.astro`. Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình còn là khung giữ chỗ. Mỗi trang có JSON-LD (BreadcrumbList, FAQPage). Menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách; trang chủ có liên kết sang các trang này.
+- `/ve-chung-toi` thay khối `#congty` ở trang chủ (đã xoá `About.astro`). Component ở `src/components/about/`. Đã bỏ khối đội ngũ và đối tác/khách hàng theo yêu cầu. Còn dữ liệu mẫu có nhãn cam "Mẫu": 4 con số, mốc lịch sử "20XX", pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn. **Phải thay bằng dữ liệu thật trước khi đăng** (cùng ba vùng mẫu cũ).
+- Số liệu chạy từ 0 bằng script nhỏ (IntersectionObserver), chữ số vẫn nằm sẵn trong HTML, bỏ qua khi `prefers-reduced-motion`. Đổi so với mockup (mockup dùng CSS `@property`) vì CSS sinh số không nằm trong HTML mà Google đọc được.
+- Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
+- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. **Chưa đo lại Lighthouse** cho các trang mới.
 
 ## Bản xem thử GitHub Pages (D-55)
 
@@ -83,12 +88,3 @@ docs/reference/               brief và mockup gốc
 ```
 
 `DECISIONS.md` và `CHANGELOG.md` còn chứa nhiều mục của hướng Next.js cũ; chúng là lịch sử nên giữ nguyên, quyết định nào bị thay thế đã ghi rõ ở D-50 đến D-54.
-
-## Đang chờ duyệt: mockup trang Về chúng tôi
-
-Người dùng (2026-12-04) muốn bỏ khối "Về chúng tôi" khỏi trang chủ và đưa thành trang riêng `/ve-chung-toi`: giới thiệu công ty, sứ mệnh, tầm nhìn, lịch sử phát triển, liên hệ, cùng dải con số chạy khi tải trang. Người dùng đã **bỏ** hai khối đội ngũ và đối tác/khách hàng khỏi mockup (2026-12-04); dải con số và cụm sứ mệnh được thiết kế lại hai lần theo góp ý (khối con số nền xanh đậm có vạch tiến trình, sứ mệnh và tầm nhìn là hai tấm đối xứng chữ nhẹ, từ khoá nhấn). Mockup (bảng 4 và 5 trong cùng artifact, bản máy tính và 390px): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Thiết kế theo gợi ý của skill ui-ux-pro-max: kiểu Soft UI, dải con số đè lên đáy hero (bằng chứng đặt ngay sau hero), mọi biểu tượng là SVG nét 2px. **Chưa viết code** cho tới khi người dùng duyệt (D-41).
-
-Điểm cần lưu ý khi code:
-- Mọi mục có nhãn cam "Mẫu" (con số, mốc lịch sử, pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn) là dữ liệu chưa có thật; phải giữ nhãn và cờ `isPlaceholder` cho tới khi có số thật. Không tự bịa.
-- Số chạy khi tải: chữ số nằm sẵn trong HTML; hiệu ứng chạy bằng CSS `@property` (đã thử trên Chromium, chạy đúng từ 0 đến đích) và dừng khi `prefers-reduced-motion`. Trình duyệt không hỗ trợ `@property` thì thấy số đích ngay, không hỏng. Chưa chốt: dùng CSS này hay IntersectionObserver (chạy khi cuộn tới).
-- Menu: mục "Về chúng tôi" trỏ tới `/ve-chung-toi` thay cho `/#congty`; xoá `About.astro` khỏi `src/pages/index.astro`; thêm vào `docs/SITEMAP.md`; cập nhật `COMPANY`/`CONTACT` trong `src/consts.ts`.
