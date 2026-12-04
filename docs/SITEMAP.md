@@ -24,7 +24,10 @@ Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt c�
 ├─ /blog                            DANH SÁCH BÀI VIẾT                 [x]
 │  └─ /blog/<slug>                  BÀI VIẾT                           [x]
 │
-├─ /tinh-nang                       Tính năng đầy đủ                   [ ]
+├─ /tinh-nang                       Trang tổng hợp tính năng           [ ] mockup chờ duyệt
+│  ├─ /tinh-nang/dat-lich-tiep-nhan  Đặt lịch và tiếp nhận              [ ]
+│  ├─ /tinh-nang/kham-benh           Khám bệnh và bệnh án điện tử       [ ]
+│  └─ /tinh-nang/kho-thuoc           Kho thuốc và vật tư                [ ]
 ├─ /bang-gia                        Bảng giá chi tiết                  [ ]
 ├─ /lien-he                         Liên hệ                            [ ]
 │

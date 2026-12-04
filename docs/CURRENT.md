@@ -30,6 +30,10 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 **Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
+## Đang chờ duyệt: mockup các trang tính năng
+
+Người dùng muốn mỗi chức năng phổ biến là một landing page. Đã chốt (2026-12-04): làm thử **3 trang** (Đặt lịch và tiếp nhận, Khám bệnh và bệnh án điện tử, Kho thuốc và vật tư); cấu trúc `/tinh-nang` (trang tổng hợp) + `/tinh-nang/<tên>`; menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách. Mockup (trang tổng hợp, landing Kho thuốc, bản điện thoại): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . **Chưa viết code** cho tới khi người dùng duyệt (D-41). Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình chưa có nên dùng khung giữ chỗ.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
