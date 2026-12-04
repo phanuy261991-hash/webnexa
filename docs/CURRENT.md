@@ -1,53 +1,73 @@
 # CURRENT: Trạng thái hiện tại
 
-Cập nhật lần cuối: 2026-12-04
+Cập nhật lần cuối: 2026-12-04 (kết thúc phiên 2)
 
-Đọc file này đầu mỗi phiên, sau đó đọc [CLAUDE.md](../CLAUDE.md). Cuối phiên: cập nhật "Trạng thái", "Việc tiếp theo", [TASK.md](TASK.md), và thêm mục vào [CHANGELOG.md](CHANGELOG.md).
+**Đọc file này đầu mỗi phiên**, sau đó đọc [CLAUDE.md](../CLAUDE.md) và [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Cuối phiên: cập nhật file này, [TASK.md](TASK.md), [CHANGELOG.md](CHANGELOG.md).
 
 ## Dự án này là gì
 
-Website giới thiệu **NEXA Med** — phần mềm quản lý phòng khám của NEXA Solution. Tên miền dự kiến `nexamed.vn`. Trang thuần tĩnh, chỉ tiếng Việt, có blog bằng Markdown.
+Website giới thiệu **NEXA Med** — phần mềm quản lý phòng khám của NEXA Solution. Tên miền dự kiến `nexamed.vn`. **Astro 7 xuất HTML tĩnh, chỉ tiếng Việt, có blog bằng Markdown. Không React, không database, không admin.**
 
-**Đổi hướng ngày 2026-12-04 (D-50 đến D-54):** trước đó dự án là website công ty NEXA Solution dùng Next.js. Người dùng cung cấp brief và mockup riêng cho NEXA Med, chọn Astro và bỏ phần admin. Website NEXA Solution tạm dừng, tài liệu và mockup đã duyệt giữ lại trong git để làm sau.
+Đổi hướng ngày 2026-12-04 (D-50 đến D-54): trước đó dự án là website công ty NEXA Solution dùng Next.js. Người dùng đưa brief và mockup riêng cho NEXA Med, chọn Astro, bỏ admin. Hướng cũ tạm dừng; toàn bộ tài liệu và mã của nó còn nguyên ở nhánh `chore/init-nextjs`.
 
-Chủ dự án muốn agent: hỏi trước khi đổi, tuân thủ quyết định đã chốt, **dựng mockup cho duyệt trước khi code giao diện (D-41)**, ưu tiên dùng chung code, code gọn và bảo mật.
+Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là nguồn chính xác về bố cục và câu chữ.
 
 ## Trạng thái
 
-- Nhánh `feat/nexamed-astro`. Nhánh `chore/init-nextjs` giữ nguyên dự án Next.js cũ.
-- **Đã chạy được**: `pnpm build` ra 5 trang tĩnh, `pnpm lint` sạch, `astro check` 0 lỗi 0 cảnh báo.
-- Đã kiểm bằng ảnh chụp thật qua máy chủ preview ở 390px, 768px, 1440px: không cuộn ngang, phông Be Vietnam Pro tải đúng, không lỗi console.
-- Trang chủ đủ 16 section theo mockup đã duyệt (`docs/reference/mockup-nexamed-v1.html`).
-- Blog: 3 bài mẫu, trang danh sách, trang bài viết, RSS, JSON-LD `BlogPosting` và `BreadcrumbList`.
-- SEO: sitemap tự sinh, robots.txt, canonical, Open Graph, JSON-LD `SoftwareApplication` + `FAQPage`.
-- `public/nexamed-full.txt`: tài liệu đầy đủ cho khối Hỏi AI đọc.
+- Nhánh hiện tại: `feat/nexamed-astro` (cắt từ `chore/init-nextjs`). Remote `origin` = `github.com/phanuy261991-hash/webnexa` (private).
+- **Đã chạy được:** `pnpm build` ra 6 trang tĩnh (trang chủ, blog, 3 bài, 404), `pnpm lint` sạch, `pnpm check` 0 lỗi.
+- Trang chủ đủ 16 section. Blog có 3 bài mẫu, RSS, JSON-LD.
+- **SEO đã được kiểm trên HTML build thật** và sửa ba lỗi (xem "Bài học" bên dưới).
+- Đã kiểm bằng ảnh chụp thật qua `pnpm preview` ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng.
+- **Có thay đổi chưa commit** từ sau commit `bfd652a`: sửa canonical, thêm trang 404, thêm `lastmod` vào sitemap, viết lại `SEO.md`, `OPEN_QUESTIONS.md`, `CURRENT.md`, `TASK.md`, `SITEMAP.md`, xóa tài liệu cũ. **Việc đầu tiên của phiên sau: kiểm `git status` rồi commit.**
+
+## Bài học — đừng lặp lại
+
+**Canonical từng sai.** `Seo.astro` dùng `Astro.url.pathname`, nhưng Astro build với `format: "file"` nên pathname là `/blog.html`. Canonical trỏ `/blog.html` trong khi sitemap và liên kết nội bộ dùng `/blog` → Google thấy hai URL cho một nội dung. Đã sửa bằng hàm `cleanPath()`. **Đừng bỏ hàm đó.** Quy tắc: sau mỗi lần build phải đọc HTML trong `dist/` để kiểm canonical, `og:url`, sitemap có khớp nhau không. Checklist đầy đủ ở [SEO.md](SEO.md) mục 6. Cũng đã ghi vào bộ nhớ dự án.
+
+**Mở file `dist/` trực tiếp sẽ mất hết CSS** vì đường dẫn `/_astro/` không phân giải với `file://`. Muốn xem hoặc chụp ảnh phải chạy `pnpm preview` (cổng 4321).
+
+**Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
 ## Đang chờ người dùng
 
-- **Ba vùng dữ liệu mẫu** (có nhãn cam trên trang, `TODO` trong mã): trích dẫn phòng khám pilot, bảng giá thật, pháp nhân và email. Không đưa trang lên mạng khi chưa có.
-- **Sáu ảnh chụp màn hình** từ bản demo 0.9.7. Lưu ý: dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập vài dòng mẫu trước khi chụp bước 04. Không để dữ liệu bệnh nhân thật trong ảnh.
-- **Ảnh chia sẻ mạng xã hội** `public/og-default.png` chưa có.
-- Link fanpage Facebook thật.
+Chi tiết ở [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), các mục P1:
 
-## Việc tiếp theo (chi tiết ở [TASK.md](TASK.md))
+1. **Ba vùng dữ liệu mẫu** (nhãn cam trên trang, `TODO` trong mã): trích dẫn phòng khám pilot, bảng giá thật, pháp nhân và email. **Không đưa trang lên mạng khi chưa có.**
+2. **Sáu ảnh chụp màn hình** từ bản demo 0.9.7 (dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập mẫu trước khi chụp bước 04; không để dữ liệu bệnh nhân thật).
+3. Ảnh chia sẻ `public/og-default.png` (1200×630), link fanpage Facebook thật.
 
-1. Chạy Lighthouse trên bản build, chỉnh cho đạt ≥ 90 mobile ở Performance và SEO.
-2. Nhận ảnh chụp màn hình, thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu.
-3. Ba trang phụ nếu cần: Tính năng, Bảng giá, Liên hệ.
-4. Điền ba vùng dữ liệu thật rồi mới deploy.
-5. Chốt nơi deploy (Cloudflare Pages hoặc Netlify đều chạy được vì là trang tĩnh).
+## Việc tiếp theo
 
-## Rủi ro và lưu ý
+1. `git status`, rồi commit phần thay đổi chưa commit (xem trên).
+2. Chạy Lighthouse trên bản `pnpm preview`, chỉnh cho Performance và SEO ≥ 90 mobile.
+3. Khi có ảnh: thay sáu khung giữ chỗ, dùng `astro:assets` để tối ưu và có `width` `height`.
+4. Hỏi người dùng các mục P2 trong OPEN_QUESTIONS (ba trang phụ, form liên hệ, nơi deploy).
+5. Khi đủ dữ liệu thật: đặt `isPlaceholder: false` ở ba vùng, deploy, gửi sitemap lên Google Search Console.
 
-- **Astro tĩnh không chạy được admin CMS.** Nếu sau này cần người không biết code đăng bài, có ba đường: thêm SSR vào Astro, dùng CMS ngoài như Decap (lưu bài vào git, miễn phí), hoặc dựng app riêng. Ghi rõ ở D-51.
+## Rủi ro
+
+- **Astro tĩnh không chạy được admin CMS.** Nếu sau này cần người không biết code đăng bài: thêm SSR vào Astro, dùng CMS ngoài như Decap (lưu bài vào git, miễn phí), hoặc dựng app riêng. Ghi ở D-51.
 - TypeScript phải giữ `~6.0.3`; `@astrojs/check` chưa hỗ trợ TS 7.
-- Schema bài viết bắt buộc đủ trường SEO, thiếu là build lỗi. Đây là chủ ý, không phải lỗi.
-- Quầng sáng trang trí (`.glow`) tràn ra ngoài khung là chủ ý, nằm trong phần tử có `overflow: hidden`.
-- Mockup NEXA Solution đã duyệt vẫn còn tại https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF
-- Nhiều tài liệu trong `docs/` vẫn viết cho dự án Next.js cũ (ADMIN_CMS, DATABASE, I18N, SITEMAP, LANDING_PAGE_BLUEPRINT, PRD). Chúng chưa được cập nhật theo hướng mới và chỉ dùng lại khi quay về làm website NEXA Solution.
+- Schema bài viết ép đủ trường SEO, thiếu là build lỗi. Đây là chủ ý.
+- Giá trong trang và `nexamed-full.txt` đang là **giá giả định**. `nexamed-full.txt` ghi rõ điều này, nhưng phải sửa cùng lúc khi có giá thật.
+- Nếu người dùng muốn quay lại website NEXA Solution (D-50 chỉ tạm dừng), lấy lại từ nhánh `chore/init-nextjs`. Mockup đã duyệt: https://claude.ai/artifact/2jsNas1RzZdkX2pTksGRAF
 
-## Cách tiếp tục phiên mới
+## Cấu trúc tài liệu hiện có
 
-1. Đọc CURRENT.md → CLAUDE.md → [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md).
-2. Xem `docs/reference/BRIEF-nexamed-v1.md` và `mockup-nexamed-v1.html` để biết yêu cầu gốc.
-3. Nếu yêu cầu mới trái với [DECISIONS.md](DECISIONS.md), nêu rõ mâu thuẫn và hỏi trước khi làm.
+```
+CLAUDE.md                     quy tắc làm việc, đọc đầu tiên
+README.md                     cách chạy, viết bài, ba vùng mẫu
+docs/CURRENT.md               file này
+docs/TASK.md                  công việc theo giai đoạn
+docs/DECISIONS.md             D-01 đến D-54, vì sao chọn gì
+docs/OPEN_QUESTIONS.md        mục chưa chốt, cần hỏi người dùng
+docs/SITEMAP.md               sơ đồ trang
+docs/SEO.md                   quy tắc SEO và checklist kiểm tra
+docs/DESIGN_PRINCIPLES.md     nguyên tắc thiết kế, CSS ba tầng
+docs/CODING_STANDARDS.md      quy ước đặt tên, xử lý lỗi
+docs/CHANGELOG.md             lịch sử theo ngày
+docs/reference/               brief và mockup gốc
+```
+
+`DECISIONS.md` và `CHANGELOG.md` còn chứa nhiều mục của hướng Next.js cũ; chúng là lịch sử nên giữ nguyên, quyết định nào bị thay thế đã ghi rõ ở D-50 đến D-54.

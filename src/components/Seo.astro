@@ -27,7 +27,19 @@ const {
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.domain).href;
+
+/**
+ * Chuẩn hoá đường dẫn cho canonical.
+ * Astro build với `format: "file"` nên pathname là "/index.html" hay "/blog.html",
+ * trong khi sitemap và liên kết nội bộ dùng "/" và "/blog". Nếu để nguyên,
+ * Google thấy hai URL cho cùng một nội dung.
+ */
+function cleanPath(pathname: string): string {
+  if (pathname === "/index.html") return "/";
+  return pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "") || "/";
+}
+
+const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site ?? SITE.domain).href;
 const imageUrl = new URL(image, Astro.site ?? SITE.domain).href;
 
 // Tổ chức phát triển phần mềm, khai ở mọi trang

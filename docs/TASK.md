@@ -30,6 +30,8 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-231 Sitemap tự sinh, robots.txt, canonical, Open Graph
 - [x] T-232 JSON-LD `SoftwareApplication` và `FAQPage` ở trang chủ
 - [x] T-233 Kiểm responsive bằng ảnh chụp thật ở 390px, 768px, 1440px
+- [x] T-235 Sửa canonical có `.html` bằng `cleanPath()`; thêm trang 404 `noindex`; thêm `lastmod` vào sitemap
+- [x] T-236 Viết lại `SEO.md` kèm checklist kiểm HTML build
 - [ ] T-234 Chạy Lighthouse, chỉnh cho đạt ≥ 90 mobile ở Performance và SEO
 
 ## Giai đoạn 5: Trước khi lên mạng

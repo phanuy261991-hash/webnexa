@@ -77,7 +77,7 @@ Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 - **Responsive bắt buộc**: chạy tốt từ 360px trở lên, không cuộn ngang ở mọi kích thước, vùng bấm tối thiểu 44px.
 - Hiệu ứng chỉ CSS đơn giản, tôn trọng `prefers-reduced-motion`. Cấm thư viện animation.
 
-**SEO và hiệu suất** (chi tiết [SEO.md](docs/SEO.md), [PERFORMANCE.md](docs/PERFORMANCE.md))
+**SEO và hiệu suất** (chi tiết [SEO.md](docs/SEO.md))
 - Mọi trang đi qua `BaseLayout`, dùng chung `Seo.astro`; không tự viết thẻ `<head>` rời rạc.
 - Mỗi trang đúng một `<h1>`, heading không nhảy cấp, mọi ảnh có `alt` tiếng Việt kèm `width` và `height`.
 - Nội dung chính phải nằm sẵn trong HTML, không render bằng JavaScript phía client.
@@ -98,7 +98,7 @@ Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 - [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md): mục chưa chốt, cần hỏi người dùng.
 - [docs/SITEMAP.md](docs/SITEMAP.md): sơ đồ trang và quy tắc khi thêm trang mới.
 - [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md): nguyên tắc thiết kế và kiến trúc CSS.
-- [docs/SEO.md](docs/SEO.md) · [docs/PERFORMANCE.md](docs/PERFORMANCE.md) · [docs/SECURITY.md](docs/SECURITY.md).
+- [docs/SEO.md](docs/SEO.md): quy tắc SEO, đường dẫn và checklist kiểm tra sau mỗi lần build.
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): lịch sử thay đổi theo ngày.
 - [docs/reference/](docs/reference/): brief và mockup gốc đã duyệt — nguồn tham chiếu chính xác về bố cục và câu chữ.
-- Tài liệu của hướng cũ (ADMIN_CMS, DATABASE, I18N, LANDING_PAGE_BLUEPRINT, CODING_STANDARDS, ARCHITECTURE, PRD) vẫn còn trong `docs/` nhưng **viết cho dự án Next.js**, chỉ dùng lại khi quay về làm website NEXA Solution.
+- Tài liệu của hướng cũ đã xoá khỏi `docs/`; lấy lại từ nhánh `chore/init-nextjs` nếu quay về làm website NEXA Solution.

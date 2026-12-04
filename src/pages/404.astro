@@ -1,0 +1,133 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getPublishedPosts } from "@/lib/blog";
+import { CONTACT } from "@/consts";
+
+const posts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<BaseLayout
+  title="Không tìm thấy trang"
+  description="Trang anh chị tìm không còn hoặc đường dẫn đã thay đổi. Xem các phần chính của NEXA Med hoặc liên hệ để được hỗ trợ."
+  noindex
+>
+  <section class="nf">
+    <div class="wrap wrap-text">
+      <span class="code">404</span>
+      <h1>Không tìm thấy trang này</h1>
+      <p class="lede">
+        Đường dẫn có thể đã thay đổi hoặc anh chị gõ nhầm. Dưới đây là những chỗ hay được tìm nhất.
+      </p>
+
+      <ul class="links">
+        <li>
+          <a href="/">Trang chủ NEXA Med</a>
+        </li>
+        <li>
+          <a href="/#luongkham">Luồng khám trong phần mềm</a>
+        </li>
+        <li>
+          <a href="/#tinhnang">Tính năng</a>
+        </li>
+        <li>
+          <a href="/#gia">Bảng giá</a>
+        </li>
+        <li>
+          <a href="/#hoidap">Câu hỏi thường gặp</a>
+        </li>
+        <li>
+          <a href="/blog">Bài viết</a>
+        </li>
+      </ul>
+
+      {posts.length > 0 && (
+        <div class="recent">
+          <h2>Bài viết mới nhất</h2>
+          <ul>
+            {posts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <p class="help">
+        Vẫn chưa thấy thứ cần tìm? Nhắn Zalo hoặc gọi
+        <a href={CONTACT.hotlineHref}>{CONTACT.hotline}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    padding-block: 80px 110px;
+  }
+  .code {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--color-teal);
+    background: var(--color-tint);
+    border-radius: var(--radius-pill);
+    padding: 7px 16px;
+    margin-bottom: 24px;
+  }
+  .nf h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 18px;
+  }
+  .nf .lede {
+    max-width: 58ch;
+    margin-bottom: 40px;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+    background: var(--color-line);
+    border-block: 1px solid var(--color-line);
+  }
+  .links li {
+    background: var(--color-bg);
+  }
+  .links a {
+    display: block;
+    padding: 20px 22px;
+    font-size: 16.5px;
+    font-weight: 500;
+    color: var(--color-ink-text);
+    transition: background-color 220ms ease;
+  }
+  .links a:hover {
+    background: var(--color-surface);
+    color: var(--color-teal);
+  }
+
+  .recent {
+    margin-top: 48px;
+  }
+  .recent h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .recent li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 16px;
+  }
+
+  .help {
+    margin-top: 44px;
+    font-size: 16px;
+    color: var(--color-muted);
+  }
+  .help a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

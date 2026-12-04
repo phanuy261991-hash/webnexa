@@ -52,6 +52,17 @@ Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/
 - Ảnh chụp thật qua máy chủ preview ở 390px, 768px, 1440px: không cuộn ngang, phông tải đúng, không lỗi console.
 - `dist/sitemap-0.xml`: đủ 5 URL.
 
+### Sửa lỗi SEO sau kiểm tra HTML build (cùng ngày)
+- **Canonical và `og:url` có đuôi `.html`** (`/blog.html`) trong khi sitemap và liên kết nội bộ dùng `/blog`. Nguyên nhân: `build.format: "file"` làm `Astro.url.pathname` có `.html`. Sửa bằng `cleanPath()` trong `Seo.astro`. Đã ghi vào bộ nhớ dự án và [SEO.md](SEO.md) mục 3, 6.
+- Thêm `src/pages/404.astro` (`noindex`, dẫn về các phần chính và bài mới nhất); loại `/404` khỏi sitemap.
+- Sitemap có `lastmod` cho từng URL.
+- `docs/SEO.md` viết lại cho Astro, có checklist kiểm sau mỗi lần build.
+- `docs/CODING_STANDARDS.md` và `docs/DESIGN_PRINCIPLES.md` bỏ phần của Next.js, admin, shadcn, `font-mono`.
+- `CLAUDE.md`: bỏ liên kết tới tài liệu đã xoá.
+
+### Removed (tài liệu của hướng cũ)
+- `docs/PRD/*`, `ADMIN_CMS`, `DATABASE`, `I18N`, `LANDING_PAGE_BLUEPRINT`, `ARCHITECTURE`, `PLAN`, `SECURITY`, `PERFORMANCE`. Lấy lại từ nhánh `chore/init-nextjs` nếu cần.
+- Số trang build nay là 6 (thêm 404); `dist/sitemap-0.xml` có 5 URL vì 404 bị loại.
 ## 2026-11-28: Phiên 1 (tiếp), sơ đồ trang và mockup
 
 ### Added

@@ -1,6 +1,6 @@
 # Design Principles: Nguyên tắc thiết kế
 
-Áp dụng cho mọi giao diện (site công khai và admin). Mục tiêu: **đẹp, ấn tượng, có chiều sâu**, trông như do người thiết kế có chủ đích, **không giống mẫu do AI sinh ra**. Quyết định gốc: D-47 trong [DECISIONS.md](DECISIONS.md), thay thế D-31.
+Áp dụng cho mọi giao diện của website NEXA Med. Mục tiêu: **đẹp, ấn tượng, có chiều sâu**, trông như do người thiết kế có chủ đích, **không giống mẫu do AI sinh ra**. Quyết định gốc: D-47 trong [DECISIONS.md](DECISIONS.md), thay thế D-31.
 
 > **Lịch sử:** D-31 từng cấm màu xám, bóng đổ, blur và gradient. Ràng buộc đó làm giao diện nhạt và lỗi thời, nên người dùng đã gỡ bỏ (D-47). Phần dưới là quy tắc hiện hành.
 
@@ -29,13 +29,13 @@
 - **Xen kẽ nền sáng và nền tối** giữa các section để mắt có điểm nghỉ và trang có nhịp.
 - **Không bọc mọi khối trong khung bo tròn.** Phân vùng bằng nền màu, đường kẻ mảnh và khoảng trắng.
 - **Bố cục lệch** (2/3 + 1/3, chữ trái ảnh phải rồi đảo lại), không dàn đều.
-- **Typography có chênh lệch mạnh:** tiêu đề lớn (`clamp` tới 60px), chữ phụ nhỏ, dùng `font-mono` cho số và nhãn kỹ thuật.
+- **Typography có chênh lệch mạnh:** tiêu đề lớn (`clamp` tới 60px), chữ phụ nhỏ, không dùng phông mono (chỉ Be Vietnam Pro).
 - **Tương phản chữ** vẫn phải đạt WCAG AA (4.5:1 cho chữ thường, 3:1 cho chữ lớn).
 
-## 4. Áp dụng với Tailwind và shadcn/ui
+## 4. Áp dụng với Tailwind và token
 
 - Mọi màu, bán kính, bóng, gradient khai báo thành token trong `src/styles/tokens.css`; component chỉ dùng token, không hardcode mã màu.
-- Thêm component shadcn thì chỉnh lại theo token và bảng màu thương hiệu, đừng giữ nguyên mặc định.
+- Bảng màu và bán kính theo brief NEXA Med (`docs/reference/BRIEF-nexamed-v1.md`). CSS ba tầng: `tokens.css` → `base.css` → `components.css`.
 - Focus phải luôn thấy rõ: viền hoặc vòng đặc màu tương phản cao.
 
 ## 3b. Responsive (D-46)
@@ -61,12 +61,11 @@ Giao diện phải chạy tốt trên **mọi kích thước màn hình**, đặ
 - Không đặt `min-width` lớn hơn bề rộng màn hình cho bất kỳ phần tử nào.
 - Kiểm tra ở ít nhất: 360px, 390px, 768px, 1024px, 1440px.
 
-## 4. Kiểm tra
+## 5. Kiểm tra
 
-- ESLint chặn class Tailwind thuộc nhóm cấm (thang xám, `blur`, `backdrop-blur`, `shadow-*` mờ) trong chuỗi className; xem `eslint.config.mjs`. Quy tắc chỉ bắt phần máy kiểm tra được; phần còn lại kiểm tra bằng mắt khi review.
-- Checklist review giao diện: có màu xám không? có bóng hay hiệu ứng mờ không? chữ phụ đủ tương phản không? bố cục có dập khuôn không?
+- ESLint hiện chỉ chặn `console.log` và `any`; không có luật máy kiểm tra giao diện. Giao diện kiểm bằng mắt qua ảnh chụp thật (`pnpm preview` + Playwright).
+- Checklist review giao diện: có dấu hiệu AI look ở mục 1 không? chữ phụ đủ tương phản không? bố cục có dập khuôn không? có cuộn ngang ở 360px không?
 
-## 5. Chưa chốt
+## 6. Ngoại lệ
 
-- Bảng màu thương hiệu (màu chính, màu nhấn, màu mực), font, bán kính góc, độ dày viền: chốt cùng Q-15 trong [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Trước khi chốt, `globals.css` chỉ dùng giá trị tạm, ghi rõ "TẠM".
-- Danh sách ngoại lệ (nếu có): phải được người dùng duyệt và ghi vào DECISIONS.
+Ngoại lệ với các quy tắc trên phải được người dùng duyệt và ghi vào [DECISIONS.md](DECISIONS.md).

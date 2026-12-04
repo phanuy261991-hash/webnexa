@@ -1,97 +1,105 @@
 # SEO
 
-SEO là yêu cầu bắt buộc ngay từ thiết kế, code và nội dung, không phải bước làm thêm sau. Quyết định gốc: D-33 trong [DECISIONS.md](DECISIONS.md). Ngưỡng ở mục 3 và 4 là **mặc định theo thực hành phổ biến, chưa được người dùng duyệt** (Q-22).
+Viết cho dự án Astro tĩnh nexamed.vn. Cập nhật 2026-12-04.
 
-## 1. Nền tảng đã có trong code
+Mục tiêu: Google đọc được toàn bộ nội dung từ HTML, mỗi trang có đúng một URL chuẩn, và trang bài viết đủ dữ liệu để hiện đẹp trên kết quả tìm kiếm.
 
-- `src/lib/seo.ts`: `buildMetadata()` cho mọi trang công khai (title, description, canonical, hreflang `vi`/`en`/`x-default`, Open Graph, Twitter, `noindex` khi cần). Trang không tự viết metadata rời rạc.
-- `src/app/sitemap.ts`: danh sách trang kèm hreflang. Tạo trang mới thì thêm vào `staticPaths`; bài blog nối từ DB ở giai đoạn 4.
-- `src/app/robots.ts`: chặn `/admin` và `/api`, trỏ tới sitemap.
-- `src/components/seo/json-ld.tsx`: nhúng schema.org, đã escape `<`.
-- `NEXT_PUBLIC_SITE_URL`: domain công khai, **bắt buộc** khi build production (dùng cho canonical, sitemap, Open Graph).
-- Test e2e `tests/e2e/seo.spec.ts` kiểm tra: một `<h1>`, `lang`, title, description, canonical, hreflang, JSON-LD, robots.txt, sitemap.xml.
+## 1. Nền đã có trong code
 
-## 2. Quy tắc kỹ thuật cho code
+| Thứ | Ở đâu | Ghi chú |
+|---|---|---|
+| Thẻ head dùng chung | `src/components/Seo.astro` | title, description, canonical, Open Graph, Twitter, JSON-LD |
+| Chuẩn hoá đường dẫn | `cleanPath()` trong `Seo.astro` | bỏ `.html` khỏi canonical — xem mục 3 |
+| Sitemap | `@astrojs/sitemap` trong `astro.config.mjs` | tự sinh, có `lastmod`, loại trừ trang 404 |
+| robots.txt | `public/robots.txt` | cho phép tất cả, trỏ tới sitemap |
+| RSS | `src/pages/rss.xml.ts` | nguồn cấp cho blog |
+| Trang 404 | `src/pages/404.astro` | có `noindex`, dẫn về các phần chính |
+| Schema bài viết | `src/content.config.ts` | thiếu trường SEO thì **build dừng** |
+| Tài liệu cho AI | `public/nexamed-full.txt` | dùng cho khối Hỏi AI |
 
-- Nội dung chính phải có trong HTML render từ server (Server Component, ISR). Không đặt nội dung quan trọng chỉ hiện sau khi chạy JavaScript phía client.
-- Mỗi trang đúng **một `<h1>`**; heading đi tuần tự (h1, h2, h3), không nhảy cấp; dùng thẻ ngữ nghĩa `header`, `nav`, `main`, `article`, `section`, `footer`.
-- Mọi ảnh có `alt` mô tả nội dung (`alt=""` chỉ cho ảnh trang trí); dùng `next/image` có `width`/`height`.
-- Liên kết có chữ mô tả nội dung đích; không dùng "xem thêm", "tại đây" trơ trọi.
-- URL: chữ thường, gạch nối, **không dấu**, ngắn, ổn định (ví dụ `/vi/nexa-med`, `/vi/blog/phan-mem-quan-ly-phong-kham`). Đổi slug phải có redirect 301.
-- Mỗi cặp ngôn ngữ trỏ hreflang qua lại; mỗi trang có canonical tự trỏ về chính nó; không trùng nội dung giữa `vi` và `en` mà thiếu hreflang.
-- Trang không nên được lập chỉ mục (admin, trang cảm ơn sau khi gửi form, kết quả tìm kiếm nội bộ): đặt `noindex` và để trong robots.
-- Trang không tồn tại trả đúng mã 404; không trả 200 cho trang lỗi.
-- Dữ liệu có cấu trúc (JSON-LD): `Organization` và `WebSite` ở trang chủ; `SoftwareApplication` cho trang sản phẩm khi có dữ liệu thật; `BlogPosting` và `BreadcrumbList` cho bài blog. Chỉ khai báo thông tin có thật trên trang.
-- Tốc độ là yếu tố xếp hạng: tuân thủ [PERFORMANCE.md](PERFORMANCE.md).
+## 2. Quy tắc khi viết code
 
-## 3. Quy tắc viết nội dung (text SEO)
+- **Mọi trang đi qua `BaseLayout`.** Không tự viết thẻ `<head>` trong trang.
+- Nội dung chính phải nằm sẵn trong HTML. Astro mặc định không gửi JavaScript, giữ nguyên như vậy.
+- Mỗi trang **đúng một `<h1>`**. Heading đi tuần tự, không nhảy từ h2 sang h4.
+- Mọi ảnh có `alt` tiếng Việt mô tả nội dung, kèm `width` và `height` để không gây xô lệch bố cục. Ảnh trang trí dùng `alt=""`.
+- Liên kết có chữ mô tả đích đến. Không dùng "xem thêm" hay "tại đây" trơ trọi.
+- Trang không nên lập chỉ mục: truyền `noindex` cho `BaseLayout` **và** thêm vào `filter` trong `astro.config.mjs`.
+- Thêm liên kết nội bộ từ trang chủ hoặc menu tới trang mới, nếu không Google khó tìm thấy.
 
-Áp dụng cho trang landing và bài viết.
+## 3. Đường dẫn — chỗ dễ sai nhất
 
-- **Một trang một chủ đề**, một từ khóa chính và vài từ khóa phụ. Không để hai trang cạnh tranh cùng từ khóa.
-- Title: 30 đến 60 ký tự, từ khóa chính đứng gần đầu, mỗi trang một title riêng. Có thể ghi thương hiệu ở cuối.
-- Meta description: 70 đến 160 ký tự, mô tả đúng nội dung, có từ khóa chính và lời kêu gọi hành động ngắn, mỗi trang một mô tả riêng.
-- H1: một câu rõ nghĩa, chứa từ khóa chính, khác title ở cách diễn đạt nhưng cùng ý.
-- Đoạn mở đầu (100 từ đầu) nêu rõ chủ đề và có từ khóa chính.
-- H2, H3 chia ý rõ ràng, dùng từ khóa phụ một cách tự nhiên. **Không nhồi nhét từ khóa**; viết cho người đọc trước.
-- Câu ngắn, đoạn ngắn, danh sách khi liệt kê. Viết có dấu đầy đủ cho tiếng Việt.
-- Bản `en` viết cho người đọc tiếng Anh, không dịch máy thô; từ khóa tiếng Anh nghiên cứu riêng, không dịch từng chữ từ từ khóa tiếng Việt.
-- Liên kết nội bộ: mỗi bài/landing page liên kết tới ít nhất 1 đến 2 trang liên quan (sản phẩm, bài khác, trang liên hệ). Liên kết ngoài mở khi cần và dùng `rel` phù hợp.
-- Nội dung đủ sâu so với chủ đề; không tạo trang mỏng chỉ để chứa từ khóa.
-- Landing page: mỗi trang có một lời kêu gọi hành động chính (đăng ký demo/liên hệ) lặp lại có chủ đích, kèm bằng chứng cụ thể (ảnh chụp màn hình sản phẩm, tính năng thật).
+Cấu hình hiện tại:
 
-## 4. Công cụ bảo đảm chuẩn SEO cho blog và bài viết
+```js
+trailingSlash: "never",
+build: { format: "file" },
+```
 
-### 4.1 Bộ kiểm tra SEO trong trình soạn thảo (bắt buộc, làm ở giai đoạn 4)
+Astro sinh file `blog.html`, nhưng URL công khai là `/blog`. Hosting tĩnh (Cloudflare Pages, Netlify) tự phục vụ `blog.html` khi có yêu cầu `/blog`.
 
-- Một **hàm thuần** `analyzeSeo(post)` trong `src/features/blog/seo/`, dùng chung cho client (hiển thị bảng kiểm khi soạn) và server (chặn xuất bản). Mọi ngưỡng đặt tập trung trong một file `seo-rules` để chỉnh một chỗ.
-- Hiển thị điểm 0 đến 100 và danh sách mục đạt/chưa đạt theo thời gian thực; mỗi lỗi có gợi ý sửa.
-- **Mục bắt buộc (critical): chưa đạt thì không cho xuất bản**, kiểm lại ở server khi bấm xuất bản.
-- **Mục khuyến nghị (warning): chỉ cảnh báo**, cho phép xuất bản.
-- Mỗi ngôn ngữ của bài được kiểm riêng; ngôn ngữ nào xuất bản thì ngôn ngữ đó phải đạt.
+**Hệ quả phải biết:** bên trong trang, `Astro.url.pathname` trả về `/blog.html`, không phải `/blog`. Nếu đưa thẳng vào canonical thì canonical lệch khỏi sitemap và liên kết nội bộ, Google thấy hai URL cho cùng nội dung. `Seo.astro` đã chuẩn hoá bằng `cleanPath()`, **đừng bỏ hàm đó**.
 
-| Mức | Mục kiểm tra |
+Quy tắc đặt đường dẫn:
+
+- Chữ thường, gạch nối, **không dấu**: `/blog/ho-so-benh-an-dien-tu-phong-kham-nho`
+- Ngắn và mô tả đúng nội dung, chứa từ khóa chính
+- Không có đuôi `.html` trong liên kết
+- **Không đổi slug sau khi trang đã lên mạng.** Nếu buộc phải đổi, làm chuyển hướng 301 ở hosting.
+
+## 4. Viết bài chuẩn SEO
+
+Schema trong `src/content.config.ts` ép các trường sau, sai là build lỗi:
+
+| Trường | Ràng buộc | Vì sao |
+|---|---|---|
+| `title` | 10–90 ký tự | Google cắt tiêu đề quá dài |
+| `description` | 70–170 ký tự | Dùng cho thẻ meta và đoạn mô tả |
+| `category` | Một trong bốn giá trị cố định | Nhóm bài, tạo liên kết nội bộ |
+| `keyword` | Tối thiểu 3 ký tự | Từ khóa chính của bài |
+| `pubDate` | Ngày | Dùng cho `datePublished` và sitemap |
+
+Khi viết nội dung:
+
+- Một bài một chủ đề, một từ khóa chính. Không để hai bài tranh cùng từ khóa.
+- Từ khóa chính xuất hiện trong tiêu đề, mô tả, đoạn mở đầu và slug — tự nhiên, **không nhồi nhét**.
+- Dùng `##` và `###` chia ý. Không dùng `#` trong thân bài vì `<h1>` đã là tiêu đề bài.
+- Mỗi bài có ít nhất một liên kết nội bộ tới trang chủ hoặc bài khác.
+- Viết có dấu đầy đủ, câu ngắn, đoạn ngắn.
+- Đặt `draft: true` cho bài chưa xong; bài nháp không lên bản build thật.
+
+## 5. Dữ liệu có cấu trúc
+
+| Trang | Loại |
 |---|---|
-| Bắt buộc | Có từ khóa chính được khai báo |
-| Bắt buộc | Title 30 đến 60 ký tự và chứa từ khóa chính |
-| Bắt buộc | Meta description 70 đến 160 ký tự và chứa từ khóa chính |
-| Bắt buộc | Slug hợp lệ: chữ thường, gạch nối, không dấu, tối đa 75 ký tự, chứa từ khóa chính |
-| Bắt buộc | Thân bài không có H1 (H1 là tiêu đề bài); heading không nhảy cấp |
-| Bắt buộc | Mọi ảnh trong bài có `alt` |
-| Bắt buộc | Có ảnh đại diện (dùng cho Open Graph) |
-| Bắt buộc | Từ khóa chính có trong đoạn mở đầu |
-| Bắt buộc | Thuộc một danh mục |
-| Khuyến nghị | Độ dài nội dung đạt ngưỡng tối thiểu (đề xuất 600 từ, tùy loại bài) |
-| Khuyến nghị | Có ít nhất 1 liên kết nội bộ |
-| Khuyến nghị | Không có liên kết với chữ chung chung ("xem thêm", "tại đây") |
-| Khuyến nghị | Câu và đoạn không quá dài |
-| Khuyến nghị | Từ khóa không bị lặp quá dày |
-| Khuyến nghị | Có từ khóa phụ trong ít nhất một H2 |
-| Khuyến nghị | Dung lượng ảnh không vượt ngưỡng |
+| Trang chủ | `SoftwareApplication` (có giá, khu vực phục vụ) + `FAQPage` |
+| Trang bài viết | `BlogPosting` + `BreadcrumbList` |
+| Trang danh sách blog | `Blog` kèm danh sách bài |
+| Trang khác | `SoftwareApplication` mặc định |
 
-### 4.2 Kiểm tra tự động
+Chỉ khai thông tin **có thật trên trang**. Khai sai có thể bị Google phạt.
 
-- Vitest: test cho `analyzeSeo` và `buildMetadata` (đã có test cho `seo.ts`).
-- Playwright e2e: kiểm tra metadata, canonical, hreflang, một `<h1>`, robots, sitemap, JSON-LD cho các trang chính (đã có cho trang chủ).
-- Lighthouse CI trên các trang chính, ngưỡng SEO, Accessibility và Performance (xem [PERFORMANCE.md](PERFORMANCE.md)); làm ở giai đoạn 1 và 7.
+## 6. Kiểm tra sau mỗi lần build — bắt buộc
 
-### 4.3 Sau khi triển khai
+Code nhìn đúng không có nghĩa HTML sinh ra đúng. Lỗi canonical nêu ở mục 3 chỉ lộ ra khi đọc file trong `dist/`.
 
-- Đăng ký Google Search Console và Bing Webmaster Tools, gửi sitemap; kiểm tra JSON-LD bằng công cụ Rich Results Test (Q-22).
+```bash
+pnpm build
+```
 
-## 5. Checklist khi thêm hoặc sửa một trang công khai
+Rồi kiểm ít nhất:
 
-- [ ] Dùng `buildMetadata()`, title và description riêng, đúng độ dài.
-- [ ] Một `<h1>`, heading tuần tự, ảnh có `alt`, liên kết có chữ mô tả.
-- [ ] Từ khóa chính nằm trong title, description, H1, đoạn mở đầu, URL.
-- [ ] Đã thêm vào `sitemap.ts`; hreflang `vi`/`en`/`x-default` đúng.
-- [ ] JSON-LD đúng loại và chỉ chứa thông tin có thật.
-- [ ] Có liên kết nội bộ tới trang liên quan.
-- [ ] Đạt ngưỡng hiệu suất ([PERFORMANCE.md](PERFORMANCE.md)).
-- [ ] Test e2e SEO cho trang mới đã được thêm.
+- [ ] `canonical` và `og:url` của vài trang khác nhau **khớp nhau** và **khớp URL trong `dist/sitemap-0.xml`**
+- [ ] Không có `.html` trong canonical
+- [ ] Mỗi trang đúng một `<h1>`, heading không nhảy cấp
+- [ ] `dist/404.html` tồn tại và có `noindex`
+- [ ] Trang 404 không nằm trong sitemap
+- [ ] `sitemap-0.xml` có `lastmod` và đủ số trang
+- [ ] `robots.txt` trỏ đúng tên miền
 
-## 6. Chưa chốt (Q-22)
+## 7. Sau khi lên tên miền thật
 
-- Domain chính thức; từ khóa mục tiêu cho từng trang (chính, phụ, tiếng Việt và tiếng Anh). Khi có, lập bảng "bản đồ từ khóa" (trang, từ khóa chính, từ khóa phụ, ý định tìm kiếm) và đưa vào file này.
-- Duyệt các ngưỡng ở mục 3 và 4 (độ dài title, description, bài viết).
-- Có dùng Google Search Console, Bing Webmaster, công cụ phân tích nào.
+- Đăng ký Google Search Console, xác minh tên miền, gửi `https://nexamed.vn/sitemap-index.xml`
+- Kiểm dữ liệu có cấu trúc bằng Rich Results Test của Google
+- Chạy Lighthouse mobile, mục tiêu Performance và SEO ≥ 90
+- Nếu đổi đường dẫn nào, khai chuyển hướng 301 tại hosting

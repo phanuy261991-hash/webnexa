@@ -14,7 +14,9 @@ export default defineConfig({
   build: { format: "file" },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/cam-on"),
+      filter: (page) => !page.includes("/cam-on") && !page.includes("/404"),
+      // Ngày cập nhật giúp máy tìm kiếm biết trang nào vừa đổi
+      serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
     }),
   ],
   vite: {
