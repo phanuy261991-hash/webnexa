@@ -29,7 +29,7 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ## 2026-12-04 (tiếp): Mockup trang tính năng được duyệt, thêm mockup Về chúng tôi
 
 - Người dùng duyệt mockup `/tinh-nang` (sau khi dải "Luồng khám" đổi từ ô phẳng sang thẻ nổi có số trong vòng tròn và đường nối nét đứt; áp dụng cả dải 4 bước ở trang Kho thuốc). Tạm chưa code.
-- Dựng mockup trang `/ve-chung-toi` (máy tính và 390px) theo yêu cầu bỏ khối Về chúng tôi khỏi trang chủ: hero có khung cam kết cách làm, dải 4 con số chạy khi tải đè lên hero, giới thiệu và thông tin pháp nhân, sứ mệnh/tầm nhìn/giá trị, lịch sử phát triển, đội ngũ, đối tác, liên hệ. Mọi dữ liệu chưa có thật mang nhãn cam "Mẫu". Chưa viết code.
+- Dựng mockup trang `/ve-chung-toi` (máy tính và 390px) theo yêu cầu bỏ khối Về chúng tôi khỏi trang chủ: hero có khung cam kết cách làm, dải 4 con số chạy khi tải đè lên hero, giới thiệu và thông tin pháp nhân, sứ mệnh/tầm nhìn/giá trị, lịch sử phát triển, liên hệ. Theo góp ý: làm lại dải con số (khối xanh đậm, số lớn, vạch tiến trình) và cụm sứ mệnh/tầm nhìn; bỏ khối đội ngũ và khối đối tác/khách hàng. Mọi dữ liệu chưa có thật mang nhãn cam "Mẫu". Chưa viết code.
 
 ## 2026-12-04: Đổi hướng sang website NEXA Med bằng Astro
 
