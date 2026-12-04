@@ -51,8 +51,11 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-256 Cập nhật menu, sitemap, JSON-LD FAQ cho từng trang
 - [ ] T-260 Thay khung giữ chỗ bằng ảnh chụp màn hình thật (mỗi trang tính năng khoảng 4 ảnh) — **chờ ảnh**
 - [ ] T-261 Soạn các trang Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ (cùng khuôn)
-- [~] T-262 Lighthouse mobile: đã đo `/tinh-nang/kho-thuoc` và `/ve-chung-toi` (đạt); còn `/tinh-nang`, `kham-benh`, `dat-lich-tiep-nhan`
+- [x] T-262 Lighthouse mobile đã đo cho `/tinh-nang`, ba trang con và `/ve-chung-toi` (đều ≥99)
 - [x] T-257 Dựng mockup trang Về chúng tôi (máy tính + 390px)
 - [x] T-258 Người dùng duyệt mockup Về chúng tôi (2026-12-04)
 - [x] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu
 - [!] T-263 Điền số liệu, mốc lịch sử, câu chữ sứ mệnh/tầm nhìn, giờ hỗ trợ thật cho `/ve-chung-toi` — **chờ người dùng cung cấp**
+- [x] T-264 Dựng mockup Blog nền tối (danh sách, bài viết, 390px)
+- [!] T-265 Người dùng duyệt mockup Blog — **chờ duyệt**; chưa code
+- [ ] T-266 Code Blog nền tối (`navOnDark`, đầu trang tối, thẻ bài, khung kêu gọi cuối bài)

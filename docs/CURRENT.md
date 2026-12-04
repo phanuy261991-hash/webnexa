@@ -37,7 +37,11 @@ Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chư
 - `/ve-chung-toi` thay khối `#congty` ở trang chủ (đã xoá `About.astro`). Component ở `src/components/about/`. Đã bỏ khối đội ngũ và đối tác/khách hàng theo yêu cầu. Còn dữ liệu mẫu có nhãn cam "Mẫu": 4 con số, mốc lịch sử "20XX", pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn. **Phải thay bằng dữ liệu thật trước khi đăng** (cùng ba vùng mẫu cũ).
 - Số liệu chạy từ 0 bằng script nhỏ (IntersectionObserver), chữ số vẫn nằm sẵn trong HTML, bỏ qua khi `prefers-reduced-motion`. Đổi so với mockup (mockup dùng CSS `@property`) vì CSS sinh số không nằm trong HTML mà Google đọc được.
 - Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
-- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; các trang còn lại chưa đo riêng.
+- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; `/tinh-nang`, `kham-benh`, `dat-lich-tiep-nhan` đạt 100 ở cả bốn mục.
+
+## Đang chờ duyệt: mockup Blog nền tối
+
+Người dùng hỏi vì sao menu Blog màu trắng và chọn **đổi Blog sang phần đầu nền tối** giống các trang mới (2026-12-04). Mockup (bảng 6 đến 9 trong cùng artifact: danh sách, một bài viết, hai bản 390px): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Thay đổi: hero tối chứa breadcrumb, tiêu đề, mô tả và chip danh mục (trang danh sách) hoặc tiêu đề, meta, mô tả (trang bài); menu tối; thẻ bài viết bo góc có bóng thay cho lưới đường kẻ; khung kêu gọi cuối bài đổi sang nền tối; thân bài giữ nguyên nền sáng và kiểu chữ. Sau khi duyệt: truyền `navOnDark` ở `src/pages/blog/index.astro` và `[...slug].astro`, dùng `PageHero` hoặc dựng đầu trang riêng cho bài; làm mục đang xem rõ hơn nếu còn menu trắng ở trang 404. **Chưa viết code.**
 
 ## Bản xem thử GitHub Pages (D-55)
 

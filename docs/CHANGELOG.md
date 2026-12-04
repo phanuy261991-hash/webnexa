@@ -26,6 +26,11 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-04 (tiếp 3): Lighthouse trang mới và mockup Blog nền tối
+
+- Lighthouse mobile các trang mới đạt 100 ở hầu hết mục (một lần đo: kho-thuoc 99 Performance; trang chủ 99 và 100 giữa hai lần đo). Sửa độ tương phản số 01/02 ở khối sứ mệnh và đổi màu cứng sang token.
+- Người dùng chọn đổi Blog sang đầu trang nền tối; đã dựng mockup chờ duyệt, chưa code.
+
 ## 2026-12-04 (tiếp 2): Code trang tính năng và trang Về chúng tôi
 
 - Thêm `/tinh-nang` và ba trang con (`dat-lich-tiep-nhan`, `kham-benh`, `kho-thuoc`) theo mockup đã duyệt; dữ liệu ở `src/data/features.ts`. Mỗi trang có JSON-LD BreadcrumbList và FAQPage, mục "Điều cần biết" nêu phần chưa làm được.
