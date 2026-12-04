@@ -32,7 +32,7 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 ## Bản xem thử GitHub Pages (D-55)
 
-Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Để chạy cần hai việc:** (1) commit này được push lên `main`; (2) trên GitHub: Settings → Pages → Source = **GitHub Actions**. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
+Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
 
 ## Logo
 
