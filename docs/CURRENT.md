@@ -30,6 +30,10 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 **Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
+## Logo
+
+Logo và favicon là file chính thức từ `C:\Users\Administrator\My Drive\NEXA-Med_Logo-Final_v3\NEXA-Med_Logo-Final_v1` (ngoài repo). Bản ngang có kèm dòng slogan nhỏ vì thư mục không có bản ngang không slogan. Còn dùng được: `Facebook-Avatar` (cho fanpage) và `Logo-Circle` PNG (có thể làm `apple-touch-icon` và `og-default.png`). Khi cần ảnh chia sẻ `og-default.png` nên lấy từ bộ này, không tự vẽ.
+
 ## Đang chờ người dùng
 
 Chi tiết ở [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), các mục P1:

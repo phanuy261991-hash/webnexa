@@ -1,0 +1,26 @@
+---
+/**
+ * Logo chính thức của NEXA Med (file gốc từ bộ NEXA-Med_Logo-Final, giữ nguyên nét vẽ).
+ * Hai bản màu: onDark cho nền tối, mặc định cho nền sáng. Chiều cao đặt bằng CSS ở nơi dùng.
+ */
+import onDarkLogo from "@/assets/logo/nexa-med-on-dark.svg";
+import onLightLogo from "@/assets/logo/nexa-med-on-light.svg";
+
+interface Props {
+  onDark?: boolean;
+}
+
+const { onDark = false } = Astro.props;
+const logo = onDark ? onDarkLogo : onLightLogo;
+---
+
+<img class="logo" src={logo.src} width={logo.width} height={logo.height} alt="NEXA Med" />
+
+<style>
+  .logo {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+</style>

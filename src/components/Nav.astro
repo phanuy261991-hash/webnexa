@@ -4,6 +4,7 @@
  * Trên màn hình hẹp menu gập lại thành nút mở, dùng <details> nên không cần JavaScript.
  */
 import { NAV } from "@/consts";
+import Logo from "@/components/Logo.astro";
 
 interface Props {
   /** Đặt trong hero nền tối: chữ sáng, viền mờ */
@@ -17,13 +18,8 @@ const { onDark = false } = Astro.props;
   <div class="wrap">
     <details class="shell">
       <summary class="bar">
-        <a class="brand" href="/">
-          <span class="mark" aria-hidden="true">
-            N<span>+</span>
-          </span>
-          <span class="name">
-            NEXA<span>Med</span>
-          </span>
+        <a class="brand" href="/" aria-label="NEXA Med, về trang chủ">
+          <Logo onDark={onDark} />
         </a>
 
         <nav class="links" aria-label="Menu chính">
@@ -115,43 +111,12 @@ const { onDark = false } = Astro.props;
   .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
     flex-shrink: 0;
     min-height: 44px;
   }
-  .mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .mark span {
-    color: var(--color-teal-600);
-  }
-  .name {
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: -0.01em;
-  }
-  .on-dark .brand,
-  .on-dark .name {
-    color: var(--color-surface);
-  }
-  .on-light .brand,
-  .on-light .name {
-    color: var(--color-ink-text);
-  }
-  .name span {
-    color: var(--color-mint);
-  }
-  .on-light .name span {
-    color: var(--color-teal-600);
+  /* Chiều cao logo đặt ở đây; chiều rộng tự theo tỉ lệ */
+  .brand :global(.logo) {
+    height: 34px;
   }
 
   .links {

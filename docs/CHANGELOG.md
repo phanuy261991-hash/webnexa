@@ -67,6 +67,8 @@ Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/
 - Sửa vùng bấm dưới 44px: logo, mục menu ngang, "Xem tất cả bài viết", breadcrumb ở blog. Sau sửa, đo lại không còn vùng bấm nào dưới 44px.
 - Bỏ dòng huy hiệu `Đang chạy thật tại phòng khám · bản 0.9.7` ở đầu Hero theo yêu cầu người dùng (gồm cả CSS `.badge`). Thông tin phiên bản vẫn còn ở phần Về chúng tôi và Hỏi đáp.
 
+- **Logo chính thức** thay logo tạm tự dựng (vòng tròn chữ N+): lấy từ bộ `NEXA-Med_Logo-Final_v3` (bản ngang `Logo-Slogan-Horizontal-Transparent` và `-Transparent-White`), đặt ở `src/assets/logo/`, dùng qua `Logo.astro` ở Nav và Footer. Nét vẽ giữ nguyên; chỉ cắt khối `<metadata>` c2pa nhúng trong file (giảm ~8 KB, không đổi hình).
+- **Icon tab trình duyệt** (`public/favicon.svg`) thay bằng `Logo-Circle-Dark_v1.svg` chính thức.
 ### Removed (tài liệu của hướng cũ)
 - `docs/PRD/*`, `ADMIN_CMS`, `DATABASE`, `I18N`, `LANDING_PAGE_BLUEPRINT`, `ARCHITECTURE`, `PLAN`, `SECURITY`, `PERFORMANCE`. Lấy lại từ nhánh `chore/init-nextjs` nếu cần.
 - Số trang build nay là 6 (thêm 404); `dist/sitemap-0.xml` có 5 URL vì 404 bị loại.

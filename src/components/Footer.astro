@@ -1,5 +1,6 @@
 ---
 import { SITE, CONTACT, COMPANY } from "@/consts";
+import Logo from "@/components/Logo.astro";
 ---
 
 <footer class="foot">
@@ -39,12 +40,7 @@ import { SITE, CONTACT, COMPANY } from "@/consts";
   <div class="wrap cols">
     <div class="col brand-col">
       <div class="brand">
-        <span class="mark" aria-hidden="true">
-          N<span>+</span>
-        </span>
-        <span class="name">
-          NEXA<span>Med</span>
-        </span>
+        <Logo onDark />
       </div>
       <p class="tagline">{SITE.tagline}</p>
     </div>
@@ -171,34 +167,8 @@ import { SITE, CONTACT, COMPANY } from "@/consts";
     flex: 1 1 260px;
   }
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .mark {
-    width: 30px;
-    height: 30px;
-    border-radius: 9px;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 14px;
-  }
-  .mark span {
-    color: var(--color-teal-600);
-  }
-  .name {
-    font-weight: 600;
-    font-size: 17px;
-    color: var(--color-surface);
-    letter-spacing: -0.01em;
-  }
-  .name span {
-    color: var(--color-mint);
+    height: 40px;
+    margin-bottom: 14px;
   }
   .tagline {
     font-size: 14px;
