@@ -15,13 +15,15 @@ interface Props {
   eyebrow?: string;
   title: string;
   lead: string;
+  /** Bản gọn cho trang bài viết: tiêu đề nhỏ hơn, đáy thấp hơn */
+  compact?: boolean;
 }
 
-const { crumbs, eyebrow, title, lead } = Astro.props;
+const { crumbs, eyebrow, title, lead, compact = false } = Astro.props;
 const hasAside = Astro.slots.has("aside");
 ---
 
-<section class="hero">
+<section class:list={["hero", compact && "compact"]}>
   <div class="deco" aria-hidden="true">
     <div class="glow"></div>
     <svg width="100%" height="100%" class="plus">
@@ -54,11 +56,14 @@ const hasAside = Astro.slots.has("aside");
         ))}
       </nav>
       {eyebrow && <span class="tag">{eyebrow}</span>}
+      <slot name="meta" />
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
-      <div class="actions">
-        <slot name="actions" />
-      </div>
+      {Astro.slots.has("actions") && (
+        <div class="actions">
+          <slot name="actions" />
+        </div>
+      )}
     </div>
     {hasAside && (
       <div class="aside">
@@ -162,6 +167,16 @@ const hasAside = Astro.slots.has("aside");
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
+  }
+
+  .compact {
+    padding-bottom: 64px;
+  }
+  .compact h1 {
+    font-size: clamp(30px, 4.2vw, 48px);
+  }
+  .compact .lead {
+    margin-bottom: 0;
   }
 
   .aside {

@@ -2,6 +2,7 @@
 import { withBase, withBaseInHtml } from "@/lib/url";
 import { render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
 import {
   getPublishedPosts,
   getRelatedPosts,
@@ -54,34 +55,31 @@ const jsonLd = {
 ---
 
 <BaseLayout
+  navOnDark
   title={post.data.title}
   description={post.data.description}
   type="article"
   jsonLd={jsonLd}
 >
   <article class="post">
-    <header class="post-head">
-      <div class="wrap wrap-text">
-        <nav class="crumb" aria-label="Đường dẫn">
-          <a href={withBase("/")}>Trang chủ</a>
-          <span aria-hidden="true">›</span>
-          <a href={withBase("/blog")}>Bài viết</a>
-          <span aria-hidden="true">›</span>
-          <span>{post.data.category}</span>
-        </nav>
-
-        <p class="meta">
-          <span class="cat">{post.data.category}</span>
-          <span aria-hidden="true">·</span>
-          <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{minutes} phút đọc</span>
-        </p>
-
-        <h1>{post.data.title}</h1>
-        <p class="lede">{post.data.description}</p>
-      </div>
-    </header>
+    <PageHero
+      compact
+      crumbs={[
+        { label: "Trang chủ", href: "/" },
+        { label: "Bài viết", href: "/blog" },
+        { label: post.data.category },
+      ]}
+      title={post.data.title}
+      lead={post.data.description}
+    >
+      <p slot="meta" class="meta">
+        <span class="cat">{post.data.category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} phút đọc</span>
+      </p>
+    </PageHero>
 
     <div class="wrap wrap-text body">
       {bodyHtml ? <Fragment set:html={bodyHtml} /> : <Content />}
@@ -98,7 +96,7 @@ const jsonLd = {
           <a class="btn btn-primary btn-square" href={withBase("/#dungthu")}>
             Đăng ký dùng thử
           </a>
-          <a class="btn btn-square outline" href={withBase("/#luongkham")}>
+          <a class="btn btn-square btn-outline-light" href={withBase("/#luongkham")}>
             Xem luồng khám
           </a>
         </div>
@@ -107,7 +105,7 @@ const jsonLd = {
 
     {related.length > 0 && (
       <section class="related">
-        <div class="wrap wrap-text">
+        <div class="wrap">
           <h2>Bài viết liên quan</h2>
           <ul>
             {related.map((item) => (
@@ -126,45 +124,19 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .post-head {
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-line);
-    padding-block: 44px 56px;
-  }
-  .crumb {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    font-size: 14px;
-    color: var(--color-muted);
-    margin-bottom: 6px;
-  }
-  .crumb a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
+  /* Dòng thông tin nằm trong hero tối */
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 6px 10px;
     align-items: center;
-    font-size: 14px;
-    color: var(--color-muted);
     margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--color-mint-soft);
   }
   .cat {
-    color: var(--color-teal);
+    color: var(--color-mint);
     font-weight: 600;
-  }
-  .post-head h1 {
-    font-size: clamp(30px, 4vw, 46px);
-    line-height: 1.14;
-  }
-  .post-head .lede {
-    margin-top: 20px;
-    max-width: 62ch;
   }
 
   .body {
@@ -222,20 +194,21 @@ const jsonLd = {
   }
 
   .cta-box {
-    background: var(--color-tint);
-    border-radius: var(--radius-card);
-    padding: 36px 34px;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    border-radius: 28px;
+    padding: 40px 40px 38px;
   }
   .cta-box h2 {
-    font-size: 24px;
+    font-size: clamp(24px, 2.6vw, 30px);
+    letter-spacing: -0.025em;
     margin-bottom: 12px;
-    color: var(--color-teal-text);
   }
   .cta-box p {
-    font-size: 16px;
+    font-size: 16.5px;
     line-height: 1.7;
-    color: var(--color-teal-sub);
-    margin-bottom: 24px;
+    color: var(--color-mint-soft);
+    margin-bottom: 26px;
     max-width: 56ch;
   }
   .cta-actions {
@@ -243,33 +216,41 @@ const jsonLd = {
     flex-wrap: wrap;
     gap: 12px;
   }
-  .outline {
-    border-color: rgba(10, 92, 76, 0.26);
-    color: var(--color-teal);
-  }
-  .outline:hover {
-    background: var(--color-surface);
-    color: var(--color-teal);
-  }
 
   .related {
-    padding-block: 56px 96px;
+    padding-block: 64px 96px;
   }
   .related h2 {
-    font-size: 22px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    letter-spacing: -0.02em;
     margin-bottom: 20px;
   }
   .related ul {
-    border-top: 1px solid var(--color-line);
-  }
-  .related li {
-    border-bottom: 1px solid var(--color-line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
   }
   .related a {
     display: grid;
-    gap: 5px;
-    padding: 20px 2px;
+    align-content: start;
+    gap: 6px;
+    height: 100%;
+    padding: 24px 26px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 12px 32px rgba(15, 20, 18, 0.06);
     color: inherit;
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .related a:hover {
+    color: inherit;
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(15, 20, 18, 0.1);
   }
   .related a:hover .r-title {
     color: var(--color-teal-600);
@@ -281,7 +262,23 @@ const jsonLd = {
   }
   .r-title {
     font-size: 18px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.4;
+  }
+  @media (max-width: 900px) {
+    .related ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cta-box {
+      padding: 32px 26px 30px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .related a {
+      transition: none;
+    }
+    .related a:hover {
+      transform: none;
+    }
   }
 </style>

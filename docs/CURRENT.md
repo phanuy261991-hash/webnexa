@@ -39,9 +39,9 @@ Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chư
 - Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
 - Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; `/tinh-nang`, `kham-benh`, `dat-lich-tiep-nhan` đạt 100 ở cả bốn mục.
 
-## Đang chờ duyệt: mockup Blog nền tối
+## Đã làm (2026-12-05): Blog nền tối
 
-Người dùng hỏi vì sao menu Blog màu trắng và chọn **đổi Blog sang phần đầu nền tối** giống các trang mới (2026-12-04). Mockup (bảng 6 đến 9 trong cùng artifact: danh sách, một bài viết, hai bản 390px): https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP . Thay đổi: hero tối chứa breadcrumb, tiêu đề, mô tả và chip danh mục (trang danh sách) hoặc tiêu đề, meta, mô tả (trang bài); menu tối; thẻ bài viết bo góc có bóng thay cho lưới đường kẻ; khung kêu gọi cuối bài đổi sang nền tối; thân bài giữ nguyên nền sáng và kiểu chữ. Sau khi duyệt: truyền `navOnDark` ở `src/pages/blog/index.astro` và `[...slug].astro`, dùng `PageHero` hoặc dựng đầu trang riêng cho bài; làm mục đang xem rõ hơn nếu còn menu trắng ở trang 404. **Chưa viết code.**
+Người dùng duyệt mockup và Blog đã đổi sang phần đầu nền tối, menu tối giống các trang mới: `src/pages/blog/index.astro` và `[...slug].astro` dùng `PageHero` (thêm chế độ `compact`, khe `meta` và khe `actions` tuỳ chọn). Thẻ bài viết bo góc có bóng, khung kêu gọi cuối bài nền tối, bài liên quan thành thẻ. Thân bài giữ nguyên. Danh mục ở đầu trang danh sách chỉ là nhãn hiển thị (trang tĩnh không lọc), không phải liên kết. Lighthouse mobile `/blog` và một bài: 99/100/100/100. Còn menu trắng (`on-light`) chỉ dùng cho trang 404.
 
 ## Bản xem thử GitHub Pages (D-55)
 

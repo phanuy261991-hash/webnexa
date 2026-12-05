@@ -1,6 +1,7 @@
 ---
 import { withBase } from "@/lib/url";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
 import { getPublishedPosts, getCategories, formatDate, isoDate } from "@/lib/blog";
 import { SITE } from "@/consts";
 
@@ -27,48 +28,40 @@ const jsonLd = {
 ---
 
 <BaseLayout
+  navOnDark
   title="Bài viết"
   description="Quy định ngành y tế, kinh nghiệm vận hành phòng khám và hướng dẫn dùng phần mềm quản lý phòng khám, viết bởi đội NEXA Solution."
   jsonLd={jsonLd}
 >
-  <section class="head">
-    <div class="wrap">
-      <nav class="crumb" aria-label="Đường dẫn">
-        <a href={withBase("/")}>Trang chủ</a>
-        <span aria-hidden="true">›</span>
-        <span>Bài viết</span>
-      </nav>
-      <span class="eyebrow">Bài viết</span>
-      <h1 class="h-section">Quy định ngành và kinh nghiệm vận hành phòng khám</h1>
-      <p class="lede">
-        Chúng tôi viết lại những gì gặp khi làm việc cùng phòng khám: quy định mới, cách xử lý điểm
-        nghẽn trong vận hành, và hướng dẫn dùng phần mềm.
-      </p>
-
-      {categories.length > 0 && (
-        <ul class="cats">
-          {categories.map((cat) => (
-            <li>
-              {cat.name} <span>{cat.count}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: "Trang chủ", href: "/" }, { label: "Bài viết" }]}
+    eyebrow="Bài viết"
+    title="Quy định ngành và kinh nghiệm vận hành phòng khám"
+    lead="Chúng tôi viết lại những gì gặp khi làm việc cùng phòng khám: quy định mới, cách xử lý điểm nghẽn trong vận hành, và hướng dẫn dùng phần mềm."
+  >
+    {categories.length > 0 && (
+      <ul slot="actions" class="cats" aria-label="Danh mục bài viết">
+        {categories.map((cat) => (
+          <li>
+            {cat.name} <span>{cat.count}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </PageHero>
 
   <section class="list">
     <div class="wrap">
       {featured && (
-        <a class="feature reveal" href={withBase(`/blog/${featured.id}`)}>
+        <a class="card-post feature reveal" href={withBase(`/blog/${featured.id}`)}>
           <div class="feature-media ph">Ảnh bài viết</div>
           <div class="feature-body">
             <p class="meta">
+              <span class="cat">{featured.data.category}</span>
+              <span aria-hidden="true">·</span>
               <time datetime={isoDate(featured.data.pubDate)}>
                 {formatDate(featured.data.pubDate)}
               </time>
-              <span aria-hidden="true">·</span>
-              <span class="cat">{featured.data.category}</span>
             </p>
             <h2>{featured.data.title}</h2>
             <p class="desc">{featured.data.description}</p>
@@ -81,11 +74,11 @@ const jsonLd = {
         <ul class="grid">
           {rest.map((post) => (
             <li class="reveal">
-              <a href={withBase(`/blog/${post.id}`)}>
+              <a class="card-post" href={withBase(`/blog/${post.id}`)}>
                 <p class="meta">
-                  <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
-                  <span aria-hidden="true">·</span>
                   <span class="cat">{post.data.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <time datetime={isoDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
                 </p>
                 <h3>{post.data.title}</h3>
                 <p class="desc">{post.data.description}</p>
@@ -102,103 +95,102 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .head {
-    background: var(--color-surface);
-    border-bottom: 1px solid var(--color-line);
-    padding-block: 48px 64px;
-  }
-  .crumb {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    font-size: 14px;
-    color: var(--color-muted);
-    margin-bottom: 6px;
-  }
-  .crumb a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-  .head h1 {
-    margin: 14px 0 0;
-    max-width: 18ch;
-  }
-  .head .lede {
-    margin-top: 20px;
-    max-width: 62ch;
-  }
+  /* Danh mục: nhãn hiển thị, không lọc (trang chạy tĩnh) */
   .cats {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 32px;
+    margin-top: -8px;
   }
   .cats li {
-    font-size: 14px;
-    font-weight: 500;
-    padding: 8px 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: var(--radius-pill);
-    background: var(--color-tint);
-    color: var(--color-teal-text);
+    font-size: 15px;
+    font-weight: 500;
+    color: color-mix(in srgb, var(--color-surface) 80%, transparent);
   }
   .cats span {
-    color: var(--color-teal-sub);
+    font-weight: 600;
+    color: var(--color-mint-soft);
   }
 
   .list {
     padding-block: 64px 96px;
   }
 
+  .card-post {
+    display: block;
+    height: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 12px 32px rgba(15, 20, 18, 0.06);
+    color: inherit;
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .card-post:hover {
+    color: inherit;
+    transform: translateY(-4px);
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 18px 40px rgba(15, 20, 18, 0.1);
+  }
+
   .feature {
     display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 44px;
-    align-items: center;
-    padding-bottom: 48px;
-    margin-bottom: 48px;
-    border-bottom: 1px solid var(--color-line);
-    color: inherit;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    overflow: hidden;
+    margin-bottom: 20px;
   }
   .feature-media {
-    aspect-ratio: 16 / 10;
+    min-height: 300px;
+    border-radius: 0;
+    background: var(--color-tint);
+  }
+  .feature-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 40px 36px;
   }
   .feature h2 {
     font-size: clamp(25px, 2.8vw, 34px);
-    margin: 10px 0 14px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    margin: 12px 0 14px;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 2px;
-    background: var(--color-line);
-    border-block: 1px solid var(--color-line);
-  }
-  .grid li {
-    background: var(--color-bg);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
   .grid a {
-    display: block;
-    padding: 32px 30px 34px;
-    height: 100%;
-    color: inherit;
-    transition: background-color 240ms ease;
-  }
-  .grid a:hover {
-    background: var(--color-surface);
+    padding: 32px 32px 28px;
   }
   .grid h3 {
     font-size: 21px;
-    margin: 10px 0 12px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin: 12px 0;
   }
 
   .meta {
-    font-size: 13px;
-    color: var(--color-muted);
     display: flex;
-    gap: 9px;
+    flex-wrap: wrap;
+    gap: 6px 10px;
     align-items: center;
+    font-size: 14px;
+    color: var(--color-muted);
   }
   .cat {
     color: var(--color-teal);
@@ -210,27 +202,41 @@ const jsonLd = {
     color: var(--color-muted);
   }
   .more {
-    display: inline-block;
-    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
     font-size: 15px;
     font-weight: 600;
     color: var(--color-teal);
   }
-  .feature:hover .more,
-  .grid a:hover .more {
+  .card-post:hover .more {
     color: var(--color-teal-600);
   }
   .empty {
     color: var(--color-muted);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .feature {
-      grid-template-columns: 1fr;
-      gap: 24px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .feature-media {
+      min-height: 200px;
+    }
+    .feature-body {
+      padding: 28px 26px 24px;
     }
     .grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-post {
+      transition: none;
+    }
+    .card-post:hover {
+      transform: none;
     }
   }
 </style>

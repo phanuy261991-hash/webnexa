@@ -57,5 +57,5 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu
 - [!] T-263 Điền số liệu, mốc lịch sử, câu chữ sứ mệnh/tầm nhìn, giờ hỗ trợ thật cho `/ve-chung-toi` — **chờ người dùng cung cấp**
 - [x] T-264 Dựng mockup Blog nền tối (danh sách, bài viết, 390px)
-- [!] T-265 Người dùng duyệt mockup Blog — **chờ duyệt**; chưa code
-- [ ] T-266 Code Blog nền tối (`navOnDark`, đầu trang tối, thẻ bài, khung kêu gọi cuối bài)
+- [x] T-265 Người dùng duyệt mockup Blog (2026-12-05)
+- [x] T-266 Code Blog nền tối (`navOnDark`, đầu trang tối, thẻ bài, khung kêu gọi cuối bài)
