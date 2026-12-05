@@ -1,0 +1,130 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import StepCards from "@/components/feature/StepCards.astro";
+import DetailBlock from "@/components/feature/DetailBlock.astro";
+import Notice from "@/components/feature/Notice.astro";
+import FaqList from "@/components/feature/FaqList.astro";
+import MoreFeatures from "@/components/feature/MoreFeatures.astro";
+import { features, featureUrl, type Feature } from "@/data/features";
+import { SITE } from "@/consts";
+import { withBase } from "@/lib/url";
+
+export const getStaticPaths = (() =>
+  features.map((feature) => ({
+    params: { slug: feature.slug },
+    props: { feature },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  feature: Feature;
+}
+
+const { feature } = Astro.props;
+const base = Astro.site ?? SITE.domain;
+const abs = (path: string) => new URL(withBase(path), base).href;
+
+const organization = { "@type": "Organization", name: "NEXA Solution", url: SITE.domain };
+
+// Phần mềm + đường dẫn trang + câu hỏi thường gặp của riêng trang này
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: SITE.name,
+      applicationCategory: "HealthApplication",
+      operatingSystem: "Web",
+      description: feature.seoDescription,
+      url: abs(featureUrl(feature.slug)),
+      softwareVersion: SITE.version,
+      author: organization,
+      publisher: organization,
+      areaServed: { "@type": "Country", name: "Việt Nam" },
+      inLanguage: "vi-VN",
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: abs("/") },
+        { "@type": "ListItem", position: 2, name: "Tính năng", item: abs("/tinh-nang") },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: feature.name,
+          item: abs(featureUrl(feature.slug)),
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: feature.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout navOnDark title={feature.seoTitle} description={feature.seoDescription} jsonLd={jsonLd}>
+  <PageHero
+    crumbs={[
+      { label: "Trang chủ", href: "/" },
+      { label: "Tính năng", href: "/tinh-nang" },
+      { label: feature.name },
+    ]}
+    eyebrow={feature.name}
+    title={feature.h1}
+    lead={feature.lead}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={withBase("/#dungthu")}>
+        Dùng thử 15 ngày
+      </a>
+      <a class="btn btn-outline-light" href="#luong">
+        Xem luồng làm việc
+      </a>
+    </Fragment>
+    <div slot="aside" class="device">
+      <div class="ph screen">{feature.heroShot}</div>
+    </div>
+  </PageHero>
+
+  <div id="luong">
+    <StepCards
+      eyebrow={feature.stepsEyebrow}
+      heading={feature.stepsHeading}
+      steps={feature.steps}
+    />
+  </div>
+
+  {feature.details.map((detail, i) => (
+    <DetailBlock detail={detail} flip={i % 2 === 1} />
+  ))}
+
+  <Notice body={feature.notice} />
+  <FaqList heading={feature.faqHeading} faqs={feature.faqs} />
+  <MoreFeatures current={feature.slug} />
+</BaseLayout>
+
+<style>
+  .device {
+    background: color-mix(in srgb, var(--color-ink) 70%, black);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-device);
+    padding: 12px;
+    box-shadow: 0 34px 80px rgba(0, 0, 0, 0.4);
+  }
+  .screen {
+    height: 340px;
+    border-radius: 17px;
+  }
+  @media (max-width: 860px) {
+    .screen {
+      height: 240px;
+    }
+  }
+</style>

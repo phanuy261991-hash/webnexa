@@ -1,0 +1,51 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import StepCards from "@/components/feature/StepCards.astro";
+import FeatureCards from "@/components/feature/FeatureCards.astro";
+import Upcoming from "@/components/feature/Upcoming.astro";
+import { flow } from "@/data/features";
+import { SITE } from "@/consts";
+import { withBase } from "@/lib/url";
+
+const description =
+  "Tính năng NEXA Med theo đúng thứ tự bệnh nhân đi qua phòng khám: đặt lịch, tiếp nhận, khám bệnh, cận lâm sàng, kê đơn, thu ngân và kho thuốc.";
+
+const base = Astro.site ?? SITE.domain;
+const abs = (path: string) => new URL(withBase(path), base).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Trang chủ", item: abs("/") },
+    { "@type": "ListItem", position: 2, name: "Tính năng", item: abs("/tinh-nang") },
+  ],
+};
+---
+
+<BaseLayout navOnDark title="Tính năng" description={description} jsonLd={jsonLd}>
+  <PageHero
+    crumbs={[{ label: "Trang chủ", href: "/" }, { label: "Tính năng" }]}
+    title="Tính năng NEXA Med, theo đúng thứ tự bệnh nhân đi qua phòng khám"
+    lead="Mỗi phần có một trang riêng: làm việc ra sao, phần mềm làm được gì và chưa làm được gì."
+  >
+    <Fragment slot="actions">
+      <a class="btn btn-primary" href={withBase("/#dungthu")}>
+        Dùng thử 15 ngày
+      </a>
+      <a class="btn btn-outline-light" href={withBase("/#gia")}>
+        Xem bảng giá
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <StepCards
+    eyebrow="Luồng khám"
+    heading="Năm bước từ lúc bệnh nhân đến đến lúc thu tiền"
+    steps={flow}
+    showStatus
+  />
+  <FeatureCards />
+  <Upcoming />
+</BaseLayout>

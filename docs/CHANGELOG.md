@@ -26,6 +26,28 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-05: Blog chuyển sang phần đầu nền tối
+
+- Trang danh sách và trang bài viết dùng `PageHero` nền tối, menu tối; thẻ bài viết, khung kêu gọi cuối bài và bài liên quan đổi kiểu theo mockup đã duyệt. `PageHero` thêm `compact`, khe `meta`, khe `actions` tuỳ chọn. Lighthouse mobile 99/100/100/100.
+
+## 2026-12-04 (tiếp 3): Lighthouse trang mới và mockup Blog nền tối
+
+- Lighthouse mobile các trang mới đạt 100 ở hầu hết mục (một lần đo: kho-thuoc 99 Performance; trang chủ 99 và 100 giữa hai lần đo). Sửa độ tương phản số 01/02 ở khối sứ mệnh và đổi màu cứng sang token.
+- Người dùng chọn đổi Blog sang đầu trang nền tối; đã dựng mockup chờ duyệt, chưa code.
+
+## 2026-12-04 (tiếp 2): Code trang tính năng và trang Về chúng tôi
+
+- Thêm `/tinh-nang` và ba trang con (`dat-lich-tiep-nhan`, `kham-benh`, `kho-thuoc`) theo mockup đã duyệt; dữ liệu ở `src/data/features.ts`. Mỗi trang có JSON-LD BreadcrumbList và FAQPage, mục "Điều cần biết" nêu phần chưa làm được.
+- Thêm `/ve-chung-toi` (hero, dải con số chạy khi hiện ra, giới thiệu và pháp nhân, sứ mệnh và tầm nhìn, lịch sử, liên hệ); xoá `About.astro` khỏi trang chủ. Dữ liệu chưa có thật mang nhãn cam "Mẫu".
+- Menu đổi: "Tính năng" → `/tinh-nang`, "Về chúng tôi" → `/ve-chung-toi`; menu đánh dấu trang đang xem (`aria-current`). Chân trang thêm "Về chúng tôi"; trang chủ có liên kết sang các trang mới; trang 404 trỏ `/tinh-nang`.
+- Bỏ lời kêu gọi riêng cuối từng trang vì chân trang đã có khối kêu gọi dùng thử (tránh hai khối liền nhau).
+- Kiểm tra: lint, check, build đạt; không cuộn ngang 360 đến 1440px; vùng bấm ≥44px.
+
+## 2026-12-04 (tiếp): Mockup trang tính năng được duyệt, thêm mockup Về chúng tôi
+
+- Người dùng duyệt mockup `/tinh-nang` (sau khi dải "Luồng khám" đổi từ ô phẳng sang thẻ nổi có số trong vòng tròn và đường nối nét đứt; áp dụng cả dải 4 bước ở trang Kho thuốc). Tạm chưa code.
+- Dựng mockup trang `/ve-chung-toi` (máy tính và 390px) theo yêu cầu bỏ khối Về chúng tôi khỏi trang chủ: hero có khung cam kết cách làm, dải 4 con số chạy khi tải đè lên hero, giới thiệu và thông tin pháp nhân, sứ mệnh/tầm nhìn/giá trị, lịch sử phát triển, liên hệ. Theo góp ý: làm lại dải con số (khối xanh đậm, số lớn, vạch tiến trình) và cụm sứ mệnh/tầm nhìn; bỏ khối đội ngũ và khối đối tác/khách hàng. Mọi dữ liệu chưa có thật mang nhãn cam "Mẫu". Chưa viết code.
+
 ## 2026-12-04: Đổi hướng sang website NEXA Med bằng Astro
 
 Người dùng cung cấp brief và mockup riêng cho NEXA Med (`docs/reference/`), chọn Astro thay Next.js và bỏ phần admin. Website NEXA Solution tạm dừng, tài liệu và mockup đã duyệt giữ trong git.

@@ -41,3 +41,21 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [!] T-243 Điền pháp nhân, mã số thuế, địa chỉ, email — **chờ người dùng cung cấp**
 - [~] T-244 Chốt nơi deploy và tên miền: bản xem thử GitHub Pages đã cấu hình (D-55), chờ push `main` và bật Source = GitHub Actions; bản thật trên nexamed.vn chưa chốt (N-09)
 - [ ] T-245 Ba trang phụ: Tính năng, Bảng giá, Liên hệ (brief nói làm sau)
+
+## Giai đoạn 6: Trang tính năng (landing page từng chức năng)
+- [x] T-251 Chốt phạm vi: 3 trang thử, `/tinh-nang/<tên>`, menu bấm vào trang tổng hợp
+- [x] T-252 Dựng mockup: trang tổng hợp, landing Kho thuốc, bản điện thoại
+- [x] T-253 Người dùng duyệt mockup trang tính năng (2026-12-04); tạm chưa code
+- [x] T-254 Code trang tổng hợp `/tinh-nang` và khuôn landing dùng chung
+- [x] T-255 Ba trang: kho-thuoc, kham-benh, dat-lich-tiep-nhan (nội dung từ `nexamed-full.txt`)
+- [x] T-256 Cập nhật menu, sitemap, JSON-LD FAQ cho từng trang
+- [ ] T-260 Thay khung giữ chỗ bằng ảnh chụp màn hình thật (mỗi trang tính năng khoảng 4 ảnh) — **chờ ảnh**
+- [ ] T-261 Soạn các trang Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ (cùng khuôn)
+- [x] T-262 Lighthouse mobile đã đo cho `/tinh-nang`, ba trang con và `/ve-chung-toi` (đều ≥99)
+- [x] T-257 Dựng mockup trang Về chúng tôi (máy tính + 390px)
+- [x] T-258 Người dùng duyệt mockup Về chúng tôi (2026-12-04)
+- [x] T-259 Code `/ve-chung-toi`, bỏ `About` khỏi trang chủ, đổi menu
+- [!] T-263 Điền số liệu, mốc lịch sử, câu chữ sứ mệnh/tầm nhìn, giờ hỗ trợ thật cho `/ve-chung-toi` — **chờ người dùng cung cấp**
+- [x] T-264 Dựng mockup Blog nền tối (danh sách, bài viết, 390px)
+- [x] T-265 Người dùng duyệt mockup Blog (2026-12-05)
+- [x] T-266 Code Blog nền tối (`navOnDark`, đầu trang tối, thẻ bài, khung kêu gọi cuối bài)

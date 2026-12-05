@@ -1,4 +1,6 @@
 ---
+import { withBase } from "@/lib/url";
+
 /** Bento tám tính năng còn lại, mỗi ô một icon. */
 const small = [
   {
@@ -52,6 +54,9 @@ const small = [
           Nhập, xuất, kiểm kê, điều chuyển, yêu cầu cấp hàng, đơn đặt hàng nhà cung cấp. Xuất thuốc
           theo FEFO, cảnh báo lô sắp hết hạn.
         </p>
+        <a class="more" href={withBase("/tinh-nang/kho-thuoc")}>
+          Xem trang kho thuốc<span aria-hidden="true"> →</span>
+        </a>
       </div>
 
       {small.map((item) => (
@@ -160,6 +165,9 @@ const small = [
     </div>
 
     <div class="scope reveal">
+      <a class="all" href={withBase("/tinh-nang")}>
+        Xem tất cả tính năng<span aria-hidden="true"> →</span>
+      </a>
       <p class="warn">
         NEXA Med hiện chưa tính chi trả BHYT, chưa có công nợ hay trả góp của bệnh nhân, chưa tích
         hợp máy xét nghiệm (LIS) và PACS.
@@ -276,6 +284,18 @@ const small = [
 
   .scope {
     margin-top: 32px;
+  }
+  .more,
+  .all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .all {
+    margin: 0 0 18px;
   }
   .warn {
     padding: 22px 26px;

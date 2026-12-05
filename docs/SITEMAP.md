@@ -19,12 +19,16 @@ Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt c�
 │     #dungthu      Dùng thử 15 ngày
 │     #gia          Bảng giá
 │     #hoidap       Câu hỏi thường gặp
-│     #congty       Về chúng tôi
+│     (đã chuyển sang trang riêng /ve-chung-toi)
 │
 ├─ /blog                            DANH SÁCH BÀI VIẾT                 [x]
 │  └─ /blog/<slug>                  BÀI VIẾT                           [x]
 │
-├─ /tinh-nang                       Tính năng đầy đủ                   [ ]
+├─ /tinh-nang                       Trang tổng hợp tính năng           [x]
+│  ├─ /tinh-nang/dat-lich-tiep-nhan  Đặt lịch và tiếp nhận              [x]
+│  ├─ /tinh-nang/kham-benh           Khám bệnh và bệnh án điện tử       [x]
+│  └─ /tinh-nang/kho-thuoc           Kho thuốc và vật tư                [x]
+├─ /ve-chung-toi                    Về chúng tôi (thay khối #congty)    [x]
 ├─ /bang-gia                        Bảng giá chi tiết                  [ ]
 ├─ /lien-he                         Liên hệ                            [ ]
 │

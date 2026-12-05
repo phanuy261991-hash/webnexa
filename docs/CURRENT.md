@@ -30,9 +30,22 @@ Brief và mockup gốc đã duyệt nằm ở `docs/reference/` — đó là ngu
 
 **Không code giao diện khi chưa duyệt mockup (D-41).** Từng vi phạm một lần ở dự án cũ và phải hoàn tác.
 
+## Đã làm (2026-12-04): trang tính năng và trang Về chúng tôi
+
+Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chưa push:
+- `/tinh-nang` (trang tổng hợp) và `/tinh-nang/{dat-lich-tiep-nhan,kham-benh,kho-thuoc}`. Dữ liệu ở `src/data/features.ts`, component ở `src/components/feature/` và `PageHero.astro`. Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình còn là khung giữ chỗ. Mỗi trang có JSON-LD (BreadcrumbList, FAQPage). Menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách; trang chủ có liên kết sang các trang này.
+- `/ve-chung-toi` thay khối `#congty` ở trang chủ (đã xoá `About.astro`). Component ở `src/components/about/`. Đã bỏ khối đội ngũ và đối tác/khách hàng theo yêu cầu. Còn dữ liệu mẫu có nhãn cam "Mẫu": 4 con số, mốc lịch sử "20XX", pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn. **Phải thay bằng dữ liệu thật trước khi đăng** (cùng ba vùng mẫu cũ).
+- Số liệu chạy từ 0 bằng script nhỏ (IntersectionObserver), chữ số vẫn nằm sẵn trong HTML, bỏ qua khi `prefers-reduced-motion`. Đổi so với mockup (mockup dùng CSS `@property`) vì CSS sinh số không nằm trong HTML mà Google đọc được.
+- Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
+- Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; `/tinh-nang`, `kham-benh`, `dat-lich-tiep-nhan` đạt 100 ở cả bốn mục.
+
+## Đã làm (2026-12-05): Blog nền tối
+
+Người dùng duyệt mockup và Blog đã đổi sang phần đầu nền tối, menu tối giống các trang mới: `src/pages/blog/index.astro` và `[...slug].astro` dùng `PageHero` (thêm chế độ `compact`, khe `meta` và khe `actions` tuỳ chọn). Thẻ bài viết bo góc có bóng, khung kêu gọi cuối bài nền tối, bài liên quan thành thẻ. Thân bài giữ nguyên. Danh mục ở đầu trang danh sách chỉ là nhãn hiển thị (trang tĩnh không lọc), không phải liên kết. Lighthouse mobile `/blog` và một bài: 99/100/100/100. Còn menu trắng (`on-light`) chỉ dùng cho trang 404.
+
 ## Bản xem thử GitHub Pages (D-55)
 
-Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Để chạy cần hai việc:** (1) commit này được push lên `main`; (2) trên GitHub: Settings → Pages → Source = **GitHub Actions**. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
+Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
 
 ## Logo
 
