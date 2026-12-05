@@ -59,3 +59,6 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-264 Dựng mockup Blog nền tối (danh sách, bài viết, 390px)
 - [x] T-265 Người dùng duyệt mockup Blog (2026-12-05)
 - [x] T-266 Code Blog nền tối (`navOnDark`, đầu trang tối, thẻ bài, khung kêu gọi cuối bài)
+- [x] T-267 Dựng mockup xem lại màu (3 hướng A/B/C), người dùng chọn B rồi thấy quá sáng, chốt mức giữa `--color-band` (2026-12-05)
+- [x] T-268 Code đổi màu (D-57): token `--color-band`, Lighthouse accessibility 100 ở 4 trang
+- [ ] T-269 Người dùng xem bản dev và duyệt đổi màu, rồi gộp qua pull request

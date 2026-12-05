@@ -26,6 +26,17 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-05 (tiếp): Giảm độ tối của các băng nền đậm (D-57)
+
+### Changed
+- Hero trang chủ, `PageHero`, chân trang, băng định vị, khối phản biện, khung "Về chúng tôi" bên trái ở trang liên hệ, thẻ tầm nhìn, mốc hiện tại, khung kêu gọi cuối bài blog, thẻ "Xem toàn bộ tính năng" và thẻ nhấn ở Vấn đề, Tính năng, Bảng giá dùng `--color-band` (`#12332c`) thay `--color-ink`. Quầng sáng teal giữ như cũ. Menu nổi dùng `band` pha 7% trắng.
+- Chữ phụ trên băng đậm dùng `--color-on-band`, `--color-on-band-dim`; chữ nhấn ở các khối đậm của trang trong dùng `--color-mint-soft`.
+- Thử nền teal `#0A5C4C` (mockup hướng B) rồi bỏ vì người dùng thấy quá sáng.
+- File: `src/styles/tokens.css`, `Hero`, `PageHero`, `Nav`, `Footer`, `Positioning`, `Objection`, `PainPoints`, `FeatureGrid`, `Pricing`, `AboutContact`, `AboutMission`, `AboutTimeline`, `MoreFeatures`, `ve-chung-toi.astro`, `blog/[...slug].astro`.
+
+### Added
+- Token `--color-band`, `--color-on-band`, `--color-on-band-dim`.
+
 ## 2026-12-05: Blog chuyển sang phần đầu nền tối
 
 - Trang danh sách và trang bài viết dùng `PageHero` nền tối, menu tối; thẻ bài viết, khung kêu gọi cuối bài và bài liên quan đổi kiểu theo mockup đã duyệt. `PageHero` thêm `compact`, khe `meta`, khe `actions` tuỳ chọn. Lighthouse mobile 99/100/100/100.
