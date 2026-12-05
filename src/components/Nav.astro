@@ -111,7 +111,7 @@ const isCurrent = (href: string) =>
 
   /* Nền đặc: menu dính trượt qua cả vùng tối lẫn vùng sáng nên không được trong suốt */
   .on-dark .bar {
-    background: color-mix(in srgb, white 7%, var(--color-ink));
+    background: color-mix(in srgb, white 7%, var(--color-band));
     border: 1px solid rgba(255, 255, 255, 0.14);
     box-shadow: 0 10px 30px rgba(15, 20, 18, 0.28);
   }
@@ -228,7 +228,7 @@ const isCurrent = (href: string) =>
       border-radius: var(--radius-card);
     }
     .on-dark .drawer {
-      background: color-mix(in srgb, white 7%, var(--color-ink));
+      background: color-mix(in srgb, white 7%, var(--color-band));
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .on-light .drawer {

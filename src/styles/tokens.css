@@ -12,9 +12,12 @@
   --font-*: initial;
 
   /* ---- Màu theo brief ---- */
-  --color-ink: #0f1412; /* nền tối: hero, phản biện, footer */
+  --color-ink: #0f1412; /* chữ đậm, khung thiết bị; không còn dùng làm nền băng lớn (D-57) */
   --color-ink-text: #141a18; /* chữ chính trên nền sáng */
   --color-teal: #0a5c4c; /* băng định vị, nút phụ, tiêu đề nhấn */
+  --color-band: #12332c; /* nền băng đậm: hero, chân trang, thẻ nhấn; sáng hơn ink một chút (D-57) */
+  --color-on-band: #d3e8e1; /* chữ phụ trên nền băng đậm */
+  --color-on-band-dim: #b9d9cf; /* chữ mờ trên nền băng đậm (chú thích, bản quyền) */
   --color-teal-600: #0e7c66; /* màu thương hiệu chính, quầng sáng */
   --color-mint: #34b293; /* nút chính, chữ nhấn trên nền tối */
   --color-mint-soft: #9fe3ce; /* hoạ tiết nền, chữ phụ trên nền teal */

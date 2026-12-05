@@ -101,8 +101,8 @@ import Logo from "@/components/Logo.astro";
 
 <style>
   .foot {
-    background: var(--color-ink);
-    color: var(--color-ink-soft);
+    background: var(--color-band);
+    color: var(--color-on-band);
     position: relative;
     overflow: hidden;
   }
@@ -176,7 +176,7 @@ import Logo from "@/components/Logo.astro";
   }
   .tagline {
     font-size: 14px;
-    color: var(--color-ink-dim);
+    color: var(--color-on-band-dim);
   }
 
   .label {
@@ -192,20 +192,20 @@ import Logo from "@/components/Logo.astro";
     font-size: 14px;
   }
   .col a {
-    color: var(--color-ink-soft);
+    color: var(--color-on-band);
   }
   .col a:hover {
     color: var(--color-surface);
   }
   .todo {
-    color: var(--color-amber-text);
+    color: var(--color-amber-bg);
   }
 
   .legal {
     padding-bottom: 44px;
     font-size: 12px;
     letter-spacing: 0.04em;
-    color: #5f6a67;
+    color: var(--color-on-band-dim);
     position: relative;
     z-index: 1;
   }

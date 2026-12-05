@@ -43,6 +43,10 @@ Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chư
 
 Người dùng duyệt mockup và Blog đã đổi sang phần đầu nền tối, menu tối giống các trang mới: `src/pages/blog/index.astro` và `[...slug].astro` dùng `PageHero` (thêm chế độ `compact`, khe `meta` và khe `actions` tuỳ chọn). Thẻ bài viết bo góc có bóng, khung kêu gọi cuối bài nền tối, bài liên quan thành thẻ. Thân bài giữ nguyên. Danh mục ở đầu trang danh sách chỉ là nhãn hiển thị (trang tĩnh không lọc), không phải liên kết. Lighthouse mobile `/blog` và một bài: 99/100/100/100. Còn menu trắng (`on-light`) chỉ dùng cho trang 404.
 
+## Đã làm (2026-12-05): Giảm độ tối của băng nền đậm (D-57)
+
+Người dùng thấy web quá nhiều mảng tối; thử nền teal (mockup B) thì thấy quá sáng, nên chốt mức giữa: giữ phong cách gần đen có quầng teal nhưng nền băng dùng `--color-band` `#12332c` (sáng hơn ink một chút). Nhánh `feat/teal-palette` (cắt từ `main` sau khi PR #1 gộp). Muốn chỉnh độ sáng chỉ đổi một giá trị trong `src/styles/tokens.css`. **Chưa commit, chưa gộp vào `main`**; chờ người dùng xem bản dev và chốt độ sáng. Lighthouse accessibility đã đo lại: 100 ở trang chủ, `/ve-chung-toi`, `/tinh-nang/kho-thuoc` và một bài blog.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
