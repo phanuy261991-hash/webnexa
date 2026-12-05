@@ -94,6 +94,15 @@
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.4);
   }
+  .btn-outline-dark {
+    color: var(--color-teal);
+    border-color: color-mix(in srgb, var(--color-teal) 40%, transparent);
+  }
+  .btn-outline-dark:hover {
+    color: var(--color-teal);
+    background: color-mix(in srgb, var(--color-teal) 8%, transparent);
+    border-color: var(--color-teal);
+  }
   .btn-white {
     background: var(--color-surface);
     color: var(--color-teal);

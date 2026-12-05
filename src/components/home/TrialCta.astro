@@ -49,10 +49,10 @@ const steps = [
     </ol>
 
     <div class="actions reveal">
-      <a class="btn btn-white btn-square" href={CONTACT.zalo}>
+      <a class="btn btn-primary btn-square" href={CONTACT.zalo}>
         Đăng ký dùng thử
       </a>
-      <a class="btn btn-outline-light btn-square" href="#gia">
+      <a class="btn btn-outline-dark btn-square" href="#gia">
         Xem bảng giá
       </a>
     </div>
@@ -64,8 +64,8 @@ const steps = [
 
 <style>
   .trial {
-    background: var(--color-teal);
-    color: var(--color-surface);
+    background: var(--color-tint);
+    color: var(--color-ink-text);
     position: relative;
     overflow: hidden;
   }
@@ -81,14 +81,20 @@ const steps = [
     border-radius: 50%;
     background: var(--color-mint);
     filter: blur(170px);
-    opacity: 0.22;
+    opacity: 0.16;
     top: -240px;
     right: -150px;
   }
   .plus {
     position: absolute;
     inset: 0;
-    opacity: 0.12;
+    opacity: 0.1;
+  }
+  .plus path {
+    stroke: var(--color-teal-600);
+  }
+  .pulse path {
+    stroke: var(--color-teal-600);
   }
   .pulse {
     position: absolute;
@@ -119,20 +125,21 @@ const steps = [
     margin-bottom: 52px;
   }
   .steps li {
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-top: 1px solid color-mix(in srgb, var(--color-teal) 28%, transparent);
     padding-top: 20px;
   }
   .n {
     display: block;
     font-size: 12px;
     letter-spacing: 0.06em;
-    color: #7fd4be;
+    color: var(--color-teal-600);
+    font-weight: 600;
     margin-bottom: 14px;
   }
   .steps p {
     font-size: 16px;
     line-height: 1.65;
-    color: #dcede7;
+    color: var(--color-ink-text);
   }
 
   .actions {
@@ -143,10 +150,10 @@ const steps = [
   .hotline {
     margin-top: 20px;
     font-size: 15px;
-    color: #dcede7;
+    color: var(--color-muted);
   }
   .hotline a {
-    color: var(--color-surface);
+    color: var(--color-teal);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

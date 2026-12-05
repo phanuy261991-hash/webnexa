@@ -83,8 +83,8 @@ const active = "Khám bệnh";
 
 <style>
   .pos {
-    background: var(--color-band);
-    color: var(--color-surface);
+    background: var(--color-tint);
+    color: var(--color-ink-text);
     position: relative;
     overflow: hidden;
   }
@@ -98,9 +98,9 @@ const active = "Khám bệnh";
     width: 700px;
     height: 700px;
     border-radius: 50%;
-    background: var(--color-teal);
+    background: var(--color-mint);
     filter: blur(170px);
-    opacity: 0.5;
+    opacity: 0.16;
     top: -280px;
     left: 50%;
     margin-left: -350px;
@@ -109,6 +109,17 @@ const active = "Khám bệnh";
     position: absolute;
     inset: 0;
     opacity: 0.08;
+  }
+  .plus path {
+    stroke: var(--color-teal-600);
+  }
+  /* Hình minh hoạ đổi sang tông teal trên nền sáng; phần khoét giữ màu nền */
+  .scene g {
+    fill: var(--color-teal-600);
+    opacity: 0.14;
+  }
+  .scene g [fill="#0F1412"] {
+    fill: var(--color-tint);
   }
   .scene {
     position: absolute;
@@ -134,7 +145,7 @@ const active = "Khám bệnh";
   .inner p {
     font-size: 19px;
     line-height: 1.7;
-    color: var(--color-on-band);
+    color: var(--color-muted);
     margin-bottom: 46px;
   }
 
@@ -145,11 +156,11 @@ const active = "Khám bệnh";
     justify-content: center;
   }
   .chips li {
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid color-mix(in srgb, var(--color-teal) 28%, transparent);
     border-radius: var(--radius-pill);
     padding: 9px 18px;
     font-size: 14px;
-    color: var(--color-on-band);
+    color: var(--color-ink-text);
   }
   .chips .on {
     background: var(--color-mint);

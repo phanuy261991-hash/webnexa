@@ -26,7 +26,7 @@
 
 ## 3. Nhịp điệu và bố cục
 
-- **Xen kẽ nền sáng và nền đậm** giữa các section để mắt có điểm nghỉ và trang có nhịp. Nền băng đậm dùng `--color-band` (gần đen ngả xanh, sáng hơn `--color-ink` một chút), không dùng `--color-ink` thuần cho băng lớn (D-57). Trên băng đậm: chữ phụ `--color-on-band`, chữ mờ `--color-on-band-dim`.
+- **Xen kẽ nền sáng và nền đậm** giữa các section để mắt có điểm nghỉ và trang có nhịp. Mỗi trang tối đa hai băng đậm liền khối (đầu và chân trang), các băng giữa trang dùng nền sáng (D-58). Nền băng đậm dùng `--color-band` (gần đen ngả xanh, sáng hơn `--color-ink` một chút), không dùng `--color-ink` thuần cho băng lớn (D-57). Trên băng đậm: chữ phụ `--color-on-band`, chữ mờ `--color-on-band-dim`.
 - **Không bọc mọi khối trong khung bo tròn.** Phân vùng bằng nền màu, đường kẻ mảnh và khoảng trắng.
 - **Bố cục lệch** (2/3 + 1/3, chữ trái ảnh phải rồi đảo lại), không dàn đều.
 - **Typography có chênh lệch mạnh:** tiêu đề lớn (`clamp` tới 60px), chữ phụ nhỏ, không dùng phông mono (chỉ Be Vietnam Pro).

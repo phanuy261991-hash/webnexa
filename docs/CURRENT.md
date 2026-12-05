@@ -47,6 +47,10 @@ Người dùng duyệt mockup và Blog đã đổi sang phần đầu nền tố
 
 Người dùng thấy web quá nhiều mảng tối; thử nền teal (mockup B) thì thấy quá sáng, nên chốt mức giữa: giữ phong cách gần đen có quầng teal nhưng nền băng dùng `--color-band` `#12332c` (sáng hơn ink một chút). Nhánh `feat/teal-palette` (cắt từ `main` sau khi PR #1 gộp). Muốn chỉnh độ sáng chỉ đổi một giá trị trong `src/styles/tokens.css`. **Chưa commit, chưa gộp vào `main`**; chờ người dùng xem bản dev và chốt độ sáng. Lighthouse accessibility đã đo lại: 100 ở trang chủ, `/ve-chung-toi`, `/tinh-nang/kho-thuoc` và một bài blog.
 
+## Đã làm (2026-12-05): Trang chủ chỉ còn Hero và Chân trang đậm (D-58)
+
+Sau D-57 người dùng vẫn thấy một số chỗ quá tối, nên chọn chỉ giữ Hero và Chân trang ở dạng đậm. Băng định vị, khối "Câu hỏi quan trọng…" và khối "Dùng thử 15 ngày" sang nền sáng `--color-tint`; thẻ nhỏ nền đậm giữ nguyên. Trang trong (tính năng, Về chúng tôi, Blog) vẫn có đầu trang đậm và chân trang đậm như D-57. Lighthouse accessibility trang chủ 100, không cuộn ngang ở 390px.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
