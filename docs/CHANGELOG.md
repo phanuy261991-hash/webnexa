@@ -26,6 +26,14 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-05 (tiếp 2): Trang chủ chỉ còn Hero và Chân trang nền đậm (D-58)
+
+### Changed
+- `Positioning`, `Objection`, `TrialCta` chuyển từ nền đậm sang `--color-tint`: chữ đậm, hình minh hoạ và hoạ tiết đổi tông teal nhạt. `TrialCta` dùng nút chính mint và nút viền `.btn-outline-dark`.
+
+### Added
+- Biến thể nút `.btn-outline-dark` trong `src/styles/components.css`.
+
 ## 2026-12-05 (tiếp): Giảm độ tối của các băng nền đậm (D-57)
 
 ### Changed
