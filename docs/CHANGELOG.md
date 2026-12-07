@@ -26,6 +26,16 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-07 (tiếp): Chốt cách chia gói, bắt đầu trang bảng giá (D-59)
+
+### Added
+- `docs/PRICING.md` — nguồn sự thật cho cách chia gói: NEXA Core tám mục, ba gói Phòng mạch/Phòng khám/Chuỗi, chín nhóm so sánh, mục bật thêm, ba cách cài. Ghi rõ chỗ nào là ranh giới kinh doanh chứ không phải kỹ thuật.
+- `src/data/pricing.ts` — dữ liệu cho trang `/bang-gia`, cờ `PRICING_IS_PLACEHOLDER`.
+- `docs/handoffs/HANDOFF-BangGia-2026-12-07.md` — file chuyển phiên.
+
+### Chưa làm
+- Component, trang `/bang-gia`, gỡ `Pricing.astro` khỏi trang chủ, đổi năm liên kết `/#gia`, sửa mục 9 của `public/nexamed-full.txt`. Xem file chuyển phiên.
+
 ## 2026-12-07: Làm lại khối "Dùng thử 15 ngày" (mockup A)
 
 ### Changed

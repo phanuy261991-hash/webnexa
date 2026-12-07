@@ -4,7 +4,7 @@ Cập nhật 2026-12-04 theo hướng mới (D-50 đến D-54): website riêng c
 
 > Sơ đồ cũ của website công ty NEXA Solution nằm trong lịch sử git, nhánh `chore/init-nextjs`. Khi quay lại làm site công ty thì lấy từ đó.
 
-Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt có làm hay không
+Ký hiệu: **[x]** đã dựng · **[~]** đang làm dở · **[ ]** chưa làm · **[?]** chưa chốt có làm hay không
 
 ## 1. Sơ đồ
 
@@ -17,7 +17,6 @@ Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt c�
 │     #tinhnang     Tính năng
 │     #trienkhai    Ba cách triển khai
 │     #dungthu      Dùng thử 15 ngày
-│     #gia          Bảng giá
 │     #hoidap       Câu hỏi thường gặp
 │     (đã chuyển sang trang riêng /ve-chung-toi)
 │
@@ -29,7 +28,7 @@ Ký hiệu: **[x]** đã dựng · **[ ]** chưa làm · **[?]** chưa chốt c�
 │  ├─ /tinh-nang/kham-benh           Khám bệnh và bệnh án điện tử       [x]
 │  └─ /tinh-nang/kho-thuoc           Kho thuốc và vật tư                [x]
 ├─ /ve-chung-toi                    Về chúng tôi (thay khối #congty)    [x]
-├─ /bang-gia                        Bảng giá chi tiết                  [ ]
+├─ /bang-gia                        Bảng giá (ba gói, D-59)            [~]
 ├─ /lien-he                         Liên hệ                            [ ]
 │
 └─ Tệp hệ thống

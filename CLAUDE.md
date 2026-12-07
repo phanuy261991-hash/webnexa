@@ -98,6 +98,8 @@ Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 - [docs/DECISIONS.md](docs/DECISIONS.md): vì sao chọn công nghệ và cách làm hiện tại.
 - [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md): mục chưa chốt, cần hỏi người dùng.
 - [docs/SITEMAP.md](docs/SITEMAP.md): sơ đồ trang và quy tắc khi thêm trang mới.
+- [docs/PRICING.md](docs/PRICING.md): cách chia gói NEXA Core và nhóm mở rộng — sửa ở đây trước khi sửa `src/data/pricing.ts`.
+- [docs/handoffs/](docs/handoffs/): file chuyển phiên khi còn việc làm dở.
 - [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md): nguyên tắc thiết kế và kiến trúc CSS.
 - [docs/SEO.md](docs/SEO.md): quy tắc SEO, đường dẫn và checklist kiểm tra sau mỗi lần build.
 - [docs/CHANGELOG.md](docs/CHANGELOG.md): lịch sử thay đổi theo ngày.

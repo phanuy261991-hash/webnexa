@@ -55,6 +55,16 @@ Sau D-57 người dùng vẫn thấy một số chỗ quá tối, nên chọn ch
 
 Người dùng duyệt mockup A (hai cột, thẻ trắng bốn bước dọc) trong số ba hướng A/B/C. Code ở `src/components/home/TrialCta.astro`, nhánh `feat/trial-two-col`. Mockup B (khối số 15) và C (thanh tiến trình ngang) đã loại.
 
+## Đang làm dở (2026-12-07): trang bảng giá `/bang-gia` (D-59)
+
+**Đọc `docs/handoffs/HANDOFF-BangGia-2026-12-07.md` trước khi làm tiếp.**
+
+Mockup đã được người dùng duyệt (máy tính và điện thoại, cuối canvas https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP). Cách chia gói đã chốt ở `docs/PRICING.md`. Mới code xong `src/data/pricing.ts`; còn các component trong `src/components/pricing/`, trang `src/pages/bang-gia.astro`, gỡ `Pricing.astro` khỏi trang chủ, đổi năm liên kết `/#gia`, và sửa mục 9 của `public/nexamed-full.txt`.
+
+Nhánh `feat/pricing-page`, hiện ngang bằng `origin/main` (`ee223a7`). Lint và check sạch.
+
+Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định** nên giữ nhãn cam; gói Chuỗi để dạng **liên hệ** vì NEXAMed chưa bật chi nhánh thứ hai ở khách thật; câu chữ phải là "phù hợp 1–5 người dùng" chứ không phải "tối đa", vì phần mềm chưa khoá theo số tài khoản.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.

@@ -65,3 +65,6 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-270 Trang chủ chỉ còn Hero và Chân trang nền đậm (D-58)
 - [x] T-271 Dựng mockup khối Dùng thử (A/B/C), người dùng chọn A (2026-12-07)
 - [x] T-272 Code khối Dùng thử theo mockup A
+- [x] T-273 Phân nhóm NEXA Core và nhóm mở rộng từ source NEXAMed, ghi `docs/PRICING.md` (2026-12-07)
+- [x] T-274 Dựng mockup trang bảng giá, người dùng duyệt (2026-12-07)
+- [ ] T-275 Code trang `/bang-gia`: component, trang, gỡ `Pricing.astro` khỏi trang chủ, đổi 5 liên kết `/#gia`, sửa mục 9 `nexamed-full.txt` — **đang làm dở**, xem `docs/handoffs/HANDOFF-BangGia-2026-12-07.md`
