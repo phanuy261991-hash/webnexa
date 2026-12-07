@@ -26,6 +26,12 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-07: Làm lại khối "Dùng thử 15 ngày" (mockup A)
+
+### Changed
+- `TrialCta.astro` viết lại theo mockup A người dùng duyệt: hai cột, tiêu đề (chữ "15 ngày" tô teal), hai nút và hotline bên trái; bên phải là thẻ trắng với bốn bước dọc có vòng số, bước cuối dấu tích. Bỏ hoạ tiết dấu cộng và đường nhịp tim, giữ một quầng sáng mint. Dưới 960px xếp một cột, nút rộng đủ hàng ở 560px. Chữ và nút giữ nguyên.
+- Lighthouse trang chủ: accessibility 100; performance mobile 98, desktop 100; không cuộn ngang ở 390, 768, 1440px.
+
 ## 2026-12-05 (tiếp 2): Trang chủ chỉ còn Hero và Chân trang nền đậm (D-58)
 
 ### Changed

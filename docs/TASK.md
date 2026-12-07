@@ -63,3 +63,5 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-268 Code đổi màu (D-57): token `--color-band`, Lighthouse accessibility 100 ở 4 trang
 - [x] T-269 Người dùng duyệt đổi màu và gộp PR #2 (2026-12-05)
 - [x] T-270 Trang chủ chỉ còn Hero và Chân trang nền đậm (D-58)
+- [x] T-271 Dựng mockup khối Dùng thử (A/B/C), người dùng chọn A (2026-12-07)
+- [x] T-272 Code khối Dùng thử theo mockup A
