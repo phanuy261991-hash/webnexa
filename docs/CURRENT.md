@@ -51,6 +51,10 @@ Người dùng thấy web quá nhiều mảng tối; thử nền teal (mockup B)
 
 Sau D-57 người dùng vẫn thấy một số chỗ quá tối, nên chọn chỉ giữ Hero và Chân trang ở dạng đậm. Băng định vị, khối "Câu hỏi quan trọng…" và khối "Dùng thử 15 ngày" sang nền sáng `--color-tint`; thẻ nhỏ nền đậm giữ nguyên. Trang trong (tính năng, Về chúng tôi, Blog) vẫn có đầu trang đậm và chân trang đậm như D-57. Lighthouse accessibility trang chủ 100, không cuộn ngang ở 390px.
 
+## Đã làm (2026-12-07): Khối "Dùng thử 15 ngày" làm lại
+
+Người dùng duyệt mockup A (hai cột, thẻ trắng bốn bước dọc) trong số ba hướng A/B/C. Code ở `src/components/home/TrialCta.astro`, nhánh `feat/trial-two-col`. Mockup B (khối số 15) và C (thanh tiến trình ngang) đã loại.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
