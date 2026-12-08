@@ -17,7 +17,6 @@ Mức ưu tiên: **P1** cần có trước khi đưa trang lên mạng · **P2**
 | N-03 | **Pháp nhân**: tên công ty theo giấy phép, mã số thuế, địa chỉ trụ sở, email chính thức | `src/consts.ts` (`COMPANY`, `CONTACT.email`), đặt `isPlaceholder: false` |
 | N-04 | **Sáu ảnh chụp màn hình** từ bản demo 0.9.7: Tổng quan, Tiếp nhận, Khám bệnh, chỉ định cận lâm sàng, kê đơn, Thu ngân. Lưu ý: dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập vài dòng mẫu trước khi chụp bước 04. Không để tên thật, số căn cước, số thẻ bảo hiểm hay chẩn đoán thật | `src/components/home/Hero.astro` và `VisitFlow.astro`, dùng `astro:assets` |
 | N-05 | **Ảnh chia sẻ mạng xã hội** `og-default.png`, kích thước 1200×630 | `public/og-default.png` |
-| N-06 | **Link fanpage Facebook** thật | `src/consts.ts` (`CONTACT.facebook`) |
 
 ## P2 — trước khi làm phần liên quan
 
@@ -42,3 +41,7 @@ Mức ưu tiên: **P1** cần có trước khi đưa trang lên mạng · **P2**
 ## Đã chốt trong phiên 2026-12-04
 
 Hướng dự án (D-50), Astro thay Next.js (D-51), bỏ admin và database (D-52), chỉ tiếng Việt (D-53), bảng màu brief kết hợp phông Be Vietnam Pro (D-54).
+
+## Đã chốt trong phiên 2026-12-08
+
+N-06: link fanpage Facebook là `https://www.facebook.com/nexamedcom`, đã điền ở `src/consts.ts` (`CONTACT.facebook`).

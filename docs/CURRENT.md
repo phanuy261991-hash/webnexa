@@ -75,6 +75,10 @@ Nhánh `feat/feature-pages`, **chưa commit**. Thêm `can-lam-sang`, `ke-don-die
 
 Đã giải quyết (chủ dự án giải thích 2026-12-08): dữ liệu khám tách bạch theo chi nhánh, hồ sơ bệnh nhân dùng chung toàn công ty nên khám ở chi nhánh khác vẫn xem được bệnh cũ — đã ghi vào trang `nhieu-chi-nhanh` và `nexamed-full.txt`. Chủ dự án cũng xác nhận **báo cáo lãi lỗ đã có**, nên đã bỏ dòng "chưa có báo cáo lãi lỗ toàn diện" khỏi `nexamed-full.txt`, `FitCheck`, và các ô lưu ý của trang Thu ngân, Kho thuốc, Báo cáo.
 
+## Đã làm (2026-12-08): link fanpage và icon liên hệ
+
+Fanpage `https://www.facebook.com/nexamedcom` đã điền vào `CONTACT.facebook`. Icon Zalo và Facebook theo mockup C (nút viên ở chân trang) cộng D (hai nút nổi sát mép phải), màu theo bảng màu site. Component: `SocialIcon.astro`, `FloatingContact.astro`, `Footer.astro`. **Chưa commit** (nhánh `feat/fanpage-link`). Chữ "Zalo" vẽ bằng chữ vì chưa có file logo chính thức.
+
 ## Bản xem thử GitHub Pages (D-55)
 
 Đã viết workflow `.github/workflows/deploy.yml` và hàm `withBase()`; đã kiểm bằng trình duyệt thật dưới `/webnexa/`. **Đã chạy ngày 2026-12-04** sau khi push `45b246c` lên `main` và đặt Source = **GitHub Actions**; địa chỉ `https://phanuy261991-hash.github.io/webnexa/` trả 200. Mỗi lần push `main` là tự đăng lại. Bản xem thử có `noindex`; không bỏ `PUBLIC_NOINDEX` khỏi workflow khi chưa có dữ liệu thật.
@@ -89,7 +93,7 @@ Chi tiết ở [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), các mục P1:
 
 1. **Ba vùng dữ liệu mẫu** (nhãn cam trên trang, `TODO` trong mã): trích dẫn phòng khám pilot, bảng giá thật, pháp nhân và email. **Không đưa trang lên mạng khi chưa có.**
 2. **Sáu ảnh chụp màn hình** từ bản demo 0.9.7 (dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập mẫu trước khi chụp bước 04; không để dữ liệu bệnh nhân thật).
-3. Ảnh chia sẻ `public/og-default.png` (1200×630), link fanpage Facebook thật.
+3. Ảnh chia sẻ `public/og-default.png` (1200×630). Link fanpage Facebook đã có (2026-12-08).
 
 ## Việc tiếp theo
 

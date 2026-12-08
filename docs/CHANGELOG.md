@@ -26,6 +26,18 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-08 (tiếp 5): Link fanpage Facebook, icon Zalo và Facebook
+
+- `src/consts.ts`: `CONTACT.facebook` từ `#` thành `https://www.facebook.com/nexamedcom` (người dùng cung cấp). Chân trang tự dùng link mới.
+- `public/nexamed-full.txt` mục 10: thêm dòng fanpage.
+- `docs/OPEN_QUESTIONS.md`: N-06 chuyển sang "Đã chốt".
+
+### Added (mockup C + D người dùng duyệt)
+- `src/components/SocialIcon.astro`: icon Zalo (chữ "Zalo") và Facebook (chữ f), vòng tròn, màu qua `--icon-bg` và `--icon-fg`, cỡ qua `--icon-size`. Dùng màu bảng màu site, không dùng xanh thương hiệu của hai bên (người dùng chọn lại bản đầu sau khi xem thử màu thật).
+- Chân trang (`Footer.astro`): hai nút viên bo tròn "Zalo" và "Facebook" dưới khẩu hiệu, icon mint chữ ink, cao 44px, mở tab mới. Bỏ hai dòng chữ "Nhắn tin Zalo" và "Fanpage Facebook" khỏi cột Liên hệ.
+- `src/components/FloatingContact.astro` (gắn ở `BaseLayout`): hai nút nổi sát mép phải, Zalo teal và Facebook ink, 52px (46px trên điện thoại, xuống góc phải dưới), nhãn hiện khi rê chuột hoặc dùng bàn phím, ẩn khi chân trang hiện ra, tắt chuyển động khi giảm chuyển động, ẩn khi in.
+- Đã kiểm: lint, check, build sạch; không cuộn ngang, không lỗi console ở 360 và 1440px; nút cao tối thiểu 44px; nút nổi ẩn đúng khi cuộn tới chân trang.
+
 ## 2026-12-08 (tiếp 4): Xoá mọi chỗ hiện số phiên bản (D-60)
 
 ### Removed

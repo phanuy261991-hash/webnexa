@@ -2,6 +2,7 @@
 import Seo from "@/components/Seo.astro";
 import Nav from "@/components/Nav.astro";
 import Footer from "@/components/Footer.astro";
+import FloatingContact from "@/components/FloatingContact.astro";
 import { SITE } from "@/consts";
 import "@/styles/global.css";
 
@@ -35,6 +36,7 @@ const { navOnDark = false, ...seo } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <FloatingContact />
 
     <style>
       /* Menu dính trên đầu khi cuộn. Trang chủ: khối cao 0 để menu đè lên hero, vẫn dính. */
