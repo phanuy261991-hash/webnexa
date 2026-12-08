@@ -60,7 +60,7 @@ export const features: Feature[] = [
       "Tiếp nhận bệnh nhân trên NEXA Med: tìm hồ sơ cũ theo tên hoặc số điện thoại, tạo hồ sơ mới, chọn dịch vụ và phòng khám, in số thứ tự.",
     h1: "Tiếp nhận bệnh nhân nhanh, tìm đúng hồ sơ cũ chỉ bằng tên hoặc số điện thoại",
     lead: "Bệnh nhân hẹn trước hoặc đến trực tiếp, lễ tân đều làm trên cùng một màn hình: tìm hồ sơ, chọn dịch vụ và phòng khám, in số thứ tự.",
-    heroShot: "Ảnh chụp màn hình: Tiếp nhận và danh sách chờ trong ngày (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: Tiếp nhận và danh sách chờ trong ngày",
     stepsEyebrow: "Cách tiếp nhận vận hành",
     stepsHeading: "Từ lúc bệnh nhân đến đến lúc có số thứ tự",
     steps: [
@@ -116,7 +116,7 @@ export const features: Feature[] = [
       },
     ],
     notice:
-      "Phần mềm chỉ lưu và hiển thị thông tin thẻ BHYT trên hồ sơ bệnh nhân. Bản 0.9.x chưa tính phần BHYT chi trả.",
+      "Phần mềm chỉ lưu và hiển thị thông tin thẻ BHYT trên hồ sơ bệnh nhân. Phần mềm chưa tính phần BHYT chi trả.",
     faqHeading: "Câu hỏi về đặt lịch và tiếp nhận",
     faqs: [
       {
@@ -149,7 +149,7 @@ export const features: Feature[] = [
       "Khám bệnh trên NEXA Med: thấy ngay hồ sơ và tiền sử, chọn mã bệnh ICD-10, chỉ định cận lâm sàng, in bệnh án điện tử mẫu MS 15/BV-01.",
     h1: "Bác sĩ thấy hồ sơ, tiền sử và ghi bệnh án điện tử ngay trên màn hình khám",
     lead: "Nhập kết quả khám, chọn mã bệnh theo danh mục ICD-10 của Bộ Y tế và chỉ định cận lâm sàng mà không phải chuyển sang màn hình khác.",
-    heroShot: "Ảnh chụp màn hình: Khám bệnh, tài khoản bác sĩ (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: Khám bệnh, tài khoản bác sĩ",
     stepsEyebrow: "Cách một lượt khám diễn ra",
     stepsHeading: "Từ lúc mở hồ sơ đến lúc chỉ định cận lâm sàng",
     steps: [
@@ -239,8 +239,7 @@ export const features: Feature[] = [
       "Cận lâm sàng trên NEXA Med: chỉ định xét nghiệm, chẩn đoán hình ảnh, thăm dò chức năng ngay khi khám, kết quả và file đính kèm nằm chung hồ sơ bệnh nhân.",
     h1: "Chỉ định cận lâm sàng ngay khi khám, kết quả nằm chung hồ sơ bệnh nhân",
     lead: "Xét nghiệm, chẩn đoán hình ảnh và thăm dò chức năng được chỉ định trên màn hình khám. Kết quả và file đính kèm quay về đúng hồ sơ, không nằm rải rác ở nhiều nơi.",
-    heroShot:
-      "Ảnh chụp màn hình: danh sách chỉ định cận lâm sàng của một lượt khám (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: danh sách chỉ định cận lâm sàng của một lượt khám",
     stepsEyebrow: "Cách cận lâm sàng vận hành",
     stepsHeading: "Từ lúc bác sĩ chỉ định đến lúc có kết quả trong hồ sơ",
     steps: [
@@ -329,7 +328,7 @@ export const features: Feature[] = [
       "Kê đơn và điều trị trên NEXA Med: kê đơn thuốc, hẹn tái khám, lập đợt điều trị, in đơn thuốc và bệnh án điện tử theo mẫu MS 15/BV-01.",
     h1: "Kê đơn, hẹn tái khám và theo dõi đợt điều trị trong cùng một hồ sơ",
     lead: "Kê đơn xong là in được ngay đơn thuốc và bệnh án theo mẫu. Bệnh nhân cần tái khám hay điều trị nhiều lần thì có hẹn và đợt điều trị đi kèm.",
-    heroShot: "Ảnh chụp màn hình: kê đơn thuốc cho một lượt khám (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: kê đơn thuốc cho một lượt khám",
     stepsEyebrow: "Cách kê đơn và điều trị vận hành",
     stepsHeading: "Từ lúc kê đơn đến lúc hẹn bệnh nhân quay lại",
     steps: [
@@ -408,7 +407,7 @@ export const features: Feature[] = [
       "Thu ngân trên NEXA Med: thu tiền theo bảng giá có hiệu lực theo thời gian, ví tạm ứng, phiếu thu, hoàn tiền, sổ quỹ và chốt ca cuối ngày.",
     h1: "Thu tiền đúng giá theo thời điểm, đối chiếu sổ quỹ ngay cuối ca",
     lead: "Thu ngân tính tiền theo bảng giá đang có hiệu lực, in phiếu thu, dùng ví tạm ứng nếu bệnh nhân đã nộp trước. Cuối ca có sổ quỹ để đối chiếu.",
-    heroShot: "Ảnh chụp màn hình: thu ngân và phiếu thu (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: thu ngân và phiếu thu",
     stepsEyebrow: "Cách thu ngân vận hành",
     stepsHeading: "Từ lúc tính tiền đến lúc chốt ca",
     steps: [
@@ -494,8 +493,7 @@ export const features: Feature[] = [
       "Kho thuốc và vật tư trên NEXA Med: nhập, xuất, kiểm kê, điều chuyển, xuất theo hạn dùng (FEFO), cảnh báo lô sắp hết hạn, công nợ nhà cung cấp.",
     h1: "Biết kho còn gì và lô nào sắp hết hạn, ngay trên màn hình đang làm việc",
     lead: "Nhập, xuất, kiểm kê, điều chuyển và đặt hàng nhà cung cấp trong cùng phần mềm với hồ sơ khám. Thuốc được xuất theo nguyên tắc hết hạn trước xuất trước.",
-    heroShot:
-      "Ảnh chụp màn hình: danh sách lô thuốc, hạn dùng và cảnh báo lô sắp hết hạn (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: danh sách lô thuốc, hạn dùng và cảnh báo lô sắp hết hạn",
     stepsEyebrow: "Cách kho vận hành",
     stepsHeading: "Từ lúc thuốc về kho đến lúc trả tiền nhà cung cấp",
     steps: [
@@ -580,7 +578,7 @@ export const features: Feature[] = [
       "Lịch làm việc nhân sự trên NEXA Med: đăng ký ca theo tháng, đơn xin nghỉ có duyệt, đổi ca, phân theo tầng và chi nhánh.",
     h1: "Xếp ca, duyệt đơn nghỉ và đổi ca ngay trong phần mềm phòng khám",
     lead: "Lịch làm việc của bác sĩ, điều dưỡng và nhân viên nằm cùng phần mềm với lịch khám, không phải giữ thêm một bảng tính riêng.",
-    heroShot: "Ảnh chụp màn hình: lịch làm việc nhân sự theo tháng (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: lịch làm việc nhân sự theo tháng",
     stepsEyebrow: "Cách lịch làm việc vận hành",
     stepsHeading: "Từ lúc đăng ký ca đến lúc đổi ca",
     steps: [
@@ -645,7 +643,7 @@ export const features: Feature[] = [
       "Nhiều chi nhánh trên NEXA Med: hồ sơ bệnh nhân dùng chung, dữ liệu khám tách theo chi nhánh, phân quyền theo vai trò, báo cáo toàn hệ thống.",
     h1: "Quản lý nhiều chi nhánh, mỗi người chỉ thấy đúng phần việc của mình",
     lead: "Một công ty có thể có nhiều chi nhánh. Dữ liệu khám tách theo từng chi nhánh, còn hồ sơ bệnh nhân dùng chung nên bệnh nhân sang chi nhánh khác vẫn được xem bệnh cũ. Mỗi vai trò thấy đúng phần việc của mình.",
-    heroShot: "Ảnh chụp màn hình: chọn chi nhánh và phân quyền theo vai trò (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: chọn chi nhánh và phân quyền theo vai trò",
     stepsEyebrow: "Cách nhiều chi nhánh vận hành",
     stepsHeading: "Từ một phòng khám đến cả chuỗi",
     steps: [
@@ -726,7 +724,7 @@ export const features: Feature[] = [
       "Báo cáo trên NEXA Med: màn hình Tổng quan theo vai trò, số liệu trong ngày, doanh thu theo kỳ và theo bác sĩ, báo cáo vận hành, lãi gộp thuốc và vật tư.",
     h1: "Mở phần mềm là thấy số liệu trong ngày, đúng với vai trò của bạn",
     lead: "Màn hình đầu tiên là trang Tổng quan theo vai trò. Muốn xem sâu hơn thì có Trung tâm báo cáo: doanh thu, vận hành, lãi gộp thuốc và vật tư.",
-    heroShot: "Ảnh chụp màn hình: trang Tổng quan theo vai trò quản lý (bản demo 0.9.7)",
+    heroShot: "Ảnh chụp màn hình: trang Tổng quan theo vai trò quản lý",
     stepsEyebrow: "Cách báo cáo vận hành",
     stepsHeading: "Từ số liệu trong ngày đến báo cáo theo kỳ",
     steps: [

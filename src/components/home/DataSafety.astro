@@ -1,5 +1,5 @@
 ---
-/** Ba thẻ an toàn dữ liệu, kèm khối hiện trạng ở bản 0.9.x. */
+/** Ba thẻ an toàn dữ liệu, kèm khối hiện trạng. */
 const status = [
   {
     ok: true,
@@ -107,7 +107,7 @@ const status = [
     </div>
 
     <div class="status reveal">
-      <h3 class="status-title">Hiện trạng ở bản 0.9.x</h3>
+      <h3 class="status-title">Hiện trạng</h3>
       {status.map((item) => (
         <p class:list={["line", item.ok ? "on" : "off"]}>{item.text}</p>
       ))}

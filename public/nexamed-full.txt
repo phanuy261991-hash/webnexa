@@ -1,6 +1,6 @@
 NEXA MED — PHẦN MỀM QUẢN LÝ PHÒNG KHÁM
 Tài liệu giới thiệu đầy đủ, dành cho người đọc và cho trợ lý AI đọc lại giúp người dùng.
-Phiên bản phần mềm: 0.9.7 · Cập nhật tài liệu: 2026-12-04
+Cập nhật tài liệu: 2026-12-08
 Trang chủ: https://nexamed.vn
 
 ===============================================================================
@@ -76,7 +76,7 @@ hình thức điều trị, lý do không làm dịch vụ.
 4. NHỮNG GÌ NEXA MED CHƯA LÀM (QUAN TRỌNG)
 ===============================================================================
 
-Phần này nêu rõ để người đọc không kỳ vọng sai. Ở bản 0.9.x, NEXA Med CHƯA có:
+Phần này nêu rõ để người đọc không kỳ vọng sai. Hiện tại NEXA Med CHƯA có:
 
 - Tính chi trả bảo hiểm y tế (BHYT). Phần mềm chỉ lưu thông tin thẻ, không tính
   phần BHYT chi trả.

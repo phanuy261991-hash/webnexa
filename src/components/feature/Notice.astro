@@ -1,6 +1,5 @@
 ---
 /** Khối "Điều cần biết": nói thẳng phần phần mềm chưa làm được, theo D-quy tắc phạm vi thật. */
-import { SITE } from "@/consts";
 
 interface Props {
   body: string;
@@ -12,7 +11,7 @@ const { body } = Astro.props;
 <section class="notice">
   <div class="wrap">
     <div class="box">
-      <h2>Điều cần biết trước khi chọn (bản {SITE.version.slice(0, 3)}.x)</h2>
+      <h2>Điều cần biết trước khi chọn</h2>
       <p>{body}</p>
     </div>
   </div>

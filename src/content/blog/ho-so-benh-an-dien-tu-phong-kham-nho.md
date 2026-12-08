@@ -43,7 +43,7 @@ Lễ tân, điều dưỡng, bác sĩ và thu ngân mỗi người chỉ cần t
 
 Đây là câu hỏi hay gặp nhất. Quy định hướng tới chữ ký số, nhưng nhiều cơ sở hiện vẫn dùng chữ ký logic: phần mềm ghi nhận người ký và thời điểm ký, kèm nhật ký không sửa được.
 
-NEXA Med hiện ở bản 0.9.x cũng dùng cách này. Chữ ký số chưa triển khai, và chúng tôi nói rõ điều đó thay vì hứa suông.
+NEXA Med hiện cũng dùng cách này. Chữ ký số chưa triển khai, và chúng tôi nói rõ điều đó thay vì hứa suông.
 
 ## Đừng chuyển hết cùng lúc
 

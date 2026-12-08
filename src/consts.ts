@@ -12,7 +12,6 @@ export const SITE = {
     "NEXA Med: phần mềm quản lý phòng khám từ đặt lịch, tiếp nhận, khám bệnh, kê đơn, cận lâm sàng đến thu ngân và kho thuốc. Cài tại phòng khám hoặc trên máy chủ riêng.",
   locale: "vi_VN",
   lang: "vi",
-  version: "0.9.7",
   tagline: "Thấu hiểu — Đồng hành — Phát triển",
 } as const;
 

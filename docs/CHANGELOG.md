@@ -26,6 +26,15 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-08 (tiếp 4): Xoá mọi chỗ hiện số phiên bản (D-60)
+
+### Removed
+- Số phiên bản ở: chân trang (`Footer`), khối "Hiện trạng" (`DataSafety`), tiêu đề `Notice`, hỏi đáp `Faq`, mốc 2026 (`AboutTimeline`), nhãn khung ảnh ở `Hero` và `features.ts`, bài blog hồ sơ bệnh án, `nexamed-full.txt` (dòng đầu và mục 4).
+- `softwareVersion` trong JSON-LD (`Seo`, trang chủ, trang tính năng) và hằng `SITE.version` trong `src/consts.ts`.
+- Câu hỏi "Phần mềm đang ở phiên bản nào…" đổi thành "Phần mềm đã có phòng khám nào dùng chưa?", bỏ ý "Bản 1.0.0 sẽ chốt sau giai đoạn này".
+- Giữ nguyên "Cập nhật phiên bản" là tên một chức năng, không phải số phiên bản. Hướng dẫn chụp ảnh ở `docs/`, `README.md` vẫn ghi bản demo 0.9.7 vì là việc nội bộ, không hiện trên trang.
+- Kiểm: lint, check, build sạch; HTML trong `dist/` không còn `0.9.`, `softwareVersion` hay "Phiên bản".
+
 ## 2026-12-08 (tiếp 3): Sáu trang tính năng còn thiếu, số danh mục dùng chung
 
 ### Added
