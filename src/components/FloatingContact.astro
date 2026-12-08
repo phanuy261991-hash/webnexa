@@ -1,0 +1,139 @@
+---
+/**
+ * Hai nút Zalo và Facebook nổi sát mép phải màn hình (mockup D, người dùng duyệt 2026-12-08).
+ * Ẩn đi khi chân trang hiện ra vì chân trang đã có hai nút đó.
+ */
+import SocialIcon from "@/components/SocialIcon.astro";
+import { CONTACT } from "@/consts";
+
+const links = [
+  { kind: "zalo", href: CONTACT.zalo, label: "Nhắn Zalo" },
+  { kind: "facebook", href: CONTACT.facebook, label: "Fanpage Facebook" },
+] as const;
+---
+
+<aside class="float" aria-label="Liên hệ nhanh" data-float>
+  {links.map((link) => (
+    <a
+      class:list={["fab", link.kind]}
+      href={link.href}
+      aria-label={link.label}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <SocialIcon kind={link.kind} />
+      <span class="tip" aria-hidden="true">
+        {link.label}
+      </span>
+    </a>
+  ))}
+</aside>
+
+<style>
+  .float {
+    --icon-size: 52px;
+    position: fixed;
+    right: 14px;
+    top: 50%;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateY(-50%);
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+  .float[data-hidden] {
+    opacity: 0;
+    visibility: hidden;
+  }
+  /* Zalo màu teal, Facebook màu ink, chữ trắng */
+  .zalo {
+    --icon-bg: var(--color-teal-600);
+  }
+  .facebook {
+    --icon-bg: var(--color-ink);
+  }
+  .fab {
+    position: relative;
+    display: block;
+    border-radius: 50%;
+  }
+  .fab :global(.social-icon) {
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 8px 22px rgba(15, 20, 18, 0.28);
+  }
+  .fab:hover :global(.social-icon) {
+    transform: scale(1.06);
+  }
+  .fab :global(.social-icon) {
+    transition: transform 0.15s ease;
+  }
+
+  /* Nhãn hiện bên trái khi rê chuột hoặc dùng bàn phím */
+  .tip {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 12px);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.15s ease;
+  }
+  .fab:hover .tip,
+  .fab:focus-visible .tip {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .tip {
+      display: none;
+    }
+  }
+
+  /* Điện thoại: xuống góc phải dưới, nhỏ hơn một chút */
+  @media (max-width: 860px) {
+    .float {
+      --icon-size: 46px;
+      top: auto;
+      right: 10px;
+      bottom: 20px;
+      gap: 10px;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .fab :global(.social-icon),
+    .tip {
+      transition: none;
+    }
+    .fab:hover :global(.social-icon) {
+      transform: none;
+    }
+  }
+  @media print {
+    .float {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Chân trang hiện ra thì ẩn hai nút nổi để khỏi lặp
+  const floating = document.querySelector<HTMLElement>("[data-float]");
+  const footer = document.querySelector("footer");
+
+  if (floating && footer && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      floating.toggleAttribute("data-hidden", Boolean(entry?.isIntersecting));
+    }).observe(footer);
+  }
+</script>

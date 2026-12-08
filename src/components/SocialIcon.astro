@@ -1,0 +1,43 @@
+---
+/**
+ * Icon Zalo hoặc Facebook, vòng tròn, màu theo bảng màu của site. Chỉ là hình, không có liên kết:
+ * chỗ dùng tự bọc thẻ <a> kèm aria-label, và đặt cỡ bằng --icon-size, màu bằng --icon-bg và
+ * --icon-fg. Zalo vẽ bằng chữ vì chưa có file logo chính thức.
+ */
+interface Props {
+  kind: "zalo" | "facebook";
+}
+
+const { kind } = Astro.props;
+---
+
+<span class:list={["social-icon", kind]} aria-hidden="true">
+  {kind === "zalo" ? (
+    "Zalo"
+  ) : (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  )}
+</span>
+
+<style>
+  .social-icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: var(--icon-size, 44px);
+    height: var(--icon-size, 44px);
+    border-radius: 50%;
+    background: var(--icon-bg, var(--color-teal-600));
+    color: var(--icon-fg, var(--color-surface));
+    font-size: clamp(11px, calc(var(--icon-size, 44px) * 0.26), 14px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  svg {
+    width: 46%;
+    height: 46%;
+  }
+</style>

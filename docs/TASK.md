@@ -76,4 +76,5 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-282 Viết sáu trang tính năng còn thiếu, bỏ `Upcoming` (2026-12-08)
 - [x] T-283 Đổi hàng "5 bước" ở dải số trang chủ thành "15 danh mục dùng chung" (2026-12-08)
 - [x] T-284 Xoá mọi chỗ hiện số phiên bản, thêm D-60 (2026-12-08)
+- [x] T-285 Điền link fanpage; icon Zalo và Facebook ở chân trang (C) và nút nổi (D) (2026-12-08)
 - [x] T-281 Đổi hình thức bán thành "Mua bản quyền sử dụng" ở trang chủ, `/bang-gia`, `nexamed-full.txt`, `PRICING.md` (2026-12-08)

@@ -19,7 +19,7 @@ export const CONTACT = {
   hotline: "0975 028 400",
   hotlineHref: "tel:0975028400",
   zalo: "https://zalo.me/0975028400",
-  facebook: "#", // TODO: link fanpage thật
+  facebook: "https://www.facebook.com/nexamedcom",
   email: null, // TODO: email thật
 } as const;
 

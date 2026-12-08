@@ -2,6 +2,7 @@
 import { withBase } from "@/lib/url";
 import { SITE, CONTACT, COMPANY } from "@/consts";
 import Logo from "@/components/Logo.astro";
+import SocialIcon from "@/components/SocialIcon.astro";
 ---
 
 <footer class="foot">
@@ -44,6 +45,16 @@ import Logo from "@/components/Logo.astro";
         <Logo onDark />
       </div>
       <p class="tagline">{SITE.tagline}</p>
+      <div class="chips">
+        <a class="chip" href={CONTACT.zalo} target="_blank" rel="noopener noreferrer">
+          <SocialIcon kind="zalo" />
+          Zalo
+        </a>
+        <a class="chip" href={CONTACT.facebook} target="_blank" rel="noopener noreferrer">
+          <SocialIcon kind="facebook" />
+          Facebook
+        </a>
+      </div>
     </div>
 
     <div class="col">
@@ -75,12 +86,6 @@ import Logo from "@/components/Logo.astro";
       <ul>
         <li>
           <a href={CONTACT.hotlineHref}>{CONTACT.hotline}</a>
-        </li>
-        <li>
-          <a href={CONTACT.zalo}>Nhắn tin Zalo</a>
-        </li>
-        <li>
-          <a href={CONTACT.facebook}>Fanpage Facebook</a>
         </li>
         <li>{CONTACT.email ?? <span class="todo">email: chưa điền</span>}</li>
       </ul>
@@ -177,6 +182,34 @@ import Logo from "@/components/Logo.astro";
   .tagline {
     font-size: 14px;
     color: var(--color-on-band-dim);
+  }
+
+  /* Hai nút Zalo, Facebook: icon màu thật trong viên bo tròn (mockup C) */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .col .chip {
+    --icon-size: 32px;
+    --icon-bg: var(--color-mint);
+    --icon-fg: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--color-surface);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .col .chip:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--color-surface);
   }
 
   .label {
