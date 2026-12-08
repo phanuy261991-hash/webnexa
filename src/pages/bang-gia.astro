@@ -12,7 +12,7 @@ import { CONTACT, SITE } from "@/consts";
 import { withBase } from "@/lib/url";
 
 const description =
-  "Bảng giá NEXA Med: ba gói Phòng mạch, Phòng khám và Chuỗi phòng khám, mua bản quyền trả một lần. Mọi gói đều có NEXA Core, các nhóm chức năng còn lại bật thêm theo nhu cầu.";
+  "Bảng giá NEXA Med: ba gói Phòng mạch, Phòng khám, Chuỗi phòng khám, mua bản quyền sử dụng trả một lần. Mọi gói đều có NEXA Core, nhóm khác bật thêm khi cần.";
 
 const base = Astro.site ?? SITE.domain;
 const abs = (path: string) => new URL(withBase(path), base).href;
@@ -44,7 +44,7 @@ const jsonLd = {
   <PageHero
     crumbs={[{ label: "Trang chủ", href: "/" }, { label: "Bảng giá" }]}
     eyebrow="Bảng giá"
-    title="Ba gói theo quy mô phòng khám, mua bản quyền trả một lần"
+    title="Ba gói theo quy mô phòng khám, mua bản quyền sử dụng trả một lần"
     lead="Mọi gói đều có NEXA Core. Các nhóm chức năng còn lại bật thêm theo nhu cầu, trên cùng một hệ thống, không phải cài lại."
   >
     <Fragment slot="actions">

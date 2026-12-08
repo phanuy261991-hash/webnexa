@@ -188,10 +188,13 @@ import Logo from "@/components/Logo.astro";
     font-weight: 600;
   }
   .col li {
-    margin-bottom: 10px;
     font-size: 14px;
   }
+  /* Vùng bấm tối thiểu 44px */
   .col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--color-on-band);
   }
   .col a:hover {

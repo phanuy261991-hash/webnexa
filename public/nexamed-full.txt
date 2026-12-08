@@ -89,14 +89,14 @@ A. Cài tại phòng khám (hiện được ưu tiên)
    Truy cập qua mạng nội bộ bằng địa chỉ IP.
    Mất Internet: vẫn dùng bình thường trong mạng nội bộ.
    Phù hợp: phòng khám muốn dữ liệu nằm trong nhà, hoặc đường truyền không ổn định.
-   Bán theo: mua đứt.
+   Bán theo: mua bản quyền sử dụng.
 
 B. Máy chủ riêng (VPS)
    Dữ liệu nằm trên VPS do phòng khám hoặc NEXA Solution thuê.
    Truy cập qua tên miền, có HTTPS.
    Mất Internet: không truy cập được.
    Phù hợp: nhiều chi nhánh, cần truy cập từ ngoài.
-   Bán theo: mua đứt.
+   Bán theo: mua bản quyền sử dụng.
 
 C. SaaS
    Hạ tầng dùng chung, mỗi phòng khám một tên miền phụ riêng, có HTTPS.
@@ -157,7 +157,7 @@ lại khi phòng khám quyết định mua.
 Quy trình: liên hệ qua Zalo hoặc hotline → NEXA Solution cài đặt và hướng dẫn →
 phòng khám dùng thật 15 ngày → hợp thì mua.
 
-BẢNG GIÁ: ba gói, mua bản quyền trả một lần. Chi tiết tại https://nexamed.vn/bang-gia
+BẢNG GIÁ: ba gói, mua bản quyền sử dụng trả một lần. Chi tiết tại https://nexamed.vn/bang-gia
 LƯU Ý VỀ GIÁ: bảng giá chính thức chưa chốt. Con số dưới đây là giá giả định trên
 trang web; gói nào chưa có số thì liên hệ để nhận báo giá thật.
 
@@ -200,6 +200,7 @@ sắp có, chưa bán.
 ===============================================================================
 
 Hotline và Zalo: 0975 028 400
+Giờ hỗ trợ: 24/7 qua hotline và Zalo
 Trang web: https://nexamed.vn
 Đơn vị phát triển: NEXA Solution
 

@@ -1,0 +1,283 @@
+---
+/**
+ * Dải con số dưới khung máy tính của Hero. Chữ số nằm sẵn trong HTML; script chỉ làm số
+ * chạy từ 0 khi khối hiện ra và bỏ qua hẳn khi người dùng chọn giảm chuyển động.
+ * Mọi con số ở đây đều kiểm chứng được: 15.844 mã ICD-10 là số dòng thật trong danh mục
+ * của phần mềm; 5 bước, 12 tháng, 8 nhóm lấy từ trang chủ và docs/PRICING.md; 24/7 do chủ dự án xác nhận.
+ */
+const big = {
+  value: 15844,
+  caption: "mã bệnh ICD-10, chọn ngay khi bác sĩ khám.",
+  stamp: ["Chuẩn", "Bộ Y tế"],
+};
+
+// text: số không đếm được (24/7) nên hiện sẵn, không chạy từ 0
+const rows = [
+  { value: 5, unit: "bước", label: "từ đặt lịch đến thu ngân" },
+  { value: 12, unit: "tháng", label: "hỗ trợ và cập nhật" },
+  { value: 8, unit: "nhóm", label: "nền tảng NEXA Core, gói nào cũng có" },
+  { text: "24/7", unit: "hỗ trợ", label: "qua hotline và Zalo" },
+];
+
+// 15844 -> "15.844" theo cách viết của Việt Nam
+const format = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+---
+
+<section class="numbers" data-numbers>
+  <div class="wrap grid">
+    <div class="big reveal">
+      <h2 class="eyebrow">NEXA Med tính bằng con số</h2>
+      <div class="figure">
+        <span class="sr">{format(big.value)}</span>
+        <span class="n" data-count={big.value} aria-hidden="true">
+          {format(big.value)}
+        </span>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <span>
+          {big.stamp[0]}
+          <br />
+          {big.stamp[1]}
+        </span>
+      </div>
+      <p class="caption">{big.caption}</p>
+    </div>
+
+    <ul class="rows">
+      {rows.map((row, i) => (
+        <li class="row reveal" style={`transition-delay: ${i * 60}ms`}>
+          {"value" in row ? (
+            <>
+              <span class="sr">{row.value}</span>
+              <span class="num n" data-count={row.value} aria-hidden="true">
+                {row.value}
+              </span>
+            </>
+          ) : (
+            <span class="num n">{row.text}</span>
+          )}
+          <span class="text">
+            <span class="unit">{row.unit}</span>
+            <span class="label">{row.label}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .numbers {
+    padding: 72px 0 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .n {
+    display: block;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---- Ô lớn bên trái ---- */
+  .big {
+    position: relative;
+  }
+  .eyebrow {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-teal-600);
+  }
+  .figure {
+    position: relative;
+    display: inline-block;
+  }
+  /* Vệt mint đánh dấu phía sau nửa dưới con số */
+  .figure::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    bottom: 0.09em;
+    height: 34%;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--color-mint) 50%, transparent);
+  }
+  .figure .n {
+    position: relative;
+    font-size: clamp(100px, 13vw, 184px);
+    letter-spacing: -0.06em;
+    color: var(--color-teal-600);
+  }
+  .caption {
+    margin-top: 6px;
+    max-width: 24ch;
+    font-size: clamp(21px, 2.1vw, 26px);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-text);
+  }
+  /* Con dấu tròn xoay nghiêng */
+  .stamp {
+    position: absolute;
+    top: -74px;
+    right: -6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-mint);
+    text-align: center;
+    transform: rotate(-10deg);
+    box-shadow: 0 14px 30px rgba(15, 20, 18, 0.25);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  /* ---- Cột số bên phải ---- */
+  .rows {
+    --num-w: clamp(150px, 13vw, 190px);
+  }
+  .row {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    padding: 20px 0;
+    border-top: 1px solid color-mix(in srgb, var(--color-ink-text) 18%, transparent);
+  }
+  .row:first-child {
+    border-top: 4px solid var(--color-ink-text);
+  }
+  .num {
+    flex: none;
+    min-width: var(--num-w);
+    font-size: clamp(58px, 5.4vw, 78px);
+    color: var(--color-ink-text);
+  }
+  .unit {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-teal-600);
+  }
+  .label {
+    display: block;
+    margin-top: 2px;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 860px) {
+    .numbers {
+      padding-top: 52px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 34px;
+      align-items: start;
+    }
+    /* Giữ con dấu sát con số khi màn hình rộng hơn điện thoại */
+    .big {
+      max-width: 440px;
+    }
+    .eyebrow {
+      max-width: 190px;
+      font-size: 11.5px;
+    }
+    .figure {
+      margin-top: 14px;
+    }
+    .figure::before {
+      left: -6px;
+      right: -6px;
+      border-radius: 8px;
+    }
+    .stamp {
+      top: -30px;
+      right: 0;
+      width: 84px;
+      height: 84px;
+      font-size: 12px;
+    }
+    .caption {
+      margin-top: 8px;
+    }
+    .rows {
+      --num-w: 150px;
+    }
+    .row {
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .num {
+      font-size: 58px;
+    }
+    .unit {
+      font-size: 20px;
+    }
+    .label {
+      font-size: 15.5px;
+    }
+  }
+</style>
+
+<script>
+  // Số chạy từ 0 khi khối hiện ra. Giảm chuyển động hoặc trình duyệt cũ thì giữ nguyên số đích.
+  const section = document.querySelector<HTMLElement>("[data-numbers]");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (section && !calm && "IntersectionObserver" in window) {
+    const counters = section.querySelectorAll<HTMLElement>("[data-count]");
+    const format = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    const run = (el: HTMLElement) => {
+      const target = Number(el.dataset.count);
+      const duration = 1600;
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        el.textContent = format(Math.round(target * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        counters.forEach(run);
+        observer.disconnect();
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(section);
+  }
+</script>
