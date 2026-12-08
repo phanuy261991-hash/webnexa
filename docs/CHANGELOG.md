@@ -26,6 +26,30 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-08 (tiếp 2): Dải con số trên trang chủ và hỗ trợ 24/7
+
+### Added
+- `src/components/home/KeyNumbers.astro`, chèn giữa `Hero` và `PainPoints`. Theo mockup F người dùng chọn trong năm hướng (A–F): con số lớn **15.844** mã ICD-10 có vệt mint và con dấu "Chuẩn Bộ Y tế", bên phải bốn hàng **5 bước**, **12 tháng**, **8 nhóm**, **24/7 hỗ trợ**. Chữ số nằm sẵn trong HTML, script IntersectionObserver cho số chạy từ 0 (1,6 giây, ease-out), bỏ qua khi `prefers-reduced-motion`; `24/7` đứng yên vì không đếm được; có `<span class="sr">` cho trình đọc màn hình. Hai cột trên 860px, một cột dưới đó.
+- Nguồn số: 15.844 là số mã ICD-10 (Chương I–XXII) trong tài liệu và dữ liệu seed của NEXAMed; 5 bước là luồng khám ở `VisitFlow`; 8 nhóm là NEXA Core ở `docs/PRICING.md`; 12 tháng là thời gian hỗ trợ và cập nhật đã gồm trong giá; 24/7 do chủ dự án xác nhận ngày 2026-12-08.
+
+### Changed
+- `TrialCta.astro`: "trong giờ làm việc" thành "hỗ trợ 24/7" cho khớp.
+- `AboutContact.astro`: dòng "Giờ hỗ trợ" từ "chưa chốt" thành "24/7 qua hotline và Zalo".
+- `public/nexamed-full.txt` mục 10: thêm dòng giờ hỗ trợ 24/7.
+
+### Changed (theo yêu cầu người dùng, cùng ngày)
+- Hình thức bán đổi thành **"Mua bản quyền sử dụng"** (cho khớp pháp lý), thay "Mua đứt" và "mua bản quyền": `Deployment.astro`, `Faq.astro`, `src/data/pricing.ts`, `src/pages/bang-gia.astro` (mô tả meta rút còn dưới 160 ký tự), `public/nexamed-full.txt`, `docs/PRICING.md`. Các mục lịch sử trong CHANGELOG và DECISIONS giữ nguyên.
+- `Footer.astro`: liên kết cao tối thiểu 44px (`inline-flex`, `min-height: 44px`), bỏ margin dưới của `li`. Đóng T-277.
+
+### Đã kiểm
+- lint, check 0 lỗi, build sạch. Không cuộn ngang ở 360, 390, 768, 1024, 1440px. Lighthouse mobile: Performance 99, Accessibility 100, SEO 100, CLS 0.
+
+## 2026-12-08 (tiếp): Gỡ khai báo giá khỏi JSON-LD trang chủ
+
+### Removed
+- Khối `offers` (giá 25.000.000 đ) trong JSON-LD `SoftwareApplication` của `src/pages/index.astro`. Đó là số giả định và trang chủ không còn bảng giá; khai giá cho Google khi chưa có giá thật là sai. Giá nay chỉ nằm ở `/bang-gia`, có nhãn "Mẫu". Khi có giá thật, cân nhắc khai lại `Offer` ở `/bang-gia`, không ở trang chủ.
+- HTML build của trang chủ không còn chuỗi `Offer` hay `25000000`; `SoftwareApplication` và `FAQPage` vẫn còn.
+
 ## 2026-12-08: Code trang bảng giá `/bang-gia` (D-59)
 
 ### Added

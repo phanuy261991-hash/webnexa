@@ -59,9 +59,15 @@ Người dùng duyệt mockup A (hai cột, thẻ trắng bốn bước dọc) t
 
 Code xong theo mockup đã duyệt (https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP), **chưa commit**. Trang gồm đầu trang + thẻ "Giá đã gồm", ba thẻ gói, NEXA Core, bảng so sánh, mục bật thêm, ba cách cài, hỏi đáp. Component ở `src/components/pricing/`, dữ liệu ở `src/data/pricing.ts`, cách chia gói ở `docs/PRICING.md`. `Pricing.astro` đã gỡ khỏi trang chủ, năm liên kết `/#gia` đã đổi sang `/bang-gia`, mục 9 `nexamed-full.txt` đã viết lại.
 
-Đã kiểm: lint, check, build sạch; canonical và sitemap đúng, cả khi build dưới `/webnexa`; không cuộn ngang ở 360–1440px; không lỗi console; Lighthouse mobile 99–100 / 100 / 100 / 100; đã xem ảnh 390px. **Rủi ro có sẵn từ trước:** liên kết ở chân trang cao 18px, vi phạm quy tắc 44px (T-277).
+Đã kiểm: lint, check, build sạch; canonical và sitemap đúng, cả khi build dưới `/webnexa`; không cuộn ngang ở 360–1440px; không lỗi console; Lighthouse mobile 99–100 / 100 / 100 / 100; đã xem ảnh 390px. Liên kết chân trang cao 18px từng vi phạm quy tắc 44px (T-277), đã sửa ở phiên sau.
 
 Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định** nên giữ nhãn cam (`PRICING_IS_PLACEHOLDER`); gói Chuỗi để dạng **liên hệ**; câu chữ là "phù hợp 1–5 người dùng" chứ không phải "tối đa".
+
+## Đã làm (2026-12-08): dải con số trang chủ
+
+Mockup F do người dùng chọn, code ở `src/components/home/KeyNumbers.astro` (giữa Hero và PainPoints), **chưa commit**. Con số lớn 15.844 mã ICD-10 cùng bốn hàng 5 bước, 12 tháng, 8 nhóm, 24/7 hỗ trợ; số chạy từ 0, tôn trọng giảm chuyển động. Người dùng xác nhận **hỗ trợ 24/7 là thật**, nên đã sửa `TrialCta`, `AboutContact`, `nexamed-full.txt`. Lighthouse mobile 99 / 100 / 100. Cũng đã gỡ `offers` khỏi JSON-LD trang chủ.
+
+Cũng trong phiên này, theo yêu cầu người dùng: (1) hình thức bán ghi thống nhất là **"Mua bản quyền sử dụng"** cho khớp pháp lý, thay cho "mua đứt" và "mua bản quyền" ở `Deployment`, `Faq`, `/bang-gia`, `nexamed-full.txt`, `PRICING.md`; (2) liên kết chân trang cao tối thiểu 44px. Từ ngữ pháp lý khác vẫn nên được người có chuyên môn rà lại trước khi đăng.
 
 ## Bản xem thử GitHub Pages (D-55)
 

@@ -36,7 +36,7 @@ Mục 6 không tách bán vì là căn cứ tuân thủ Thông tư 13/2025/TT-BY
 |---|---|---|---|
 | Đối tượng | Một cơ sở, phù hợp 1–5 người dùng | Một cơ sở nhiều phòng, có cận lâm sàng | Nhiều chi nhánh, dùng chung hồ sơ bệnh nhân |
 | Giá | **chưa có** | **25.000.000 đ** (số mẫu) | Liên hệ, báo giá theo số chi nhánh |
-| Hình thức | Mua bản quyền, trả một lần | Mua bản quyền, trả một lần | Báo giá riêng |
+| Hình thức | Mua bản quyền sử dụng, trả một lần | Mua bản quyền sử dụng, trả một lần | Báo giá riêng |
 | Cách cài | Cài tại phòng khám (bắt buộc) | Cài tại phòng khám, VPS hoặc NAS | Bắt buộc hạ tầng tập trung |
 | Nhãn | | Phổ biến nhất | |
 

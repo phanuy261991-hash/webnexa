@@ -28,7 +28,7 @@ export const plans: Plan[] = [
     name: "Phòng mạch",
     who: "Một cơ sở, phù hợp phòng khám 1–5 người dùng",
     price: "Liên hệ báo giá",
-    priceNote: "mua bản quyền, trả một lần",
+    priceNote: "mua bản quyền sử dụng, trả một lần",
     hasAmount: false,
     deploy: "Cài tại phòng khám",
     includes: ["NEXA Core", "Kho thuốc và Vật tư"],
@@ -40,7 +40,7 @@ export const plans: Plan[] = [
     name: "Phòng khám",
     who: "Một cơ sở nhiều phòng, có cận lâm sàng",
     price: "25.000.000 đ",
-    priceNote: "mua bản quyền, trả một lần",
+    priceNote: "mua bản quyền sử dụng, trả một lần",
     hasAmount: true,
     deploy: "Cài tại phòng khám, VPS hoặc NAS",
     includes: [
@@ -172,7 +172,7 @@ export interface PriceFaq {
 
 export const priceFaqs: PriceFaq[] = [
   {
-    q: "Mua bản quyền rồi có phải trả thêm hằng năm không?",
+    q: "Mua bản quyền sử dụng rồi có phải trả thêm hằng năm không?",
     a: "Không bắt buộc. Giá gói đã gồm cài đặt, hướng dẫn nhân viên, hỗ trợ và cập nhật trong 12 tháng đầu. Từ năm thứ hai, phí hỗ trợ và cập nhật là tuỳ chọn; không đóng thì phần mềm vẫn chạy, chỉ không nhận bản cập nhật mới.",
   },
   {
