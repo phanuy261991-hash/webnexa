@@ -1,6 +1,6 @@
 # CURRENT: Trạng thái hiện tại
 
-Cập nhật lần cuối: 2026-12-04 (kết thúc phiên 2)
+Cập nhật lần cuối: 2026-12-08
 
 **Đọc file này đầu mỗi phiên**, sau đó đọc [CLAUDE.md](../CLAUDE.md) và [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Cuối phiên: cập nhật file này, [TASK.md](TASK.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -55,15 +55,13 @@ Sau D-57 người dùng vẫn thấy một số chỗ quá tối, nên chọn ch
 
 Người dùng duyệt mockup A (hai cột, thẻ trắng bốn bước dọc) trong số ba hướng A/B/C. Code ở `src/components/home/TrialCta.astro`, nhánh `feat/trial-two-col`. Mockup B (khối số 15) và C (thanh tiến trình ngang) đã loại.
 
-## Đang làm dở (2026-12-07): trang bảng giá `/bang-gia` (D-59)
+## Đã làm (2026-12-08): trang bảng giá `/bang-gia` (D-59)
 
-**Đọc `docs/handoffs/HANDOFF-BangGia-2026-12-07.md` trước khi làm tiếp.**
+Code xong theo mockup đã duyệt (https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP), **chưa commit**. Trang gồm đầu trang + thẻ "Giá đã gồm", ba thẻ gói, NEXA Core, bảng so sánh, mục bật thêm, ba cách cài, hỏi đáp. Component ở `src/components/pricing/`, dữ liệu ở `src/data/pricing.ts`, cách chia gói ở `docs/PRICING.md`. `Pricing.astro` đã gỡ khỏi trang chủ, năm liên kết `/#gia` đã đổi sang `/bang-gia`, mục 9 `nexamed-full.txt` đã viết lại.
 
-Mockup đã được người dùng duyệt (máy tính và điện thoại, cuối canvas https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP). Cách chia gói đã chốt ở `docs/PRICING.md`. Mới code xong `src/data/pricing.ts`; còn các component trong `src/components/pricing/`, trang `src/pages/bang-gia.astro`, gỡ `Pricing.astro` khỏi trang chủ, đổi năm liên kết `/#gia`, và sửa mục 9 của `public/nexamed-full.txt`.
+Đã kiểm: lint, check, build sạch; canonical và sitemap đúng, cả khi build dưới `/webnexa`; không cuộn ngang ở 360–1440px; không lỗi console; Lighthouse mobile 99–100 / 100 / 100 / 100; đã xem ảnh 390px. **Rủi ro có sẵn từ trước:** liên kết ở chân trang cao 18px, vi phạm quy tắc 44px (T-277).
 
-Nhánh `feat/pricing-page`, hiện ngang bằng `origin/main` (`ee223a7`). Lint và check sạch.
-
-Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định** nên giữ nhãn cam; gói Chuỗi để dạng **liên hệ** vì NEXAMed chưa bật chi nhánh thứ hai ở khách thật; câu chữ phải là "phù hợp 1–5 người dùng" chứ không phải "tối đa", vì phần mềm chưa khoá theo số tài khoản.
+Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định** nên giữ nhãn cam (`PRICING_IS_PLACEHOLDER`); gói Chuỗi để dạng **liên hệ**; câu chữ là "phù hợp 1–5 người dùng" chứ không phải "tối đa".
 
 ## Bản xem thử GitHub Pages (D-55)
 

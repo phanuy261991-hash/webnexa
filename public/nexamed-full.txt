@@ -157,14 +157,43 @@ lại khi phòng khám quyết định mua.
 Quy trình: liên hệ qua Zalo hoặc hotline → NEXA Solution cài đặt và hướng dẫn →
 phòng khám dùng thật 15 ngày → hợp thì mua.
 
-LƯU Ý VỀ GIÁ: các con số dưới đây hiện là giá giả định trên trang web, chưa phải
-giá chính thức. Liên hệ để nhận báo giá thật.
-- Một phòng khám, mua đứt: khoảng 25.000.000 đ, đã gồm cài đặt, hướng dẫn nhân
-  viên, hỗ trợ và cập nhật 12 tháng đầu.
-- Thêm chi nhánh: khoảng 8.000.000 đ.
+BẢNG GIÁ: ba gói, mua bản quyền trả một lần. Chi tiết tại https://nexamed.vn/bang-gia
+LƯU Ý VỀ GIÁ: bảng giá chính thức chưa chốt. Con số dưới đây là giá giả định trên
+trang web; gói nào chưa có số thì liên hệ để nhận báo giá thật.
+
+Mọi gói đều có NEXA Core, gồm: đặt lịch và tiếp nhận; khám bệnh và bệnh án điện tử;
+hồ sơ bệnh nhân và lịch sử khám; thu ngân và chốt ca; danh mục dịch vụ và bảng giá;
+phân quyền và nhật ký kiểm toán; mẫu in, sao lưu, cập nhật phiên bản; tổng quan và
+báo cáo ngày. Phần này không tách bán và không tắt được.
+
+- Gói Phòng mạch: một cơ sở, phù hợp phòng khám khoảng 1 đến 5 người dùng (đây là
+  mô tả đối tượng, phần mềm chưa khoá theo số tài khoản). Gồm NEXA Core và Kho thuốc
+  và Vật tư. Cài tại phòng khám. Chưa có giá, liên hệ để nhận báo giá.
+- Gói Phòng khám: một cơ sở nhiều phòng, có cận lâm sàng. Gồm NEXA Core, Kho thuốc và
+  Vật tư, Cận lâm sàng, Sổ quỹ - Thu chi và Ví tạm ứng, Nhà cung cấp và Công nợ, Lịch
+  làm việc nhân viên, Trung tâm báo cáo. Khoảng 25.000.000 đ (giá giả định). Cài tại
+  phòng khám, VPS hoặc NAS.
+- Gói Chuỗi phòng khám: nhiều chi nhánh dùng chung hồ sơ bệnh nhân. Gồm toàn bộ gói
+  Phòng khám, nhiều chi nhánh, hình ảnh và tài liệu bệnh nhân. Báo giá theo số chi
+  nhánh, liên hệ để được tư vấn. Bắt buộc hạ tầng tập trung vì các chi nhánh dùng
+  chung một cơ sở dữ liệu.
+
+Giá gói đã gồm cài đặt và cấu hình máy chủ, hướng dẫn sử dụng cho nhân viên, hỗ trợ
+và cập nhật 12 tháng đầu. Tiền thuê VPS hằng tháng (nếu dùng) do phòng khám trả cho
+nhà cung cấp.
+
+Bật thêm theo yêu cầu cho bất kỳ gói nào (chưa có giá, trang web không ghi số):
+- Nhóm chức năng chưa nằm sẵn trong gói của mình (theo bảng so sánh trên trang).
+- Hẹn tái khám.
+- Thẻ BHYT: lưu và in số thẻ trên phiếu, không tính chi trả bảo hiểm y tế.
+- Đơn thuốc liên thông: đã phát triển nhưng chưa kiểm thử với cổng thật.
+- Gửi mẫu đối tác xét nghiệm.
 - Chuyển dữ liệu từ phần mềm cũ: báo giá riêng theo khối lượng.
-- Hỗ trợ và cập nhật từ năm thứ hai: khoảng 3.000.000 đ/năm, không bắt buộc.
-  Không đóng thì phần mềm vẫn chạy, chỉ không nhận bản cập nhật mới.
+- Hỗ trợ và cập nhật từ năm thứ hai: không bắt buộc. Không đóng thì phần mềm vẫn chạy,
+  chỉ không nhận bản cập nhật mới.
+
+Cách cài: tại phòng khám và máy chủ riêng (VPS) đã có sẵn; bản SaaS dùng chung hạ tầng
+sắp có, chưa bán.
 
 ===============================================================================
 10. LIÊN HỆ

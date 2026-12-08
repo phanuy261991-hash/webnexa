@@ -1,0 +1,77 @@
+---
+/**
+ * Dấu tròn dùng chung cho trang bảng giá: có sẵn (dấu tích), bật thêm (dấu cộng),
+ * không áp dụng (gạch ngang). Trong bảng, dấu có nhãn đọc được; ở danh sách thì chỉ là trang trí.
+ */
+import type { Availability } from "@/data/pricing";
+
+interface Props {
+  kind: Availability;
+  /** Đường kính, tính bằng px */
+  size?: number;
+  /** true khi chữ bên cạnh đã nói đủ ý, dấu chỉ để trang trí */
+  decorative?: boolean;
+}
+
+const { kind, size = 26, decorative = false } = Astro.props;
+
+const labels: Record<Availability, string> = {
+  included: "Có trong gói",
+  addon: "Thêm theo yêu cầu",
+  none: "Không áp dụng",
+};
+const iconSize = Math.round(size * 0.55);
+---
+
+<span
+  class:list={["mark", kind]}
+  style={`--size: ${size}px`}
+  role={decorative ? undefined : "img"}
+  aria-label={decorative ? undefined : labels[kind]}
+  aria-hidden={decorative ? "true" : undefined}
+>
+  {kind === "included" && (
+    <svg
+      width={iconSize}
+      height={iconSize}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+    </svg>
+  )}
+  {kind === "addon" && <span class="sign">+</span>}
+  {kind === "none" && <span class="sign">–</span>}
+</span>
+
+<style>
+  .mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .sign {
+    font-size: calc(var(--size) * 0.58);
+  }
+  .included {
+    background: var(--color-mint);
+    color: #06211b;
+  }
+  .addon {
+    background: var(--color-tint);
+    color: var(--color-teal-600);
+  }
+  .none {
+    color: var(--color-muted);
+  }
+</style>

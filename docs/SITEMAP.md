@@ -18,7 +18,7 @@ Ký hiệu: **[x]** đã dựng · **[~]** đang làm dở · **[ ]** chưa làm
 │     #trienkhai    Ba cách triển khai
 │     #dungthu      Dùng thử 15 ngày
 │     #hoidap       Câu hỏi thường gặp
-│     (đã chuyển sang trang riêng /ve-chung-toi)
+│     (đã chuyển sang trang riêng: /ve-chung-toi, /bang-gia)
 │
 ├─ /blog                            DANH SÁCH BÀI VIẾT                 [x]
 │  └─ /blog/<slug>                  BÀI VIẾT                           [x]
@@ -28,7 +28,7 @@ Ký hiệu: **[x]** đã dựng · **[~]** đang làm dở · **[ ]** chưa làm
 │  ├─ /tinh-nang/kham-benh           Khám bệnh và bệnh án điện tử       [x]
 │  └─ /tinh-nang/kho-thuoc           Kho thuốc và vật tư                [x]
 ├─ /ve-chung-toi                    Về chúng tôi (thay khối #congty)    [x]
-├─ /bang-gia                        Bảng giá (ba gói, D-59)            [~]
+├─ /bang-gia                        Bảng giá (ba gói, D-59)            [x]
 ├─ /lien-he                         Liên hệ                            [ ]
 │
 └─ Tệp hệ thống

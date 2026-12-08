@@ -1,0 +1,144 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import PlanCards from "@/components/pricing/PlanCards.astro";
+import CoreBlock from "@/components/pricing/CoreBlock.astro";
+import CompareTable from "@/components/pricing/CompareTable.astro";
+import AddOnList from "@/components/pricing/AddOnList.astro";
+import DeployOptions from "@/components/pricing/DeployOptions.astro";
+import FaqList from "@/components/feature/FaqList.astro";
+import { priceFaqs, priceIncludes } from "@/data/pricing";
+import { CONTACT, SITE } from "@/consts";
+import { withBase } from "@/lib/url";
+
+const description =
+  "Bảng giá NEXA Med: ba gói Phòng mạch, Phòng khám và Chuỗi phòng khám, mua bản quyền trả một lần. Mọi gói đều có NEXA Core, các nhóm chức năng còn lại bật thêm theo nhu cầu.";
+
+const base = Astro.site ?? SITE.domain;
+const abs = (path: string) => new URL(withBase(path), base).href;
+
+// Không khai Offer hay Product: giá còn là số giả định, khai vào dữ liệu có cấu trúc là sai
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Trang chủ", item: abs("/") },
+        { "@type": "ListItem", position: 2, name: "Bảng giá", item: abs("/bang-gia") },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: priceFaqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout navOnDark title="Bảng giá" description={description} jsonLd={jsonLd}>
+  <PageHero
+    crumbs={[{ label: "Trang chủ", href: "/" }, { label: "Bảng giá" }]}
+    eyebrow="Bảng giá"
+    title="Ba gói theo quy mô phòng khám, mua bản quyền trả một lần"
+    lead="Mọi gói đều có NEXA Core. Các nhóm chức năng còn lại bật thêm theo nhu cầu, trên cùng một hệ thống, không phải cài lại."
+  >
+    <Fragment slot="actions">
+      <a class="btn btn-primary btn-square hero-btn" href={withBase("/#dungthu")}>
+        Dùng thử 15 ngày
+      </a>
+      <a class="btn btn-outline-light btn-square hero-btn" href={CONTACT.zalo}>
+        Nhắn Zalo nhận báo giá
+      </a>
+    </Fragment>
+    <div slot="aside" class="included">
+      <p class="label">Giá đã gồm</p>
+      <ul>
+        {priceIncludes.map((item) => (
+          <li>
+            <span class="tick" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+              </svg>
+            </span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </PageHero>
+
+  <PlanCards />
+  <CoreBlock />
+  <CompareTable />
+  <AddOnList />
+  <DeployOptions />
+  <FaqList heading="Hỏi đáp về giá" faqs={priceFaqs} />
+</BaseLayout>
+
+<style>
+  .included {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+  }
+  .label {
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-mint-soft);
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+    color: var(--color-on-band);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .tick {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(52, 178, 147, 0.2);
+    color: var(--color-mint-soft);
+  }
+
+  @media (max-width: 560px) {
+    /* Hai nút xếp dọc, rộng bằng nhau, như mockup điện thoại */
+    .hero-btn {
+      flex: 1 1 100%;
+    }
+    .included {
+      padding: 22px 20px;
+    }
+  }
+</style>

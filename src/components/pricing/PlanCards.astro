@@ -1,0 +1,225 @@
+---
+/** Ba thẻ gói. Thẻ giữa có nhãn "Phổ biến nhất"; nút luôn nằm đáy thẻ để ba nút thẳng hàng. */
+import Mark from "./Mark.astro";
+import { CONTACT } from "@/consts";
+import { plans, PRICING_IS_PLACEHOLDER } from "@/data/pricing";
+---
+
+<section class="plans">
+  <div class="wrap">
+    {PRICING_IS_PLACEHOLDER && (
+      <p class="note">
+        <span class="mau">
+          Mẫu — bảng giá chính thức chưa chốt, con số dưới đây là giá giả định
+        </span>
+      </p>
+    )}
+
+    <div class="grid">
+      {plans.map((plan) => (
+        <article class:list={["card-plan", plan.featured && "featured"]}>
+          {plan.featured && <span class="badge">Phổ biến nhất</span>}
+          <h2>{plan.name}</h2>
+          <p class="who">{plan.who}</p>
+          <p class:list={["price", plan.hasAmount && "amount"]}>{plan.price}</p>
+          <p class="price-note">{plan.priceNote}</p>
+
+          <p class="deploy">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+              <path d="M8 20h8M12 16v4"></path>
+            </svg>
+            {plan.deploy}
+          </p>
+
+          <ul>
+            {plan.includes.map((item) => (
+              <li>
+                <Mark kind="included" size={22} decorative />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            class:list={["btn", "btn-square", plan.featured ? "btn-primary" : "btn-outline-dark"]}
+            href={CONTACT.zalo}
+          >
+            {plan.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans {
+    background: var(--color-bg);
+    padding: 80px 0 88px;
+  }
+  .note {
+    margin-bottom: 34px;
+  }
+  .note .mau {
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    /* Chừa chỗ cho nhãn nhô lên ở thẻ giữa */
+    padding-top: 13px;
+  }
+
+  .card-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 12px 32px rgba(15, 20, 18, 0.06);
+  }
+  .card-plan.featured {
+    border-color: var(--color-teal-600);
+    padding-top: 34px;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 18, 0.04),
+      0 22px 54px rgba(15, 20, 18, 0.12);
+  }
+  .badge {
+    position: absolute;
+    top: -13px;
+    left: 30px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-teal-600);
+    color: var(--color-surface);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  h2 {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .who {
+    margin-top: 8px;
+    min-height: 48px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .price {
+    margin-top: 22px;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--color-teal-600);
+  }
+  .price.amount {
+    font-size: 33px;
+    font-weight: 700;
+    color: var(--color-ink-text);
+  }
+  .price-note {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .deploy {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--color-tint);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-teal);
+  }
+  .deploy svg {
+    flex-shrink: 0;
+  }
+
+  ul {
+    /* Phần giãn ra để nút dồn xuống đáy */
+    flex: 1;
+    margin-top: 22px;
+    margin-bottom: 26px;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+  li :global(.mark) {
+    margin-top: 1px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  @media (max-width: 960px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      max-width: 560px;
+      margin-inline: auto;
+    }
+    .who {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 560px) {
+    .plans {
+      padding: 52px 0 56px;
+    }
+    .card-plan {
+      padding: 26px 22px;
+      border-radius: 22px;
+    }
+    .card-plan.featured {
+      padding-top: 28px;
+    }
+    .badge {
+      left: 22px;
+    }
+    h2 {
+      font-size: 21px;
+    }
+    .price {
+      font-size: 23px;
+    }
+    .price.amount {
+      font-size: 30px;
+    }
+  }
+</style>

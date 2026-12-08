@@ -69,6 +69,14 @@ export const plans: Plan[] = [
   },
 ];
 
+/** Những gì đã nằm trong giá gói, hiện ở thẻ cạnh tiêu đề trang */
+export const priceIncludes: string[] = [
+  "Cài đặt và cấu hình máy chủ",
+  "Hướng dẫn sử dụng cho nhân viên",
+  "Hỗ trợ và cập nhật 12 tháng đầu",
+  "Dữ liệu dùng thử được giữ lại",
+];
+
 /** Phần nền tảng, không tách bán và không tắt được */
 export const coreFeatures: string[] = [
   "Đặt lịch và Tiếp nhận",
