@@ -3,7 +3,6 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import StepCards from "@/components/feature/StepCards.astro";
 import FeatureCards from "@/components/feature/FeatureCards.astro";
-import Upcoming from "@/components/feature/Upcoming.astro";
 import { flow } from "@/data/features";
 import { SITE } from "@/consts";
 import { withBase } from "@/lib/url";
@@ -47,5 +46,4 @@ const jsonLd = {
     showStatus
   />
   <FeatureCards />
-  <Upcoming />
 </BaseLayout>

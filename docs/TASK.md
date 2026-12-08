@@ -73,4 +73,6 @@ Trạng thái: `[ ]` chưa làm, `[~]` đang làm, `[x]` xong, `[!]` bị chặn
 - [x] T-279 Mockup dải con số trang chủ (A–F), người dùng chọn F (2026-12-08)
 - [x] T-280 Code `KeyNumbers.astro` + số chạy + hỗ trợ 24/7 ở TrialCta, AboutContact, nexamed-full.txt (2026-12-08)
 - [x] T-277 Chân trang: liên kết cao 18px, dưới 44px — người dùng đồng ý, đã sửa còn tối thiểu 44px (2026-12-08)
+- [x] T-282 Viết sáu trang tính năng còn thiếu, bỏ `Upcoming` (2026-12-08)
+- [x] T-283 Đổi hàng "5 bước" ở dải số trang chủ thành "15 danh mục dùng chung" (2026-12-08)
 - [x] T-281 Đổi hình thức bán thành "Mua bản quyền sử dụng" ở trang chủ, `/bang-gia`, `nexamed-full.txt`, `PRICING.md` (2026-12-08)

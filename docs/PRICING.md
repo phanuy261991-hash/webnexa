@@ -65,7 +65,7 @@ Nội dung từng nhóm mở rộng:
 - **Sổ quỹ, Thu chi và Ví tạm ứng** — thu chi tiền mặt ngoài tiền khám, ví nộp trước của bệnh nhân
 - **Nhà cung cấp và Công nợ** — công nợ phòng khám với nhà cung cấp, trả hàng, đối chiếu theo kỳ
 - **Lịch làm việc nhân viên** — đăng ký ca theo tháng, đơn xin nghỉ có duyệt, đổi ca
-- **Trung tâm báo cáo** — doanh thu theo kỳ, theo bác sĩ, vận hành, lãi gộp thuốc và vật tư
+- **Trung tâm báo cáo** — doanh thu theo kỳ, theo bác sĩ, vận hành, lãi lỗ, lãi gộp thuốc và vật tư
 - **Hình ảnh và Tài liệu bệnh nhân** — phim chụp, ảnh lâm sàng, giấy tờ, kèm chế độ DICOM
 - **Nhiều chi nhánh** — báo cáo toàn hệ thống, điều chuyển kho giữa các chi nhánh
 

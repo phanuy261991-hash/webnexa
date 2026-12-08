@@ -26,6 +26,26 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-08 (tiếp 3): Sáu trang tính năng còn thiếu, số danh mục dùng chung
+
+### Added
+- Sáu trang `/tinh-nang/{can-lam-sang,ke-don-dieu-tri,thu-ngan-so-quy,lich-lam-viec,nhieu-chi-nhanh,bao-cao}` trong `src/data/features.ts`. Mỗi trang: bốn bước, khối "Điểm nổi bật", lưu ý chưa làm, hỏi đáp kèm "có trong gói nào". Nguồn: `docs/PRICING.md` và `public/nexamed-full.txt`.
+- `public/nexamed-full.txt` mục 3: thêm dòng "Danh mục dùng chung" liệt kê 15 danh mục.
+
+### Changed
+- `KeyNumbers.astro`: hàng "5 bước" thành **15 danh mục** "dùng chung, chọn sẵn khi nhập liệu" theo yêu cầu người dùng. 15 là số mục trên trang "Danh mục dùng chung" của NEXAMed (`CatalogAdminPage`), đếm từ mã nguồn bản 0.9.9, trong khi trang web đang ghi bản 0.9.7: nên kiểm lại khi cập nhật bản.
+- `/tinh-nang`: ba bước cuối của luồng khám có liên kết sang trang riêng.
+
+- Trang `nhieu-chi-nhanh` và `nexamed-full.txt` mục 3: ghi rõ dữ liệu khám tách theo chi nhánh, hồ sơ bệnh nhân dùng chung (chủ dự án xác nhận ngày 2026-12-08).
+
+- Báo cáo lãi lỗ: chủ dự án xác nhận đã có (2026-12-08). Bỏ "báo cáo lãi lỗ toàn diện" khỏi danh sách chưa làm ở `nexamed-full.txt` (mục 4 và 7), `FitCheck.astro`, ô lưu ý trang Thu ngân, Kho thuốc, Báo cáo; thêm vào trang Báo cáo, mục 3 `nexamed-full.txt` và `PRICING.md`.
+
+### Removed
+- `src/components/feature/Upcoming.astro` và mảng `upcoming` (không còn phần nào chưa có trang).
+
+### Đã kiểm
+- lint, check, build sạch (18 trang). Mỗi trang đúng một `<h1>`, canonical đúng, vào sitemap, mô tả meta ≤ 153 ký tự. Không cuộn ngang và không lỗi console ở 360 và 1440px. Đã xem ảnh chụp trang Thu ngân và sổ quỹ (1440px) và hàng số mới.
+
 ## 2026-12-08 (tiếp 2): Dải con số trên trang chủ và hỗ trợ 24/7
 
 ### Added

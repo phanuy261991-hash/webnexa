@@ -56,12 +56,21 @@ Bảng giá có thời hạn: đổi giá theo mốc thời gian, hoá đơn cũ
 
 Lịch làm việc nhân sự: xếp ca, đơn nghỉ, đổi ca, phân theo tầng và chi nhánh.
 
-Nhiều chi nhánh: một công ty có thể có nhiều chi nhánh, dữ liệu tách bạch theo chi
-nhánh, phân quyền theo vai trò từng người.
+Nhiều chi nhánh: một công ty có thể có nhiều chi nhánh. Dữ liệu khám tách bạch theo
+chi nhánh; hồ sơ bệnh nhân dùng chung, nên bệnh nhân sang chi nhánh khác khám vẫn
+xem được bệnh cũ. Phân quyền theo vai trò từng người.
 
 Báo cáo điều hành: trang Tổng quan theo vai trò, số liệu cập nhật trong ngày.
 
+Trung tâm báo cáo: doanh thu theo kỳ, theo bác sĩ, vận hành, lãi lỗ, lãi gộp thuốc và
+vật tư.
+
 Thẻ BHYT: lưu và hiển thị thông tin thẻ trên hồ sơ bệnh nhân.
+
+Danh mục dùng chung: 15 danh mục để chọn sẵn thay vì gõ tay — dân tộc, quốc tịch,
+nghề nghiệp, tỉnh/thành, phường/xã, nguồn khách hàng, loại tiếp nhận, hình thức khám,
+lý do ưu tiên, loại giá dịch vụ, đơn vị tính, hình thức thanh toán, loại thu chi,
+hình thức điều trị, lý do không làm dịch vụ.
 
 ===============================================================================
 4. NHỮNG GÌ NEXA MED CHƯA LÀM (QUAN TRỌNG)
@@ -76,7 +85,7 @@ Phần này nêu rõ để người đọc không kỳ vọng sai. Ở bản 0.9
 - Tích hợp hệ thống lưu trữ hình ảnh y tế (PACS).
 - Chữ ký số. Hiện dùng chữ ký logic: phần mềm ghi nhận người ký và thời điểm ký.
 - Liên thông đơn thuốc quốc gia: đã phát triển nhưng chưa kiểm thử với cổng thật.
-- Bảng giá nhiều đối tượng và báo cáo lãi lỗ toàn diện.
+- Bảng giá nhiều đối tượng.
 
 ===============================================================================
 5. DỮ LIỆU BỆNH NHÂN LƯU Ở ĐÂU
@@ -135,7 +144,7 @@ Có thể CHƯA phù hợp nếu:
 - Phòng khám hoạt động chủ yếu bằng BHYT và cần tính chi trả BHYT.
 - Cần tích hợp máy xét nghiệm (LIS) hoặc hệ thống PACS.
 - Cần quản lý công nợ hoặc trả góp của bệnh nhân.
-- Cần bảng giá nhiều đối tượng và báo cáo lãi lỗ toàn diện.
+- Cần bảng giá nhiều đối tượng.
 - Cần hệ thống quy mô bệnh viện với nhiều khoa phòng phức tạp.
 
 ===============================================================================
