@@ -36,7 +36,7 @@ Người dùng duyệt cả hai bộ mockup và yêu cầu làm. Đã code, chư
 - `/tinh-nang` (trang tổng hợp) và `/tinh-nang/{dat-lich-tiep-nhan,kham-benh,kho-thuoc}`. Dữ liệu ở `src/data/features.ts`, component ở `src/components/feature/` và `PageHero.astro`. Nội dung chỉ lấy từ `public/nexamed-full.txt`; ảnh chụp màn hình còn là khung giữ chỗ. Mỗi trang có JSON-LD (BreadcrumbList, FAQPage). Menu "Tính năng" bấm vào trang tổng hợp, không xổ danh sách; trang chủ có liên kết sang các trang này.
 - `/ve-chung-toi` thay khối `#congty` ở trang chủ (đã xoá `About.astro`). Component ở `src/components/about/`. Đã bỏ khối đội ngũ và đối tác/khách hàng theo yêu cầu. Còn dữ liệu mẫu có nhãn cam "Mẫu": 4 con số, mốc lịch sử "20XX", pháp nhân, email, địa chỉ, giờ hỗ trợ, câu chữ sứ mệnh/tầm nhìn. **Phải thay bằng dữ liệu thật trước khi đăng** (cùng ba vùng mẫu cũ).
 - Số liệu chạy từ 0 bằng script nhỏ (IntersectionObserver), chữ số vẫn nằm sẵn trong HTML, bỏ qua khi `prefers-reduced-motion`. Đổi so với mockup (mockup dùng CSS `@property`) vì CSS sinh số không nằm trong HTML mà Google đọc được.
-- Trang chuẩn bị còn thiếu: Cận lâm sàng, Kê đơn và điều trị, Thu ngân và sổ quỹ, lịch nhân sự, nhiều chi nhánh, báo cáo (đang hiện nhãn "Trang đang soạn").
+- Sáu trang còn thiếu đã viết ngày 2026-12-08 (xem mục "Đã làm (2026-12-08): sáu trang tính năng").
 - Đã kiểm tra: không cuộn ngang ở 360 đến 1440px, vùng bấm ≥44px, mỗi trang một `<h1>`, không nhảy cấp heading, không lỗi console. Lighthouse mobile (một lần đo, có nhiễu): `/tinh-nang/kho-thuoc` 99/100/100/100, `/ve-chung-toi` 100 Performance, 100 Accessibility, 100 SEO, 100 Best Practices; `/tinh-nang`, `kham-benh`, `dat-lich-tiep-nhan` đạt 100 ở cả bốn mục.
 
 ## Đã làm (2026-12-05): Blog nền tối
@@ -68,6 +68,12 @@ Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định*
 Mockup F do người dùng chọn, code ở `src/components/home/KeyNumbers.astro` (giữa Hero và PainPoints), **chưa commit**. Con số lớn 15.844 mã ICD-10 cùng bốn hàng 5 bước, 12 tháng, 8 nhóm, 24/7 hỗ trợ; số chạy từ 0, tôn trọng giảm chuyển động. Người dùng xác nhận **hỗ trợ 24/7 là thật**, nên đã sửa `TrialCta`, `AboutContact`, `nexamed-full.txt`. Lighthouse mobile 99 / 100 / 100. Cũng đã gỡ `offers` khỏi JSON-LD trang chủ.
 
 Cũng trong phiên này, theo yêu cầu người dùng: (1) hình thức bán ghi thống nhất là **"Mua bản quyền sử dụng"** cho khớp pháp lý, thay cho "mua đứt" và "mua bản quyền" ở `Deployment`, `Faq`, `/bang-gia`, `nexamed-full.txt`, `PRICING.md`; (2) liên kết chân trang cao tối thiểu 44px. Từ ngữ pháp lý khác vẫn nên được người có chuyên môn rà lại trước khi đăng.
+
+## Đã làm (2026-12-08): sáu trang tính năng còn thiếu
+
+Nhánh `feat/feature-pages`, **chưa commit**. Thêm `can-lam-sang`, `ke-don-dieu-tri`, `thu-ngan-so-quy`, `lich-lam-viec`, `nhieu-chi-nhanh`, `bao-cao` vào `src/data/features.ts`, dùng nguyên khung trang tính năng sẵn có (không có giao diện mới nên không dựng mockup). Mỗi trang có bốn bước, các khối "Điểm nổi bật", ô "Điều cần biết trước khi chọn" và hỏi đáp có nêu **nhóm đó nằm ở gói nào**. Nội dung lấy từ danh sách nhóm trong `docs/PRICING.md` và `nexamed-full.txt`, không thêm tính năng ngoài nguồn. Đã bỏ `Upcoming.astro` và mảng `upcoming`; ba bước cuối của luồng khám ở `/tinh-nang` giờ có liên kết thay cho nhãn "Trang đang soạn". Ảnh chụp màn hình vẫn là khung giữ chỗ.
+
+Đã giải quyết (chủ dự án giải thích 2026-12-08): dữ liệu khám tách bạch theo chi nhánh, hồ sơ bệnh nhân dùng chung toàn công ty nên khám ở chi nhánh khác vẫn xem được bệnh cũ — đã ghi vào trang `nhieu-chi-nhanh` và `nexamed-full.txt`. Chủ dự án cũng xác nhận **báo cáo lãi lỗ đã có**, nên đã bỏ dòng "chưa có báo cáo lãi lỗ toàn diện" khỏi `nexamed-full.txt`, `FitCheck`, và các ô lưu ý của trang Thu ngân, Kho thuốc, Báo cáo.
 
 ## Bản xem thử GitHub Pages (D-55)
 
