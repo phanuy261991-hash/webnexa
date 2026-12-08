@@ -67,6 +67,7 @@ Thông tin dùng chung và các mục `TODO` nằm trong `src/consts.ts`.
 **Nội dung và dữ liệu mẫu**
 - **Không bịa số liệu, tên khách hàng, giá hay thông tin pháp nhân.** Ba vùng còn là mẫu (trích dẫn phòng khám, bảng giá, pháp nhân) phải giữ nhãn cam và cờ `isPlaceholder` cho tới khi có dữ liệu thật.
 - Không đưa trang lên mạng khi ba vùng đó chưa có dữ liệu thật.
+- Không ghi số phiên bản phần mềm ở bất kỳ đâu trên trang (D-60).
 - `public/nexamed-full.txt` phải khớp đúng phạm vi thật của phần mềm: không ghi tính năng chưa có (chi trả BHYT, LIS, PACS, công nợ bệnh nhân, chữ ký số).
 - Ảnh chụp màn hình không được chứa tên thật, số căn cước, số thẻ bảo hiểm hay chẩn đoán thật.
 
