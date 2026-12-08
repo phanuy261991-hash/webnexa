@@ -1,0 +1,81 @@
+---
+/** Các mục bật thêm cho bất kỳ gói nào, ghi rõ không tính chi trả BHYT. */
+import Mark from "./Mark.astro";
+import { addOns } from "@/data/pricing";
+---
+
+<section class="addons">
+  <div class="wrap">
+    <span class="eyebrow">Thêm theo yêu cầu</span>
+    <h2>Bật thêm cho bất kỳ gói nào</h2>
+    <p class="lead">
+      Những mục này không nằm sẵn trong gói vì không phải phòng khám nào cũng cần. Bật thêm trên
+      cùng hệ thống, không phải cài lại.
+    </p>
+    <ul>
+      {addOns.map((item) => (
+        <li>
+          <Mark kind="addon" decorative />
+          <div>
+            <p class="name">{item.name}</p>
+            <p class="note">{item.note}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .addons {
+    background: var(--color-surface);
+    padding: 84px 0;
+  }
+  h2 {
+    margin: 14px 0 10px;
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+  }
+  .lead {
+    max-width: 62ch;
+    margin-bottom: 34px;
+    font-size: 17px;
+    color: var(--color-muted);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 24px;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+  li :global(.mark) {
+    margin-top: 2px;
+  }
+  .name {
+    margin-bottom: 5px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .note {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 760px) {
+    .addons {
+      padding: 56px 0;
+    }
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -26,6 +26,37 @@ Ghi lại mọi thay đổi của dự án, mới nhất ở trên. Mỗi mục 
 ### Fixed
 - Test e2e đường dẫn `/`: next-intl chuyển theo ngôn ngữ trình duyệt, không luôn về `/vi`. Test viết lại cho đúng hành vi thật; cần quyết định giữ hay đổi (Q-26).
 
+## 2026-12-08: Code trang bảng giá `/bang-gia` (D-59)
+
+### Added
+- Trang `src/pages/bang-gia.astro` theo mockup đã duyệt: đầu trang nền đậm kèm thẻ "Giá đã gồm", ba thẻ gói, khối NEXA Core, bảng so sánh, mục bật thêm, ba cách cài, hỏi đáp về giá (dùng lại `FaqList`). JSON-LD chỉ có `BreadcrumbList` và `FAQPage`, không khai `Offer` vì giá còn là số giả định.
+- Component `src/components/pricing/`: `Mark`, `PlanCards`, `CoreBlock`, `CompareTable`, `AddOnList`, `DeployOptions`. Ba nút của ba thẻ gói thẳng hàng dưới đáy; bảng so sánh dưới 860px tách thành ba khối xếp dọc theo gói, không cuộn ngang.
+- `priceIncludes` trong `src/data/pricing.ts`.
+
+### Changed
+- Gỡ `src/components/home/Pricing.astro` và thẻ `<Pricing />` khỏi trang chủ.
+- Năm liên kết `/#gia` đổi sang `/bang-gia`: `src/consts.ts` (NAV), `Footer.astro`, `404.astro`, `tinh-nang/index.astro`, nút "Xem bảng giá" của `TrialCta.astro` (nay bọc `withBase`).
+- `public/nexamed-full.txt` mục 9 viết lại theo ba gói; bỏ "Thêm chi nhánh 8.000.000 đ" và "3.000.000 đ/năm" vì không còn trên trang. Vẫn ghi rõ giá là giả định.
+- `docs/SITEMAP.md`: `/bang-gia` sang `[x]`.
+
+### Đã kiểm
+- `pnpm lint`, `pnpm check` sạch; `pnpm build` ra 12 trang. Canonical và `og:url` là `https://nexamed.vn/bang-gia`, có trong sitemap, một `<h1>`, không có `Offer`/`Product`.
+- Ảnh chụp thật ở 360, 390, 768, 1024, 1440px: không cuộn ngang, không lỗi console.
+- Lighthouse mobile `/bang-gia` (đo 3 lần bằng `npx lighthouse`): Performance 99–100, Accessibility 100, Best Practices 100, SEO 100, TBT 0 ms, LCP ~1,5 s.
+- Mọi liên kết trong trang trả 200; build với `BASE_PATH=/webnexa` thì mọi liên kết nội bộ và canonical đều có tiền tố `/webnexa`.
+- Sửa sau khi xem ảnh 390px: hai nút ở đầu trang xếp dọc, rộng bằng nhau.
+- Còn lại, có từ trước và ngoài phạm vi: liên kết trong chân trang cao 18px, dưới mức 44px của CLAUDE.md, ở mọi trang.
+
+## 2026-12-07 (tiếp): Chốt cách chia gói, bắt đầu trang bảng giá (D-59)
+
+### Added
+- `docs/PRICING.md` — nguồn sự thật cho cách chia gói: NEXA Core tám mục, ba gói Phòng mạch/Phòng khám/Chuỗi, chín nhóm so sánh, mục bật thêm, ba cách cài. Ghi rõ chỗ nào là ranh giới kinh doanh chứ không phải kỹ thuật.
+- `src/data/pricing.ts` — dữ liệu cho trang `/bang-gia`, cờ `PRICING_IS_PLACEHOLDER`.
+- `docs/handoffs/HANDOFF-BangGia-2026-12-07.md` — file chuyển phiên.
+
+### Chưa làm
+- Component, trang `/bang-gia`, gỡ `Pricing.astro` khỏi trang chủ, đổi năm liên kết `/#gia`, sửa mục 9 của `public/nexamed-full.txt`. Xem file chuyển phiên.
+
 ## 2026-12-07: Làm lại khối "Dùng thử 15 ngày" (mockup A)
 
 ### Changed

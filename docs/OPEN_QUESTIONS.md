@@ -13,7 +13,7 @@ Mức ưu tiên: **P1** cần có trước khi đưa trang lên mạng · **P2**
 | # | Mục | Sửa ở đâu khi có |
 |---|---|---|
 | N-01 | **Trích dẫn phòng khám pilot**: tên phòng khám, địa điểm, tên và chức danh người phát biểu, nội dung trích dẫn, thời điểm bắt đầu dùng. Cần sự đồng ý của phòng khám | `src/components/home/Testimonial.astro`, đặt `isPlaceholder: false` |
-| N-02 | **Bảng giá thật**: giá mua đứt, giá thêm chi nhánh, phí duy trì năm thứ hai, chính sách năm thứ hai có bắt buộc không | `src/components/home/Pricing.astro`, đặt `isPlaceholder: false` |
+| N-02 | **Bảng giá thật** cho ba gói (D-59): giá gói Phòng mạch (**chưa có**), giá gói Phòng khám (hiện 25.000.000 đ là số giả định), giá các mục bật thêm, phí duy trì năm thứ hai. Gói Chuỗi người dùng chọn để dạng liên hệ nên không cần số | `src/data/pricing.ts`, đặt `PRICING_IS_PLACEHOLDER = false`; sửa mục 9 `public/nexamed-full.txt` cho khớp |
 | N-03 | **Pháp nhân**: tên công ty theo giấy phép, mã số thuế, địa chỉ trụ sở, email chính thức | `src/consts.ts` (`COMPANY`, `CONTACT.email`), đặt `isPlaceholder: false` |
 | N-04 | **Sáu ảnh chụp màn hình** từ bản demo 0.9.7: Tổng quan, Tiếp nhận, Khám bệnh, chỉ định cận lâm sàng, kê đơn, Thu ngân. Lưu ý: dữ liệu demo chưa có dòng thuốc trong đơn, phải nhập vài dòng mẫu trước khi chụp bước 04. Không để tên thật, số căn cước, số thẻ bảo hiểm hay chẩn đoán thật | `src/components/home/Hero.astro` và `VisitFlow.astro`, dùng `astro:assets` |
 | N-05 | **Ảnh chia sẻ mạng xã hội** `og-default.png`, kích thước 1200×630 | `public/og-default.png` |
@@ -23,7 +23,7 @@ Mức ưu tiên: **P1** cần có trước khi đưa trang lên mạng · **P2**
 
 | # | Mục | Ghi chú |
 |---|---|---|
-| N-07 | Ba trang phụ **Tính năng, Bảng giá, Liên hệ** có làm không. Brief nói "làm sau"; hiện nội dung đã nằm trong trang chủ dưới dạng section | Nếu làm thì thêm vào `src/pages/`, sitemap tự nhận |
+| N-07 | Còn lại **trang Liên hệ** có làm không. Tính năng đã làm (D-56), Bảng giá đã làm (D-59) | Nếu làm thì thêm vào `src/pages/`, sitemap tự nhận |
 | N-08 | **Trang liên hệ có form hay không.** Trang tĩnh không tự xử lý form; nếu cần gửi thì phải dùng dịch vụ ngoài (Formspree, Web3Forms, Cloudflare Worker…). Nếu chỉ hiện hotline và Zalo thì không cần gì thêm | Ảnh hưởng N-07 |
 | N-09 | **Nơi chạy bản thật trên nexamed.vn**: Cloudflare Pages, Netlify, VPS hay chính GitHub Pages với tên miền riêng. Bản **xem thử** đã chạy trên GitHub Pages (D-55). Cần biết đã mua nexamed.vn chưa và ai quản lý DNS | Ảnh hưởng cách cấu hình tên miền và HTTPS |
 | N-10 | **Ảnh chụp thật quầy tiếp nhận** của phòng khám pilot để thay cảnh vẽ tạm ở băng định vị. Không để mặt bệnh nhân trong khung hình | `src/components/home/Positioning.astro` |

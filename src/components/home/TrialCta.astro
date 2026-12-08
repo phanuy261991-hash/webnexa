@@ -1,5 +1,6 @@
 ---
 import { CONTACT } from "@/consts";
+import { withBase } from "@/lib/url";
 
 /** Bốn bước dùng thử; bước cuối hiện dấu tích thay cho số. */
 const steps = [
@@ -24,7 +25,7 @@ const lastIndex = steps.length - 1;
         <a class="btn btn-primary btn-square" href={CONTACT.zalo}>
           Đăng ký dùng thử
         </a>
-        <a class="btn btn-outline-dark btn-square" href="#gia">
+        <a class="btn btn-outline-dark btn-square" href={withBase("/bang-gia")}>
           Xem bảng giá
         </a>
       </div>

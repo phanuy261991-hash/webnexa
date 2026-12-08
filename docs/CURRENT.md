@@ -1,6 +1,6 @@
 # CURRENT: Trạng thái hiện tại
 
-Cập nhật lần cuối: 2026-12-04 (kết thúc phiên 2)
+Cập nhật lần cuối: 2026-12-08
 
 **Đọc file này đầu mỗi phiên**, sau đó đọc [CLAUDE.md](../CLAUDE.md) và [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md). Cuối phiên: cập nhật file này, [TASK.md](TASK.md), [CHANGELOG.md](CHANGELOG.md).
 
@@ -54,6 +54,14 @@ Sau D-57 người dùng vẫn thấy một số chỗ quá tối, nên chọn ch
 ## Đã làm (2026-12-07): Khối "Dùng thử 15 ngày" làm lại
 
 Người dùng duyệt mockup A (hai cột, thẻ trắng bốn bước dọc) trong số ba hướng A/B/C. Code ở `src/components/home/TrialCta.astro`, nhánh `feat/trial-two-col`. Mockup B (khối số 15) và C (thanh tiến trình ngang) đã loại.
+
+## Đã làm (2026-12-08): trang bảng giá `/bang-gia` (D-59)
+
+Code xong theo mockup đã duyệt (https://claude.ai/artifact/VwMf76ds4Y4a5FRJrqgcsP), **chưa commit**. Trang gồm đầu trang + thẻ "Giá đã gồm", ba thẻ gói, NEXA Core, bảng so sánh, mục bật thêm, ba cách cài, hỏi đáp. Component ở `src/components/pricing/`, dữ liệu ở `src/data/pricing.ts`, cách chia gói ở `docs/PRICING.md`. `Pricing.astro` đã gỡ khỏi trang chủ, năm liên kết `/#gia` đã đổi sang `/bang-gia`, mục 9 `nexamed-full.txt` đã viết lại.
+
+Đã kiểm: lint, check, build sạch; canonical và sitemap đúng, cả khi build dưới `/webnexa`; không cuộn ngang ở 360–1440px; không lỗi console; Lighthouse mobile 99–100 / 100 / 100 / 100; đã xem ảnh 390px. **Rủi ro có sẵn từ trước:** liên kết ở chân trang cao 18px, vi phạm quy tắc 44px (T-277).
+
+Ba điều phải giữ đúng: giá gói Phòng khám là **số giả định** nên giữ nhãn cam (`PRICING_IS_PLACEHOLDER`); gói Chuỗi để dạng **liên hệ**; câu chữ là "phù hợp 1–5 người dùng" chứ không phải "tối đa".
 
 ## Bản xem thử GitHub Pages (D-55)
 

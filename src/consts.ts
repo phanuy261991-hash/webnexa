@@ -35,7 +35,7 @@ export const COMPANY = {
 export const NAV = [
   { href: "/tinh-nang", label: "Tính năng" },
   { href: "/#trienkhai", label: "Triển khai" },
-  { href: "/#gia", label: "Bảng giá" },
+  { href: "/bang-gia", label: "Bảng giá" },
   { href: "/blog", label: "Bài viết" },
   { href: "/#hoidap", label: "Câu hỏi" },
   { href: "/ve-chung-toi", label: "Về chúng tôi" },
